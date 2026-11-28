@@ -196,7 +196,7 @@ begin
   Result := trTaskContinues;
 
   //Target could have been killed by another Tower or in a fight
-  if fUnit.InHouse.IsDestroyed or ((fTarget<>nil) and fTarget.IsDeadOrDying) then
+  if (fUnit.InHouse = nil) or ((fUnit.InHouse <> nil) and fUnit.InHouse.IsDestroyed) or ((fTarget<>nil) and fTarget.IsDeadOrDying) then
   begin
     Result := trTaskDone;
     Exit;
