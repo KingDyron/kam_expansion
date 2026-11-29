@@ -797,9 +797,7 @@ begin
       fWeather.Settings.SetRealism;
 
     If not fParams.IsMapEditor then
-      fWeather.StartMission
-    else
-      fWeather.Settings.SetEditor;
+      fWeather.StartMission;
 
 
     gTerrain.AfterLoadFromFile;
@@ -853,7 +851,11 @@ begin
   finally
     parser.Free;
   end;
-  gRenderPool.CreateRenderDevice(gGame.Weather.Settings);
+
+  if fParams.IsMapEditor then
+    UpdateMapEdRenderDevice(MapTxtInfo.Weather)
+  else
+    gRenderPool.CreateRenderDevice(gGame.Weather.Settings);
 
   gLog.AddTime('Game options: ' + fOptions.ToString);
   gLog.AddTime('Gameplay initialized', True);
