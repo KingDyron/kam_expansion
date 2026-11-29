@@ -73,7 +73,6 @@ type
     LandExt: PKMLandExt;
 
     Fences: TKMLandFences;
-    Lights: TKMPointTagList;
     FallingTrees: TKMPointFTagList;
 
     constructor Create;
@@ -439,6 +438,7 @@ type
     function RenderHeightAt(inX, inY: Single): Single;
 
 
+    procedure SetMapEdNightFactor(aNight: Byte);
 
 
 
@@ -482,10 +482,6 @@ type
     function GetUnit(aLoc : TKMPoint) : TKMUnit;overload;
     function GetUnit(aX, aY : Integer) : TKMUnit;overload;
 
-    procedure UpdateNightAffection;
-    procedure UpdateLight(aLoc : TKMPoint; aRadius, aPower : Byte);
-    procedure AddLight(aLoc : TKMPoint; aRadius, aPower : Byte);
-    procedure RemLight(aLoc : TKMPoint);
     function GetNightScale : Single;overload;
     property NightFactor : Single read GetNightFactor write SetNightFactor;
     function LocalNightSpeed : Integer;
@@ -531,7 +527,6 @@ begin
   inherited;
   fAnimStep := 0;
   FallingTrees := TKMPointFTagList.Create;
-  Lights := TKMPointTagList.Create;
   fTileset := gRes.Tileset; //Local shortcut
 
   fMainLand := @fLand;
@@ -544,7 +539,6 @@ end;
 destructor TKMTerrain.Destroy;
 begin
   FreeAndNil(FallingTrees);
-  FreeAndNil(Lights);
   FreeAndNil(fFinder);
 
   inherited;
@@ -791,7 +785,6 @@ begin
     fNightFactor := Round((5 / 3) * LocalNightSpeed)
   else
     fNightFactor := Round((gGame.Weather.Settings.NightTime / 3) * LocalNightSpeed);
-  UpdateNightAffection;
 end;
 
 
@@ -1141,8 +1134,6 @@ begin
 
   Land^[Y, X].Obj := aObject;
   Result := True;
-  if (gMapElements[aObject].LightRadius > 0) and (gMapElements[aObject].LightPower > 0) then
-    AddLight(KMPoint(X, Y), gMapElements[aObject].LightRadius, gMapElements[aObject].LightPower);
   //Apply change
   //UpdatePassability and UpdateWalkConnect are called in SetField so that we only use it in trees and other objects
   {case aObject of
@@ -5734,11 +5725,9 @@ end;
 procedure TKMTerrain.SetObject(const aLoc: TKMPoint; aID: Integer);
 var
   isObjectSet: Boolean;
-  oldObj : Integer;
   H : TKMHouse;
 begin
   isObjectSet := False;
-  oldObj := Land^[aLoc.Y, aLoc.X].Obj;
 
   if gMapElements[aID].IsCorn > 0 then
     if TileIsCornField(aLoc) and (GetCornStage(aLoc) <> gMapElements[aID].IsCorn) then
@@ -5798,12 +5787,6 @@ begin
 
   if not isObjectSet then
   begin
-    if (gMapElements[oldObj].LightRadius > 0) and (gMapElements[oldObj].LightPower > 0) then
-      RemLight(aLoc);
-
-
-    if (gMapElements[aID].LightRadius > 0) and (gMapElements[aID].LightPower > 0) then
-      AddLight(aLoc, gMapElements[aID].LightRadius, gMapElements[aID].LightPower);
 
     Land^[aLoc.Y,aLoc.X].Obj := aID;
     if gMapElements[aID].TreeGrowAge > 0 then
@@ -8038,12 +8021,6 @@ begin
 
     end;
   SetHouse(TKMHouse(aHouse).Position, TKMHouse(aHouse).HouseType, aHouseStage, aOwner, aFlattenTerrain);
-
-  if aHouseStage <> hsNone then
-    AddLight(TKMHouse(aHouse).Entrance, 5, 100)
-  else
-    RemLight(TKMHouse(aHouse).Entrance);
-
 end;
 
 {That is mainly used for minimap now}
@@ -8951,7 +8928,6 @@ begin
   UpdateFences(aRect);
   UpdateRenderHeight(aRect);
   UpdateLighting(aRect);
-  UpdateNightAffection;
 end;
 
 
@@ -9223,7 +9199,6 @@ begin
   SaveStream.Write(fHasDarkPoints);
   SaveStream.Write(fMinDarkValue);
   FallingTrees.SaveToStream(SaveStream);
-  Lights.SaveToStream(SaveStream);
   isTxtStream := SaveStream is TKMemoryStreamText;
 
   if isTxtStream then
@@ -9388,7 +9363,6 @@ begin
   LoadStream.Read(fMinDarkValue);
 
   FallingTrees.LoadFromStream(LoadStream);
-  Lights.LoadFromStream(LoadStream);
 
   for I := 1 to fMapY do
     LoadStream.Read(Land[I,1], SizeOf(Land^[I,1]) * fMapX);
@@ -9821,126 +9795,19 @@ begin
     //gGameParams.Name
 end;
 
-procedure TKMTerrain.UpdateNightAffection;
-var X, Y, I, J : Integer;
-  alights : TKMPointTagList;
-begin
-  if not gGame.Weather.Settings.DynamicLight then
-    Exit;
-  alights := TKMPointTagList.Create;
-
-  for X := 1 to fMapX - 1 do
-    for Y := 1 to fMapY - 1 do
-    begin
-      with gMapElements[Land^[Y, X].Obj] do
-        if (LightRadius > 0) and (LightPower > 0) then
-          alights.Add(KMPoint(X, Y), LightRadius, LightPower);
-
-      Land^[Y, X].NightAffection := 1;
-    end;
-
-  for J := 0 to gHands.Count - 1 do
-    for I := 0 to gHands[J].Houses.Count - 1 do
-      if gHands[J].Houses[I].IsValid then
-        alights.Add(gHands[J].Houses[I].Entrance, 5, 100);
-
-  for I := 0 to alights.Count - 1 do
-    AddLight(alights[I], alights.Tag[I], alights.Tag2[I]);
-
-  FreeAndNil(alights);
-end;
-
-procedure TKMTerrain.UpdateLight(aLoc: TKMPoint; aRadius: Byte; aPower: Byte);
-var validTiles : TKMPointList;
-  I : Integer;
-  night : Single;
-  P : TKMPoint;
-begin
-  if not gGame.Weather.Settings.DynamicLight then
-    Exit;
-  validTiles := TKMPointList.Create;
-  fFinder.GetTilesWithinDistance(aLoc, aRadius, tpNone, validTiles);
-
-  for I := 0 to validTiles.Count - 1 do
-  begin
-    P := validTiles[I];
-    night := EnsureRange(KMLengthDiag(aLoc, P) / aRadius, 0, 1);
-    night :=  (1 - night) * (aPower / 255);
-    night := Sqr(1 - night);
-
-    if night < Land[P.Y, P.X].NightAffection then
-      Land[P.Y, P.X].NightAffection := night;
-  end;
-  FreeAndNil(validTiles);
-end;
-
-procedure TKMTerrain.AddLight(aLoc : TKMPoint; aRadius, aPower : Byte);
-var  aID : Integer;
-begin
-  if not gGame.Weather.Settings.DynamicLight then
-    Exit;
-
-  aID := Lights.IndexOf(aLoc);
-
-  if aID > 0 then
-  begin
-    //sameIndex found
-    //check if it's different, if so update light
-    if (Lights.Tag[aID] <> aRadius) or (Lights.Tag2[aID] <> aPower) then
-    begin
-      Lights.Tag[aID] := aRadius;
-      Lights.Tag2[aID] := aPower;
-      UpdateLight(aLoc, aRadius, aPower);
-    end;
-
-    Exit;
-  end;
-
-  if Lights.Contains(aLoc) then
-    Exit;
-
-  Lights.Add(aLoc, aRadius, aPower);
-  UpdateLight(aLoc, aRadius, aPower);
-end;
-
-procedure TKMTerrain.RemLight(aLoc: TKMPoint);
-var I, ID : Integer;
-  R : Integer;
-  validTiles : TKMPointList;
-  P : TKMPoint;
-begin
-  if not gGame.Weather.Settings.DynamicLight then
-    Exit;
-  ID := Lights.IndexOf(aLoc);
-  if ID = -1 then
-    Exit;
-  R := Lights.Tag[ID];
-  Lights.Delete(ID);
-
-  validTiles := TKMPointList.Create;
-  fFinder.GetTilesWithinDistance(aLoc, R, tpNone, validTiles);
-
-  for I := 0 to validTiles.Count - 1 do
-  begin
-    P := validTiles[I];
-    Land[P.Y, P.X].NightAffection := 1;
-  end;
-
-  //we must update the closest lights so it won't look sharp
-  for I := 0 to Lights.Count - 1 do
-    if KMLengthDiag(Lights[I], aLoc) <= R * 2 then
-      UpdateLight(Lights[I], Lights.Tag[I], Lights.Tag2[I]);
-
-end;
-
 function TKMTerrain.GetNightFactor: Single;
 begin
-  Result := fNightFactor / LocalNightSpeed;
+    Result := fNightFactor / LocalNightSpeed;
 end;
 
 procedure TKMTerrain.SetNightFactor(aValue: Single);
 begin
   fNightFactor := Abs(Round(aValue * LocalNightSpeed));
+end;
+
+procedure TKMTerrain.SetMapEdNightFactor(aNight: Byte);
+begin
+  fNightFactor := Round((aNight / 3) * LocalNightSpeed);
 end;
 
 procedure TKMTerrain.SetMinDarkValue(aValue : Single);

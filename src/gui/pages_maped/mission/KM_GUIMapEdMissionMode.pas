@@ -775,8 +775,7 @@ begin
   gGame.MapTxtInfo.Weather.NightTime := TrackBar_NightTime.Position;
   gGame.MapTxtInfo.Weather.DynamicLight := CheckBox_DynamicLight.Checked;
   gGame.MapTxtInfo.Weather.DynamicShadow := CheckBox_DynamicShadow.Checked;
-
-
+  gGame.UpdateMapEdRenderDevice(gGame.MapTxtInfo.Weather);
   for MD := MISSION_DIFFICULTY_MIN to MISSION_DIFFICULTY_MAX do
     if CheckBox_Difficulty[MD].Checked then
       Include(gGame.MapTxtInfo.DifficultyLevels, MD);

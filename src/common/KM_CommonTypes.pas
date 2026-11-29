@@ -218,6 +218,7 @@ type
     DynamicShadow : Boolean;
     procedure SetDefault;
     procedure SetRealism;
+    procedure SetEditor;
     function Copy : TKMSettingsWeather;
   end;
 
@@ -786,6 +787,23 @@ begin
   NightTime := 7;
   DynamicLight := true;
   //DynamicShadow := false;
+end;
+
+procedure TKMSettingsWeather.SetEditor;
+begin
+  Overwrite := false;
+  Enabled := false;
+  MaxCount := 10;
+  MaxSpawnCount := 4;
+  MinInterval := 100;
+  MaxInterval := 600;
+  MaxLifeTime := 600;
+  MaxCloudSpeed := 0.05;
+  DecParticles := 0;
+  NightSpeed := 10;
+  NightTime := 7;
+  DynamicLight := false;
+  DynamicShadow := false;
 end;
 
 function TKMSettingsWeather.Copy: TKMSettingsWeather;

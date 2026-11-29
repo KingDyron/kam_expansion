@@ -3283,7 +3283,6 @@ begin
     Exit;
   dmgLevel := MaxHealth div 8; //There are 8 fire places for each house, so the increment for each fire level is Max_Health / 8
 
-  gTerrain.AddLight(Entrance, 5 + Round((fDamage / MaxHealth) * 3) , 100 + 5 * Round((fDamage / MaxHealth) * 20) );//update lights, fire gives extra light
 
   CurrentAction.SubActionRem([haFire1, haFire2, haFire3, haFire4, haFire5, haFire6, haFire7, haFire8]);
   if fDamage > 0 * dmgLevel then CurrentAction.SubActionAdd([haFire1]);
@@ -5350,6 +5349,8 @@ begin
                     if CurrentAction <> nil then
                       if PaintHouseWork then
                       gRenderPool.AddHouseWork(fType, fPosition, CurrentAction.SubAction, WorkAnimStep, WorkAnimStepPrev, GetFlagColor);
+
+                    gRenderPool.AddLight(Entrance.X, Entrance.Y, 5 + Round((fDamage / MaxHealth) * 3));//update lights, fire gives extra light
 
                     If (gMySpectator.Selected = self) then
                     begin

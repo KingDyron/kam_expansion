@@ -233,6 +233,7 @@ type
     property MapTxtInfo: TKMMapTxtInfo read fMapTxtInfo;
     procedure ShowMessage(aKind: TKMMessageKind; aTextID: Integer; const aLoc: TKMPoint; aEntityUID: Integer; aHandIndex: TKMHandID);
     procedure ShowMessageLocal(aKind: TKMMessageKind; const aText: UnicodeString; const aLoc: TKMPoint);
+    procedure UpdateMapEdRenderDevice(aWeatherSettings : TKMSettingsWeather);
 
     procedure OverlayUpdate;
     procedure OverlaySet(aHand: TKMHandID; const aMarkup: AnsiString; aParams: array of const);
@@ -795,7 +796,12 @@ begin
     if fParams.MBD = mdbRealism then
       fWeather.Settings.SetRealism;
 
-    fWeather.StartMission;
+    If not fParams.IsMapEditor then
+      fWeather.StartMission
+    else
+      fWeather.Settings.SetEditor;
+
+
     gTerrain.AfterLoadFromFile;
 
     If not fParams.IsMapEditor then
@@ -1953,6 +1959,11 @@ end;
 procedure TKMGame.ShowScriptError(const aMsg: UnicodeString);
 begin
   fGamePlayInterface.MessageIssue(mkQuill, aMsg);
+end;
+
+procedure TKMGame.UpdateMapEdRenderDevice(aWeatherSettings : TKMSettingsWeather);
+begin
+  gRenderPool.UpdateMapEdRenderDevice(aWeatherSettings);
 end;
 
 

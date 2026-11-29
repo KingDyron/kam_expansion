@@ -112,7 +112,7 @@ type
     fLightsCount : Integer;
     fLightsList : array of record
       Loc : TKMPointF;
-      Radius : Integer;
+      Radius : Single;
     end;
 
     fLightFBOInited : Boolean;
@@ -280,7 +280,7 @@ type
 
     procedure RenderSpriteCloud(aId: Integer; aX, aY, aRotation: Single; aAlpha : Single);
 
-    procedure AddLight(aX, aY: Single; aRadius : Integer);
+    procedure AddLight(aX, aY: Single; aRadius : Single);
 
 
 
@@ -292,6 +292,7 @@ type
     procedure SetRotation(aH,aP,aB: Integer);
 
     procedure CreateRenderDevice(aWeatherSettings : TKMSettingsWeather);
+    procedure UpdateMapEdRenderDevice(aWeatherSettings : TKMSettingsWeather);
 
 
     procedure Render(aTickLag: Single);
@@ -403,6 +404,24 @@ begin
     fRenderDevice := TKMRenderDeviceNoShadow.Create
   end else
     fRenderDevice := TKMRenderDeviceCommon.Create;
+end;
+
+procedure TKMRenderPool.UpdateMapEdRenderDevice(aWeatherSettings : TKMSettingsWeather);
+begin
+  Assert(gGameParams.IsMapEditor, 'Render device can only be updated in MapEd');
+
+  If aWeatherSettings.Overwrite then
+  begin
+    gGame.Weather.Settings := aWeatherSettings.Copy;
+    CreateRenderDevice(aWeatherSettings);
+    gTerrain.SetMapEdNightFactor(aWeatherSettings.NightTime);
+  end else
+  begin
+    gGame.Weather.Settings.SetEditor;
+    CreateRenderDevice(gGame.Weather.Settings);
+    gTerrain.SetMapEdNightFactor(gGame.Weather.Settings.NightTime);
+  end;
+
 end;
 
 
@@ -551,15 +570,13 @@ end;
 procedure TKMRenderPool.UpdateLights;
 var ang : Single;
   I, K, L : Integer;
-    rad : Integer;
+    rad : Single;
     P : TKMPointF;
 
 begin
-  if (gGameSettings.Weather.NightTime = 0) and (gGameSettings.Weather.NightSpeed = 0) then
-    Exit;
-  If gGame.Params.IsMapEditor then
-    Exit;
-
+  If not gGame.Params.IsMapEditor then
+    if (gGame.Weather.Settings.NightTime = 0) and (gGame.Weather.Settings.NightSpeed = 0) then
+      Exit;
   If gTerrain = nil then
     Exit;
   If gTerrain.GetNightScale >= 1 then
@@ -573,52 +590,39 @@ begin
   glLoadIdentity; // Reset The View
   glTranslatef(80, 80, 0);
   glScalef(2, 2, 1);
-  glPushAttrib(GL_LINE_BIT or GL_POINT_BIT);
-    //glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA); //Set alpha mode
-    //glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA); //Set alpha mode
-    glBlendFunc(GL_ZERO, GL_ONE_MINUS_SRC_COLOR); //Set alpha mode
+  If gGame.Weather.Settings.DynamicLight then
+  begin
+    glPushAttrib(GL_LINE_BIT or GL_POINT_BIT);
+      //glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA); //Set alpha mode
+      //glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA); //Set alpha mode
+      glBlendFunc(GL_ZERO, GL_ONE_MINUS_SRC_COLOR); //Set alpha mode
 
-    with gGFXData[rxTrees, 1682] do
-    begin
-      TKMRender.BindTexture(Tex.TexID);
-      //render terrain lights
-      glColor4f(1, 1, 1, 1);
-      for L := 0 to gTerrain.Lights.Count - 1 do
+      with gGFXData[rxTrees, 1682] do
       begin
-        P := KMPointF(gTerrain.Lights[L]);
-        P.Y := P.Y - gTerrain.RenderHeightAt(P.X, P.Y);
-        rad := gTerrain.Lights.Tag[L];
-        glPushMatrix;
-          glTranslatef(P.X, P.Y, 0);
-          glBegin(GL_QUADS);
-            glTexCoord2f(Tex.u1,Tex.v1); glVertex2f(-rad, -rad);
-            glTexCoord2f(Tex.u2,Tex.v1); glVertex2f(+rad, -rad);
-            glTexCoord2f(Tex.u2,Tex.v2); glVertex2f(+rad, +rad);
-            glTexCoord2f(Tex.u1,Tex.v2); glVertex2f(-rad, +rad);
-          glEnd;
-        glPopMatrix;
-      end;
-      //render lights from units
-      for L := 0 to fLightsCount - 1 do
-      begin
-        P := fLightsList[L].Loc;
-        P.Y := P.Y - gTerrain.RenderHeightAt(P.X, P.Y);
-        rad := fLightsList[L].Radius;
-        glPushMatrix;
-          glTranslatef(P.X, P.Y, 0);
-          glBegin(GL_QUADS);
-            glTexCoord2f(Tex.u1,Tex.v1); glVertex2f(-rad, -rad);
-            glTexCoord2f(Tex.u2,Tex.v1); glVertex2f(+rad, -rad);
-            glTexCoord2f(Tex.u2,Tex.v2); glVertex2f(+rad, +rad);
-            glTexCoord2f(Tex.u1,Tex.v2); glVertex2f(-rad, +rad);
-          glEnd;
-        glPopMatrix;
+        TKMRender.BindTexture(Tex.TexID);
+        glColor4f(1, 1, 1, 1);
+        //render lights from units
+        for L := 0 to fLightsCount - 1 do
+        begin
+          P := fLightsList[L].Loc;
+          P.Y := P.Y - gTerrain.RenderHeightAt(P.X, P.Y);
+          rad := fLightsList[L].Radius;
+          glPushMatrix;
+            glTranslatef(P.X, P.Y, 0);
+            glBegin(GL_QUADS);
+              glTexCoord2f(Tex.u1,Tex.v1); glVertex2f(-rad, -rad);
+              glTexCoord2f(Tex.u2,Tex.v1); glVertex2f(+rad, -rad);
+              glTexCoord2f(Tex.u2,Tex.v2); glVertex2f(+rad, +rad);
+              glTexCoord2f(Tex.u1,Tex.v2); glVertex2f(-rad, +rad);
+            glEnd;
+          glPopMatrix;
 
+        end;
       end;
-    end;
 
-    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); //Set alpha mode
-  glPopAttrib;
+      glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA); //Set alpha mode
+    glPopAttrib;
+  end;
   glBindFramebuffer(GL_FRAMEBUFFER, 0);
   glViewport(0, 0, fRender.ScreenX, fRender.ScreenY);
   ApplyTransform;
@@ -675,10 +679,9 @@ end;
 
 procedure TKMRenderPool.RenderLights;
 begin
-  if (gGameSettings.Weather.NightTime = 0) and (gGameSettings.Weather.NightSpeed = 0) then
+  if (gGame.Weather.Settings.NightTime = 0) and (gGame.Weather.Settings.NightSpeed = 0) then
     Exit;
-  If gGame.Params.IsMapEditor then
-    Exit;
+
   If gTerrain.GetNightScale >= 1 then
     Exit;
 
@@ -937,6 +940,7 @@ begin
     RenderMapElement4(aIndex,aAnimStep,pX,pY,gMapElements[aIndex].RenderAsTwo,aDoImmediateRender,aDeleting, aOnTop) // 54..57 are grapes, all others are doubles
   else
     RenderMapElement1(aIndex,aAnimStep + pX+pY,pX,pY,True,aDoImmediateRender,aDeleting, aOnTop);
+
 end;
 
 
@@ -1014,6 +1018,9 @@ begin
       gX := gX + Sin(LocY * gTerrain.Land[LocY, LocX].BaseLayer.Rotation) / 3;
       gY := gY + Cos(LocX * gTerrain.Land[LocY, LocX].Height) / 3;
     end;
+
+    if (gMapElements[aIndex].LightRadius > 0) then
+      AddLight(gX, gY, gMapElements[aIndex].LightRadius);
 
     if aDoImmediateRender then
     begin
@@ -2635,7 +2642,7 @@ begin
   glPopMatrix;
 end;
 
-procedure TKMRenderPool.AddLight(aX: Single; aY: Single; aRadius: Integer);
+procedure TKMRenderPool.AddLight(aX: Single; aY: Single; aRadius: Single);
 begin
   If fLightsCount >= length(fLightsList) then
     SetLength(fLightsList, fLightsCount + 16);//book some space
