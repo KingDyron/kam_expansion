@@ -6860,6 +6860,41 @@
 			"PlaceableInEditor" : true, 
 			"SnowPic" : 255, 
 			"AllBlocked" : false
+		}, 
+		{
+			"ObjectID" : 667, 
+			"AnimSteps":[1723], 
+			"PlaceableInEditor" : true, 
+			"SnowPic" : 255, 
+			"AllBlocked" : true
+		}, 
+		{
+			"ObjectID" : 668, 
+			"AnimSteps":[1727], 
+			"PlaceableInEditor" : true, 
+			"SnowPic" : 255, 
+			"AllBlocked" : true
+		}, 
+		{
+			"ObjectID" : 669, 
+			"AnimSteps":[1740], 
+			"PlaceableInEditor" : true, 
+			"SnowPic" : 255, 
+			"AllBlocked" : true
+		}, 
+		{
+			"ObjectID" : 670, 
+			"AnimSteps":[1744], 
+			"PlaceableInEditor" : true, 
+			"SnowPic" : 255, 
+			"AllBlocked" : true
+		}, 
+		{
+			"ObjectID" : 671, 
+			"AnimSteps":[1747], 
+			"PlaceableInEditor" : true, 
+			"SnowPic" : 255, 
+			"AllBlocked" : true
 		}
 	], 
 	"Grain Types":
