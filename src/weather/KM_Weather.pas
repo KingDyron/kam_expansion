@@ -330,20 +330,14 @@ end;
 
 procedure TKMWeather.PaintClouds(aLag : Single);
 var I : Integer;
+  cPos : TKMPointF;
 begin
+  cPos.X :=  fPos.X - fSpeed.X * aLag;
+  cPos.Y :=  fPos.Y - fSpeed.Y * aLag;
 
   for I := 1 to length(fClouds) do
-    gRenderPool.RenderSpriteCloud(fAnims[fState].Animation[fAge], fPos.X + fClouds[I - 1].X, fPos.Y + fClouds[I - 1].Y, 0, 1);
-  gRenderPool.RenderSpriteCloud(fAnims[fState].Animation[fAge], fPos.X, fPos.Y, 0, 1);
-  Exit;
-
-  for I := 1 to length(fClouds) do
-    if fState = wsLoop then
-      gRenderPool.AddAnimation(fPos + fClouds[I - 1], fAnims[fState], fAge div (I + 1), 0, fRX, false, false, 0, true)
-    else
-      gRenderPool.AddAnimation(fPos + fClouds[I - 1], fAnims[fState], fAge, 0, fRX, false, false, 0, true);
-
-  gRenderPool.AddAnimation(fPos, fAnims[fState], fAge, 0, fRX, false, false, 0, true);
+    gRenderPool.RenderSpriteCloud(fAnims[fState].Animation[fAge], cPos.X + fClouds[I - 1].X, cPos.Y + fClouds[I - 1].Y, 0, 1);
+  gRenderPool.RenderSpriteCloud(fAnims[fState].Animation[fAge], cPos.X, cPos.Y, 0, 1);
 end;
 
 constructor TKMWeatherCloudy.Create(aType: TKMWeatherType; aPos: TKMPointF; aSpeed: TKMPointF; aLifeTime: Cardinal; aRX: TRXType);
