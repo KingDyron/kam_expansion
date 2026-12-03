@@ -54,6 +54,7 @@ type
     FromBottom : Boolean;
     AddBevel : Boolean;
     AllignTextToCenter : Boolean;
+    DoScroll : Boolean;
   end;
 
   TKMConsolCommandType = (

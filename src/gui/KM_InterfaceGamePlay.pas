@@ -363,6 +363,7 @@ type
     procedure ShowNetworkLag(aShow: Boolean; aPlayers: TKMByteArray; aIsHost: Boolean);
 
     procedure SetScriptedOverlay(const aText: UnicodeString; const aSettings: TKMOverlayTextSettings);
+    procedure IncOverlayScroll;
 
     procedure UpdateOverlayControls;
     procedure ReleaseDirectionSelector;
@@ -2968,6 +2969,7 @@ begin
     else if aDoShow then
       raise Exception.Create('Wrong message in ShowPlayMore'); // Can become hidden with any message
   end;
+  Button_PlayMore.Visible := gGame.CanContinueGame;
   Panel_PlayMore.Visible := aDoShow;
 end;
 
@@ -3117,8 +3119,13 @@ begin
 
   //add bevel if needed
   Label_ScriptedOverlay.AddBevel := aSettings.AddBevel;
-
+  Label_ScriptedOverlay.SetDoScroll(aSettings.DoScroll);
   UpdateOverlayControls;
+end;
+
+procedure TKMGamePlayInterface.IncOverlayScroll;
+begin
+  Label_ScriptedOverlay.IncSmoothScroll;
 end;
 
 

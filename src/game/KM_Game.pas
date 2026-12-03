@@ -245,6 +245,7 @@ type
     procedure OverlayFromBottom(aHand: TKMHandID; aSet: Boolean);
     procedure OverlayAlignToCenter(aHand: TKMHandID; aSet: Boolean);
     procedure OverlayMaxWidth(aHand: TKMHandID; aSet: Word);
+    procedure OverlaySetScroll(aHand: TKMHandID; aSet: Boolean);
 
     property CampaignName: TKMCampaignId read fCampaignName;
     property CampaignMap: Byte read fCampaignMap;
@@ -2084,6 +2085,17 @@ begin
     gHands[aHand].SetOverlayMaxWidth(aSet);
 end;
 
+procedure TKMGame.OverlaySetScroll(aHand: TKMHandID; aSet: Boolean);
+var
+  I: Integer;
+begin
+  if aHand = HAND_NONE then
+    for I := 0 to gHands.Count - 1 do
+      gHands[I].SetOverlayScroll(aSet)
+  else
+    gHands[aHand].SetOverlayScroll(aSet);
+end;
+
 
 function TKMGame.IsPeaceTime: Boolean;
 begin
@@ -3457,6 +3469,7 @@ begin
 
       Result := True;
 
+      fGamePlayInterface.IncOverlayScroll;
       CheckPauseGameAtTick;
     finally
       // Save rng logger even if game crashed during tick execution, f.e. because of desync

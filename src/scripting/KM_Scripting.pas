@@ -1081,6 +1081,7 @@ begin
     RegisterMethodCheck(c, 'procedure OverlayTextSetAddBevel(aHand: ShortInt; aSet: Boolean)');
     RegisterMethodCheck(c, 'procedure OverlayTextSetFromBottom(aHand: ShortInt; aSet: Boolean)');
     RegisterMethodCheck(c, 'procedure OverlayTextSetMaxWidth(aHand: ShortInt; aSet: Word)');
+    RegisterMethodCheck(c, 'procedure OverlayTextSetScroll(aHand: ShortInt; aSet: Boolean)');
     RegisterMethodCheck(c, 'function PanelControlAdd(aPlayer : Shortint; aInfo : TKMControlInfo) : Integer');
     RegisterMethodCheck(c, 'procedure PanelControlChange(aPlayer : Shortint; aButtonID : Integer; aInfo : TKMControlInfo)');
     RegisterMethodCheck(c, 'procedure PanelControlVisible(aPlayer : Shortint; aButtonID : Integer; aVisible : Boolean)');
@@ -1942,6 +1943,7 @@ begin
       RegisterMethod(@TKMScriptActions.OverlayTextSetAddBevel, 'OverlayTextSetAddBevel');
       RegisterMethod(@TKMScriptActions.OverlayTextSetFromBottom, 'OverlayTextSetFromBottom');
       RegisterMethod(@TKMScriptActions.OverlayTextSetMaxWidth, 'OverlayTextSetMaxWidth');
+      RegisterMethod(@TKMScriptActions.OverlayTextSetScroll, 'OverlayTextSetScroll');
 
       RegisterMethod(@TKMScriptActions.PanelControlAdd, 'PanelControlAdd');
       RegisterMethod(@TKMScriptActions.PanelControlChange, 'PanelControlChange');

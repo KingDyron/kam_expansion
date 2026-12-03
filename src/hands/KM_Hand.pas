@@ -251,6 +251,7 @@ type
     procedure SetOverlayFromBottom(aAdd: Boolean);
     procedure SetOverlayToCenter(aCenter: Boolean);
     procedure SetOverlayMaxWidth(maxWidth: Word);
+    procedure SetOverlayScroll(aDo: Boolean);
     procedure AddAIType(aHandAIType: TKMAIType);
 
     procedure PostLoadMission;
@@ -671,6 +672,7 @@ begin
   fOverlayParams := TKMVarValueList.Create;
   fOverlayTextSettings.WordWrap := False;
   fOverlayTextSettings.Font := fntMetal;
+  fOverlayTextSettings.DoScroll := false;
 
   fHSketch := TKMHouseSketchEdit.Create;
   fFirstHSketch := TKMHouseSketchEdit.Create;
@@ -1445,6 +1447,11 @@ end;
 procedure TKMHand.SetOverlayMaxWidth(maxWidth: Word);
 begin
   fOverlayTextSettings.MaxWidth := maxWidth;
+end;
+
+procedure TKMHand.SetOverlayScroll(aDo: Boolean);
+begin
+  fOverlayTextSettings.DoScroll := aDo;
 end;
 
 procedure TKMHand.SetOverlayTextWordWrap(aWordWrap: Boolean);

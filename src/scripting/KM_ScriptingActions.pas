@@ -279,6 +279,7 @@ type
     procedure OverlayTextSetAddBevel(aHand: Shortint; aSet: Boolean);
     procedure OverlayTextSetFromBottom(aHand: Shortint; aSet: Boolean);
     procedure OverlayTextSetMaxWidth(aHand: Shortint; aSet: Word);
+    procedure OverlayTextSetScroll(aHand: Shortint; aSet: Boolean);
 
     function PanelControlAdd(aPlayer : Shortint; aInfo : TKMControlInfo) : Integer;//returns button ID
     procedure PanelControlChange(aPlayer : Shortint; aButtonID : Integer; aInfo : TKMControlInfo);
@@ -4758,6 +4759,21 @@ begin
     end
     else
       LogParamWarn('Actions.OverlayTextSetMaxWidth', [aHand, aSet]);
+  except
+    gScriptEvents.ExceptionOutsideScript := True; //Don't blame script for this exception
+    raise;
+  end;
+end;
+
+procedure TKMScriptActions.OverlayTextSetScroll(aHand: ShortInt; aSet: Boolean);
+begin
+  try
+    if InRange(aHand, -1, gHands.Count - 1) then //-1 means all players
+    begin
+      gGame.OverlaySetScroll(aHand, aSet);
+    end
+    else
+      LogParamWarn('Actions.OverlayTextSetScroll', [aHand, byte(aSet)]);
   except
     gScriptEvents.ExceptionOutsideScript := True; //Don't blame script for this exception
     raise;

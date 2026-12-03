@@ -95,12 +95,20 @@ type
 
   TKMOverlayLabel = class(TKMLabel)
     protected
+      fDoScroll : Boolean;
+
+      fSmoothScrollToTop: Cardinal; //Delta between this and TimeGetTime affects vertical position
       procedure SetCaption(const aCaption: UnicodeString); override;
     public
       FromBottom,
       AddBevel : Boolean;
 
+      procedure SetDoScroll(aDo : Boolean);
+      procedure IncSmoothScroll;
+
+      procedure PaintScroll;
       procedure Paint;override;
+
   end;
 
   TKMHintLabel = class(TKMLabel)
@@ -370,6 +378,7 @@ uses
   {$IFDEF Unix} LCLIntf, LCLType, {$ENDIF}
   StrUtils, Math,
   KM_ControlsTypes,
+  KM_Game,
   KM_Sound,
   KM_Resource, KM_ResSound, KM_ResSprites,
   KM_Defaults, KM_CommonUtils,
@@ -616,11 +625,58 @@ begin
   //Height := gRes.Fonts[fFont].GetTextSize(fText, tmp).Y + 10;
 end;
 // Send caption to render
+
+procedure TKMOverlayLabel.SetDoScroll(aDo : Boolean);
+begin
+  If fDoScroll <> aDo then
+    fSmoothScrollToTop := 0;
+  fDoScroll := aDo;
+end;
+
+
+procedure TKMOverlayLabel.IncSmoothScroll;
+begin
+  If fDoScroll then
+  begin
+    Inc(fSmoothScrollToTop, 5);
+  end;
+end;
+
+
+
+procedure TKMOverlayLabel.PaintScroll;
+var
+  newTop: Integer;
+  col: Cardinal;
+begin
+  //use parent boundaries here.
+  TKMRenderUI.SetupClipY(Parent.AbsTop, Parent.AbsTop + Parent.Height);
+  newTop := EnsureRange(Parent.AbsTop + Parent.Height - (fSmoothScrollToTop - Trunc(gGame.TickLag * 5)), -MINSHORT, MAXSHORT); //Compute delta and shift by it upwards (Credits page)
+
+  if Enabled then
+    col := FontColor
+  else
+    col := $FF888888;
+
+  If AddBevel then
+    TKMRenderUI.WriteBevel(Parent.AbsLeft - 3, Parent.AbsTop - 3, Parent.Width + 6, Parent.Height + 6);
+  TKMRenderUI.WriteText(Parent.AbsLeft, newTop, Parent.Width, fText, fFont, fTextAlign, col);
+
+  TKMRenderUI.ReleaseClipY;
+end;
+
 procedure TKMOverlayLabel.Paint;
 var
   t: Integer;
   col: Cardinal;
 begin
+
+  If fDoScroll then
+  begin
+    PaintScroll;
+    Exit;
+  end;
+
   inherited;
 
   if Enabled then
@@ -646,6 +702,7 @@ begin
   if fStrikethrough then
     TKMRenderUI.WriteShape(TextLeft, AbsTop + fTextSize.Y div 2 - 2, fTextSize.X, 3, col, $FF000000);
 end;
+
 
 
 procedure TKMHintLabel.SetCaption(const aCaption: UnicodeString);
