@@ -33,6 +33,7 @@
     procedure OverlayTextSetAddBevel(aHand: Shortint; aSet: Boolean);
     procedure OverlayTextSetFromBottom(aHand: Shortint; aSet: Boolean);
     procedure OverlayTextSetMaxWidth(aHand: Shortint; aSet: Word);
+    procedure OverlayTextSetScroll(aHand: Shortint; aSet: Boolean);//makes an effect of the end credits
 
     function PanelControlAdd(aPlayer : Shortint; aInfo : TKMControlInfo) : Integer;//returns button ID
     procedure PanelControlChange(aPlayer : Shortint; aButtonID : Integer; aInfo : TKMControlInfo);

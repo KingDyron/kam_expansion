@@ -105,6 +105,7 @@ type
     fWeather : TKMWeatherCollection;
     fTickLag : Single;
     fCardGame : TKMCardGame;
+    fCanContinueGame : Boolean;
     procedure IssueAutosaveCommand(aAfterPT: Boolean);
     function FindHandToSpec: Integer;
     function CheckIfPieceTimeJustEnded: Boolean;
@@ -273,6 +274,8 @@ type
     property IgnoreConsistencyCheckErrors: Boolean read fIgnoreConsistencyCheckErrors;
 
     property LockedMutex: Boolean read fLockedMutex write fLockedMutex;
+    property CanContinueGame: Boolean read fCanContinueGame;
+
 
     function GetNormalSpeed: Single;
     function GetToggledNormalSpeed: Single;
@@ -479,6 +482,7 @@ begin
 
   gGameSettings.PlayersColorMode := pcmDefault;
   fCheater := false;
+  fCanContinueGame := true;
 end;
 
 
@@ -798,6 +802,7 @@ begin
 
     If not fParams.IsMapEditor then
       fWeather.StartMission;
+    fCanContinueGame := MapTxtInfo.CanContinue;
 
 
     gTerrain.AfterLoadFromFile;
@@ -2495,6 +2500,7 @@ begin
   fScripting.Save(aBodyStream);
   gScriptSounds.Save(aBodyStream);
   aBodyStream.Write(fAIType, SizeOf(fAIType));
+  aBodyStream.Write(fCanContinueGame);
 
   fTextMission.Save(aBodyStream);
 
@@ -2914,6 +2920,7 @@ begin
     fScripting.Load(bodyStream);
     gScriptSounds.Load(bodyStream);
     bodyStream.Read(fAIType, SizeOf(fAIType));
+    bodyStream.Read(fCanContinueGame);
 
     fTextMission := TKMTextLibraryMulti.Create;
     fTextMission.Load(bodyStream);

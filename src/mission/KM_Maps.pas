@@ -65,13 +65,14 @@ type
     IsSpecial: Boolean; // Some missions are defined as special (e.g. tower defence, quest, etc.)
     IsRMG: Boolean; // Missions that were generated via Random Map Generator
     IsPlayableAsSP: Boolean; // Is MP map playable as SP map ?
-
+    CanContinue: Boolean; //can we continue this map after defeat or victory?
     DifficultyLevels: TKMMissionDifficultySet;
 
     BlockTeamSelection: Boolean;
     BlockPeacetime: Boolean;
     BlockFullMapPreview: Boolean;
     Weather : TKMSettingsWeather;
+
 
     constructor Create;
 
@@ -1425,6 +1426,7 @@ begin
     Root.Add('BigDescLibx', fBigDescLibx);
     Root.Add('BigDesc', fBigDesc);
     Root.Add('NameLIBX', fNameLIBX);
+    Root.Add('CanContinue', CanContinue);
     Root.Add('IsCoop', IsCoop);
     Root.Add('IsSpecial', IsSpecial);
     Root.Add('IsRMG', IsRMG);
@@ -1516,6 +1518,7 @@ begin
     fBigDescLibx := Root.I['BigDescLibx'];
     fBigDesc := Root.S['BigDesc'];
     fNameLibx := Root.I['NameLIBX'];
+    CanContinue := Root.GetB('CanContinue', true);
     IsCoop := Root.B['IsCoop'];
     IsSpecial := Root.B['IsSpecial'];
     IsRMG := Root.B['IsRMG'];
@@ -1691,7 +1694,8 @@ begin
             or (fBigDesc <> '') or IsBigDescLibxSet
             or (fNameLibx <> -1)
             or HasDifficultyLevels
-            or Weather.Overwrite);
+            or Weather.Overwrite
+            or not CanContinue);
 end;
 
 
@@ -1730,6 +1734,7 @@ begin
 
   fNameLibx := LIBX_NO_ID;
   fNameTranslated := '';
+  CanContinue := true;
 end;
 
 

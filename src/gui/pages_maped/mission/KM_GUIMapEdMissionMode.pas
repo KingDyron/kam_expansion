@@ -54,7 +54,8 @@ type
           Panel_CheckBoxes: TKMPanel;
             CheckBox_Coop, CheckBox_Special, CheckBox_RMG, CheckBox_PlayableAsSP,
             CheckBox_BlockTeamSelection, CheckBox_BlockPeacetime,
-            CheckBox_BlockFullMapPreview, CheckBox_BlockColorSelection: TKMCheckBox;
+            CheckBox_BlockFullMapPreview, CheckBox_BlockColorSelection,
+            CheckBox_CanContinue: TKMCheckBox;
 
           Button_Difficulty : TKMButton;
           Panel_Difficulty: TKMPanel;
@@ -223,7 +224,7 @@ begin
   Inc(Top, 55);
   TKMLabel.Create(Panel_MissionParams, 0, Top, gResTexts[TX_MAPED_MISSION_PARAMETERS_TITLE], fntMetal, taLeft);
   Inc(Top, 25);
-  TKMBevel.Create(Panel_MissionParams, 0, Top, Panel_MissionParams.Width, 150);
+  TKMBevel.Create(Panel_MissionParams, 0, Top, Panel_MissionParams.Width, 175);
 
   Inc(Top, 5);
   Panel_CheckBoxes := TKMPanel.Create(Panel_MissionParams, 5, Top, Panel_MissionParams.Width - 10, 110);
@@ -240,6 +241,9 @@ begin
     CheckBox_RMG := TKMCheckBox.Create(Panel_CheckBoxes, 0, 60, CHK_W, 20, gResTexts[TX_LOBBY_MAP_RANDOM], fntMetal);
     CheckBox_RMG.Hint := gResTexts[TX_LOBBY_MAP_RANDOM_HINT];
 
+    CheckBox_CanContinue := TKMCheckBox.Create(Panel_CheckBoxes, 0, 80, CHK_W, 20, gResTexts[2383], fntMetal);
+    CheckBox_CanContinue.Hint := gResTexts[2384];
+
     CheckBox_BlockColorSelection := TKMCheckBox.Create(Panel_CheckBoxes, CHK_W + 10, 0, CHK_W, 20, gResTexts[TX_MAPED_MISSION_BLOCK_COLOR_SEL], fntMetal);
     CheckBox_BlockColorSelection.Hint := gResTexts[TX_MAPED_MISSION_BLOCK_COLOR_SEL_HINT];
 
@@ -253,7 +257,7 @@ begin
     CheckBox_BlockFullMapPreview.Hint := gResTexts[TX_MAPED_MISSION_BLOCK_FULL_MAP_PREVIEW_HINT];
 
 
-  Inc(Top, 80);
+  Inc(Top, 100);
   {with TKMLabel.Create(Panel_MissionParams, 0, Top, Panel_MissionParams.Width, 20, gResTexts[TX_MAPED_MISSION_DIFFICULTY_LEVELS], fntMetal, taLeft) do
     Hint := gResTexts[TX_MAPED_MISSION_DIFFICULTY_LEVELS_HINT];
   Inc(Top, 20);
@@ -333,6 +337,7 @@ begin
   CheckBox_Coop.OnClick                := UpdateMapTxtInfo;
   CheckBox_Special.OnClick             := UpdateMapTxtInfo;
   CheckBox_RMG.OnClick                 := UpdateMapTxtInfo;
+  CheckBox_CanContinue.OnClick         := UpdateMapTxtInfo;
   CheckBox_PlayableAsSP.OnClick        := UpdateMapTxtInfo;
   CheckBox_BlockTeamSelection.OnClick  := UpdateMapTxtInfo;
   CheckBox_BlockColorSelection.OnClick := UpdateMapTxtInfo;
@@ -759,6 +764,7 @@ begin
   gGame.MapTxtInfo.BlockColorSelection := CheckBox_BlockColorSelection.Checked;
   gGame.MapTxtInfo.BlockPeacetime      := CheckBox_BlockPeacetime.Checked;
   gGame.MapTxtInfo.BlockFullMapPreview := CheckBox_BlockFullMapPreview.Checked;
+  gGame.MapTxtInfo.CanContinue         := CheckBox_CanContinue.Checked;
 
   gGame.MapTxtInfo.DifficultyLevels := [];
 
@@ -810,6 +816,7 @@ begin
     CheckBox_BlockColorSelection.Checked  := gGame.MapTxtInfo.BlockColorSelection;
     CheckBox_BlockPeacetime.Checked       := gGame.MapTxtInfo.BlockPeacetime;
     CheckBox_BlockFullMapPreview.Checked  := gGame.MapTxtInfo.BlockFullMapPreview;
+    CheckBox_CanContinue.Checked          := gGame.MapTxtInfo.CanContinue;
 
     for MD := MISSION_DIFFICULTY_MIN to MISSION_DIFFICULTY_MAX do
       CheckBox_Difficulty[MD].Checked := MD in gGame.MapTxtInfo.DifficultyLevels;
