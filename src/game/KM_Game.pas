@@ -246,6 +246,8 @@ type
     procedure OverlayAlignToCenter(aHand: TKMHandID; aSet: Boolean);
     procedure OverlayMaxWidth(aHand: TKMHandID; aSet: Word);
     procedure OverlaySetScroll(aHand: TKMHandID; aSet: Boolean);
+    procedure OverlaySetScrollSpeed(aHand: TKMHandID; aSpeed: Single);
+    procedure OverlaySetFontColor(aHand: TKMHandID; aColor: Cardinal);
 
     property CampaignName: TKMCampaignId read fCampaignName;
     property CampaignMap: Byte read fCampaignMap;
@@ -2096,6 +2098,29 @@ begin
     gHands[aHand].SetOverlayScroll(aSet);
 end;
 
+procedure TKMGame.OverlaySetScrollSpeed(aHand: TKMHandID; aSpeed: Single);
+var
+  I: Integer;
+begin
+  if aHand = HAND_NONE then
+    for I := 0 to gHands.Count - 1 do
+      gHands[I].SetOverlayScrollSpeed(aSpeed)
+  else
+    gHands[aHand].SetOverlayScrollSpeed(aSpeed);
+  OverlayUpdate;
+end;
+
+procedure TKMGame.OverlaySetFontColor(aHand: TKMHandID; aColor: Cardinal);
+var
+  I: Integer;
+begin
+  if aHand = HAND_NONE then
+    for I := 0 to gHands.Count - 1 do
+      gHands[I].SetOverlayFontColor(aColor)
+  else
+    gHands[aHand].SetOverlayFontColor(aColor);
+  OverlayUpdate;
+end;
 
 function TKMGame.IsPeaceTime: Boolean;
 begin

@@ -55,6 +55,8 @@ type
     AddBevel : Boolean;
     AllignTextToCenter : Boolean;
     DoScroll : Boolean;
+    ScrollSpeed : Single;
+    FontColor : Cardinal;
   end;
 
   TKMConsolCommandType = (

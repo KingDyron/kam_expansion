@@ -252,6 +252,8 @@ type
     procedure SetOverlayToCenter(aCenter: Boolean);
     procedure SetOverlayMaxWidth(maxWidth: Word);
     procedure SetOverlayScroll(aDo: Boolean);
+    procedure SetOverlayScrollSpeed(aSpeed: Single);
+    procedure SetOverlayFontColor(aColor : Cardinal);
     procedure AddAIType(aHandAIType: TKMAIType);
 
     procedure PostLoadMission;
@@ -673,6 +675,8 @@ begin
   fOverlayTextSettings.WordWrap := False;
   fOverlayTextSettings.Font := fntMetal;
   fOverlayTextSettings.DoScroll := false;
+  fOverlayTextSettings.ScrollSpeed := 5;
+  fOverlayTextSettings.FontColor := $FFFFFFFF;
 
   fHSketch := TKMHouseSketchEdit.Create;
   fFirstHSketch := TKMHouseSketchEdit.Create;
@@ -1452,6 +1456,16 @@ end;
 procedure TKMHand.SetOverlayScroll(aDo: Boolean);
 begin
   fOverlayTextSettings.DoScroll := aDo;
+end;
+
+procedure TKMHand.SetOverlayScrollSpeed(aSpeed: Single);
+begin
+  fOverlayTextSettings.ScrollSpeed := aSpeed;
+end;
+
+procedure TKMHand.SetOverlayFontColor(aColor: Cardinal);
+begin
+  fOverlayTextSettings.FontColor := aColor;
 end;
 
 procedure TKMHand.SetOverlayTextWordWrap(aWordWrap: Boolean);

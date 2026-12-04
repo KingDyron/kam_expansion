@@ -94,16 +94,20 @@ type
   end;
 
   TKMOverlayLabel = class(TKMLabel)
+    private
+      const
+        CENTER_SPEED = 400;
     protected
       fDoScroll : Boolean;
 
-      fSmoothScrollToTop: Cardinal; //Delta between this and TimeGetTime affects vertical position
+      fSmoothScrollToTop, fScrollSpeed: Single; //Delta between this and TimeGetTime affects vertical position
       procedure SetCaption(const aCaption: UnicodeString); override;
     public
       FromBottom,
       AddBevel : Boolean;
 
       procedure SetDoScroll(aDo : Boolean);
+      procedure SetSpeed(aSpeed : Single);
       procedure IncSmoothScroll;
 
       procedure PaintScroll;
@@ -633,12 +637,17 @@ begin
   fDoScroll := aDo;
 end;
 
+procedure TKMOverlayLabel.SetSpeed(aSpeed: Single);
+begin
+  fScrollSpeed := aSpeed;
+end;
 
 procedure TKMOverlayLabel.IncSmoothScroll;
 begin
   If fDoScroll then
   begin
-    Inc(fSmoothScrollToTop, 5);
+    If not (fScrollSpeed >= CENTER_SPEED) then
+      Inc(fSmoothScrollToTop, fScrollSpeed);
   end;
 end;
 
@@ -653,7 +662,10 @@ begin
     Exit;
   //use parent boundaries here.
   TKMRenderUI.SetupClipY(Parent.AbsTop, Parent.AbsTop + Parent.Height);
-  newTop := EnsureRange(Parent.AbsTop + Parent.Height - (fSmoothScrollToTop - Trunc(gGame.TickLag * 5)), -MINSHORT, MAXSHORT); //Compute delta and shift by it upwards (Credits page)
+  If not (fScrollSpeed >= CENTER_SPEED) then
+    newTop := EnsureRange(Parent.AbsTop + Parent.Height - Round(fSmoothScrollToTop - gGame.TickLag * fScrollSpeed), -MINSHORT, MAXSHORT) //Compute delta and shift by it upwards (Credits page)
+  else
+    newTop := (Parent.Height div 2) - (fTextSize.Y div 2);
 
   if Enabled then
     col := FontColor

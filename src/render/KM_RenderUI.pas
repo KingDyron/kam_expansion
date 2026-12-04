@@ -1014,12 +1014,12 @@ var
   procedure DoDrawImages;
   var I, J : Integer;
   begin
+    glColor4ubv(@aColor);
     for I := 0 to picCount - 1 do
       with Pictures[I] do
       begin
         with gGFXData[RX, ID] do
         begin
-          glColor4f(1, 1, 1, 1);
           TKMRender.BindTexture(Tex.TexID);
           glBegin(GL_QUADS);
             glTexCoord2f(Tex.u1, Tex.v1); glVertex2f(X          ,  Y);
@@ -1078,7 +1078,10 @@ begin
         Inc(colors[High(colors)].FirstChar, 9); //Don't color the markup itself
 
       if not aIgnoreMarkupColor then
-      colors[High(colors)].Color := Abs(tmpColor) or $FF000000;
+        If Abs(tmpColor) <> 0 then
+          colors[High(colors)].Color := Abs(tmpColor) or $FF000000
+        else
+          colors[High(colors)].Color := 0;
 
       if not aShowMarkup then
       begin

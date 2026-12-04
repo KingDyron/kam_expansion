@@ -280,6 +280,8 @@ type
     procedure OverlayTextSetFromBottom(aHand: Shortint; aSet: Boolean);
     procedure OverlayTextSetMaxWidth(aHand: Shortint; aSet: Word);
     procedure OverlayTextSetScroll(aHand: Shortint; aSet: Boolean);
+    procedure OverlayTextSetScrollSpeed(aHand: Shortint; aSpeed: Single);
+    procedure OverlayTextSetFontColor(aHand: Shortint; aColor: Cardinal);
 
     function PanelControlAdd(aPlayer : Shortint; aInfo : TKMControlInfo) : Integer;//returns button ID
     procedure PanelControlChange(aPlayer : Shortint; aButtonID : Integer; aInfo : TKMControlInfo);
@@ -4774,6 +4776,36 @@ begin
     end
     else
       LogParamWarn('Actions.OverlayTextSetScroll', [aHand, byte(aSet)]);
+  except
+    gScriptEvents.ExceptionOutsideScript := True; //Don't blame script for this exception
+    raise;
+  end;
+end;
+
+procedure TKMScriptActions.OverlayTextSetScrollSpeed(aHand: Shortint; aSpeed: Single);
+begin
+  try
+    if InRange(aHand, -1, gHands.Count - 1) then //-1 means all players
+    begin
+      gGame.OverlaySetScrollSpeed(aHand, aSpeed);
+    end
+    else
+      LogParamWarn('Actions.OverlayTextSetScrollSpeed', [aHand, aSpeed]);
+  except
+    gScriptEvents.ExceptionOutsideScript := True; //Don't blame script for this exception
+    raise;
+  end;
+end;
+
+procedure TKMScriptActions.OverlayTextSetFontColor(aHand: Shortint; aColor: Cardinal);
+begin
+  try
+    if InRange(aHand, -1, gHands.Count - 1) then //-1 means all players
+    begin
+      gGame.OverlaySetFontColor(aHand, aColor);
+    end
+    else
+      LogParamWarn('Actions.OverlayTextSetFontColor', [aHand, aColor]);
   except
     gScriptEvents.ExceptionOutsideScript := True; //Don't blame script for this exception
     raise;

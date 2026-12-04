@@ -3120,6 +3120,8 @@ begin
   //add bevel if needed
   Label_ScriptedOverlay.AddBevel := aSettings.AddBevel;
   Label_ScriptedOverlay.SetDoScroll(aSettings.DoScroll);
+  Label_ScriptedOverlay.SetSpeed(aSettings.ScrollSpeed);
+  Label_ScriptedOverlay.FontColor := aSettings.FontColor;
   UpdateOverlayControls;
 end;
 

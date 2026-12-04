@@ -34,6 +34,8 @@
     procedure OverlayTextSetFromBottom(aHand: Shortint; aSet: Boolean);
     procedure OverlayTextSetMaxWidth(aHand: Shortint; aSet: Word);
     procedure OverlayTextSetScroll(aHand: Shortint; aSet: Boolean);//makes an effect of the end credits
+    procedure OverlayTextSetScrollSpeed(aHand: Shortint; aSpeed: Single);
+    procedure OverlayTextSetFontColor(aHand: Shortint; aColor: Cardinal);//better use $FFFFFFFF form here
 
     function PanelControlAdd(aPlayer : Shortint; aInfo : TKMControlInfo) : Integer;//returns button ID
     procedure PanelControlChange(aPlayer : Shortint; aButtonID : Integer; aInfo : TKMControlInfo);
