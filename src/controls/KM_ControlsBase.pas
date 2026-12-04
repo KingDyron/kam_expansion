@@ -649,6 +649,8 @@ var
   newTop: Integer;
   col: Cardinal;
 begin
+  If not Visible then
+    Exit;
   //use parent boundaries here.
   TKMRenderUI.SetupClipY(Parent.AbsTop, Parent.AbsTop + Parent.Height);
   newTop := EnsureRange(Parent.AbsTop + Parent.Height - (fSmoothScrollToTop - Trunc(gGame.TickLag * 5)), -MINSHORT, MAXSHORT); //Compute delta and shift by it upwards (Credits page)
@@ -678,7 +680,8 @@ begin
   end;
 
   inherited;
-
+  If not Visible then
+    Exit;
   if Enabled then
     col := FontColor
   else
