@@ -9812,7 +9812,7 @@ end;
 
 procedure TKMTerrain.SetMinDarkValue(aValue : Single);
 begin
-  fMinDarkValue := RoundUpTo(EnsureRange(aValue, 0, 0.5), 0.01);
+  fMinDarkValue := RoundUpTo(EnsureRange(aValue, 0, 0.98), 0.01);
 end;
 
 function TKMTerrain.GetNightScale : Single;
