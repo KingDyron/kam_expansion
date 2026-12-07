@@ -899,7 +899,7 @@ begin
       end
       else
       begin
-        if IsHungry then
+        if IsHungry or (oldThought = thTalk) then
           Thought := oldThought
         else
           Thought := thQuest; //Always show quest when idle, unlike serfs who randomly show it
