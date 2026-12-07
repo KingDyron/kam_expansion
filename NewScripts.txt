@@ -1,5 +1,6 @@
 ﻿Actions: 
 
+    procedure CinematicSetEaseInOut(aPlayer : Shortint; aEaseInOut : Boolean);//movement between points is interpolated non linearly
     procedure CursorCustomSet(aPlayer : Shortint; aMode : TKMCursorRenderType; aTag1, aTag2 : Integer);
 
     procedure DebugShowGrid(aShow : Boolean);
@@ -57,6 +58,7 @@
     procedure ParticleAddWhiteLightning(aX, aY : Single);
     procedure ParticleAddGoldLightning(aX, aY : Single);
     procedure ParticleAddDust(aX, aY : Single);
+    procedure EffectAddGlow(aX: Integer; aY: Integer; aMaxRadius: Byte; aDuration: Integer; aColor: Cardinal);//adds a circle that grows 
 	
     procedure PlayerAddWorkers(const aPlayer: Integer; addBoots: Boolean);//adds workers to every house for a given player
     procedure PlayerAllowFieldEx(const aPlayer: Integer; aFieldType : TKMLockFieldType; aAllow : Boolean);//allows/blocks planning fields

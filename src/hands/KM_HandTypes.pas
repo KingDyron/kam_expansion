@@ -71,6 +71,7 @@ type
     Tick : Cardinal;
     MaxRadius : Byte;
     Color : Cardinal;
+    Duration : Word;
   end;
 
 const CONSOLE_COMMANDS_NAME : array[TKMConsolCommandType] of String = (

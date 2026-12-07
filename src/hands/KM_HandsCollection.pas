@@ -121,7 +121,7 @@ type
     function DoCheckGoals: Boolean;
     procedure PostLoadMission;
 
-    procedure AddPearlActivationAnim(aLoc : TKMPoint; aMaxRadius : Byte; aColor : Cardinal);
+    procedure AddPearlActivationAnim(aLoc : TKMPoint; aMaxRadius : Byte; aDuration : Word; aColor : Cardinal);
 
     function CanHaveAI: Boolean;
     function CanHaveAdvancedAI: Boolean;
@@ -855,7 +855,7 @@ begin
 end;
 
 
-procedure TKMHandsCollection.AddPearlActivationAnim(aLoc : TKMPoint; aMaxRadius : Byte; aColor : Cardinal);
+procedure TKMHandsCollection.AddPearlActivationAnim(aLoc : TKMPoint; aMaxRadius : Byte; aDuration : Word; aColor : Cardinal);
 var paa: TKMPearlActivatedAnim;
 begin
   paa.X := aLoc.X;
@@ -863,6 +863,7 @@ begin
   paa.MaxRadius := aMaxRadius;
   paa.Color := aColor;
   paa.Tick := gGame.Params.Tick;
+  paa.Duration := aDuration;
   fPearlsAnimations.Add(paa);
 end;
 
@@ -1530,7 +1531,7 @@ begin
     PlayerAnimals.UpdateState(aTick); //Animals don't have any AI yet
 
     for I := fPearlsAnimations.Count - 1 downto 0 do
-      If gGame.Params.Tick >= fPearlsAnimations[I].Tick + PEARL_GLOW_ANIM_DURATION then
+      If gGame.Params.Tick >= fPearlsAnimations[I].Tick + fPearlsAnimations[I].Duration then
         fPearlsAnimations.Remove(I);
   finally
     {$IFDEF PERFLOG}
@@ -1657,7 +1658,7 @@ begin
 
   for I := fPearlsAnimations.Count - 1 downto 0 do
   begin
-    step := (gGame.Params.Tick - fPearlsAnimations[I].Tick + gGame.Params.TickFrac) / PEARL_GLOW_ANIM_DURATION;
+    step := (gGame.Params.Tick - fPearlsAnimations[I].Tick + gGame.Params.TickFrac) / fPearlsAnimations[I].Duration;
     step := 1 - (sqr(1 - step));
 
     rad := (step * fPearlsAnimations[I].MaxRadius);

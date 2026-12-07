@@ -233,10 +233,10 @@ begin
         If fReloadTime = fMaxReloadTime then
           case fPearlType of
             ptNone : ;
-            ptValtaria: gHands.AddPearlActivationAnim(PearlCenter, 15, icGreen);
-            ptArium: gHands.AddPearlActivationAnim(PearlCenter, 15, icPink);
-            ptAgros: gHands.AddPearlActivationAnim(PearlCenter, 15, icGreenYellow);
-            ptRalender: gHands.AddPearlActivationAnim(PearlCenter, 15, tcPurple or $FF000000);
+            ptValtaria: gHands.AddPearlActivationAnim(PearlCenter, 15, PEARL_GLOW_ANIM_DURATION, icGreen);
+            ptArium: gHands.AddPearlActivationAnim(PearlCenter, 15, PEARL_GLOW_ANIM_DURATION, icPink);
+            ptAgros: gHands.AddPearlActivationAnim(PearlCenter, 15, PEARL_GLOW_ANIM_DURATION, icGreenYellow);
+            ptRalender: gHands.AddPearlActivationAnim(PearlCenter, 15, PEARL_GLOW_ANIM_DURATION, tcPurple or $FF000000);
           end;
 
       end;
@@ -467,7 +467,7 @@ begin
     If fBuildStage = gRes.Houses.Pearls[fPearlType].StageCount then
     begin
       ActivatePearl;
-      gHands.AddPearlActivationAnim(PearlCenter, 25, icYellow);
+      gHands.AddPearlActivationAnim(PearlCenter, 25, PEARL_GLOW_ANIM_DURATION, icYellow);
       gSoundPlayer.Play(sfxnPearlChoir, PearlCenter, true, 1, false, high(Word));
       gScriptEvents.ProcPearlCompleted(self, fPearlType);
     end

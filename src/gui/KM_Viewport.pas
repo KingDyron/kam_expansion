@@ -19,6 +19,7 @@ type
     fZoom: Single;
     fPanTo, fPanFrom: TKMPointF;
     fPanImmidiately : Boolean;
+    fPanIsEase: Boolean;
     fPanDuration, fPanProgress: Cardinal;
     fToolbarWidth: Integer;
 
@@ -55,6 +56,7 @@ type
     procedure GameSpeedChanged(aFromSpeed, aToSpeed: Single);
     function MapToScreen(const aMapLoc: TKMPointF): TKMPoint;
     procedure PanTo(const aLoc: TKMPointF; aTicksCnt: Cardinal);
+    procedure SetEaseInOut(aSet: Boolean);
     procedure CinematicReset;
 
     procedure TopHillChanged(aValue: Single);
@@ -337,11 +339,17 @@ begin
     SetPosition(aLoc);
 end;
 
+procedure TKMViewport.SetEaseInOut(aSet: Boolean);
+begin
+  fPanIsEase := aSet;
+end;
+
 
 procedure TKMViewport.CinematicReset;
 begin
   fPanFrom := KMPOINTF_INVALID_TILE;
   fPanTo := KMPOINTF_INVALID_TILE;
+  fPanIsEase := false;
 end;
 
 
@@ -384,7 +392,10 @@ begin
         fPanDuration := 0;
       end
       else
-        SetPosition(KMLerp(fPanFrom, fPanTo, fPanProgress / fPanDuration));
+        if fPanIsEase then
+          SetPosition(KMEaseInOutLerp(fPanFrom, fPanTo, fPanProgress / fPanDuration))
+        else
+          SetPosition(KMLerp(fPanFrom, fPanTo, fPanProgress / fPanDuration));
     end;
     Exit;
   end;

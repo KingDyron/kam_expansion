@@ -55,6 +55,7 @@ type
     procedure CinematicStart(aHand: Byte);
     procedure CinematicEnd(aHand: Byte);
     procedure CinematicPanTo(aHand: Byte; X, Y, Duration: Integer);
+    procedure CinematicSetEaseInOut(aHand: Byte; aEase : Boolean);
 
     function  GiveAnimal(aType, X,Y: Integer): Integer;
     function  GiveAnimalEx(aType: TKMUnitType; X,Y: Integer): Integer;
@@ -303,6 +304,7 @@ type
     procedure ParticleAddWhiteLightning(aX, aY : Single);
     procedure ParticleAddGoldLightning(aX, aY : Single);
     procedure ParticleAddDust(aX, aY : Single);
+    procedure EffectAddGlow(aX: Integer; aY: Integer; aMaxRadius: Byte; aDuration: Integer; aColor: Cardinal);
 
     procedure PlayerAddWorkers(const aPlayer: Integer; addBoots: Boolean);
     procedure PlayerAllowFieldEx(const aPlayer: Integer; aFieldType : TKMLockFieldType; aAllow : Boolean);
@@ -431,6 +433,23 @@ begin
     end
     else
       LogIntParamWarn('Actions.CinematicPanTo', [aHand, X, Y, Duration]);
+  except
+    gScriptEvents.ExceptionOutsideScript := True; //Don't blame script for this exception
+    raise;
+  end;
+end;
+
+procedure TKMScriptActions.CinematicSetEaseInOut(aHand: Byte; aEase : Boolean);
+begin
+  try
+    if InRange(aHand, 0, gHands.Count - 1) and (gHands[aHand].Enabled)
+      and gHands[aHand].InCinematic then
+    begin
+      if aHand = gMySpectator.HandID then
+        gGame.GamePlayInterface.Viewport.SetEaseInOut(aEase);
+    end
+    else
+      LogIntParamWarn('Actions.CinematicSetEaseInOut', [aHand, byte(aEase)]);
   except
     gScriptEvents.ExceptionOutsideScript := True; //Don't blame script for this exception
     raise;
@@ -5118,6 +5137,22 @@ begin
     end
     else
       LogIntParamWarn('Actions.ParticleAddDust', []);
+  except
+    gScriptEvents.ExceptionOutsideScript := True; //Don't blame script for this exception
+    raise;
+  end;
+end;
+
+procedure TKMScriptActions.EffectAddGlow(aX: Integer; aY: Integer; aMaxRadius: Byte; aDuration: Integer; aColor: Cardinal);
+begin
+  try
+    //Verify all input parameters
+    if gTerrain.PointFInMapCoords(KMPointF(aX,aY)) then
+    begin
+      gHands.AddPearlActivationAnim(KMPoint(aX, aY), aMaxRadius, aDuration, aColor);
+    end
+    else
+      LogIntParamWarn('Actions.EffectAddGlow', [aX, aY, aMaxRadius, aDuration, aColor]);
   except
     gScriptEvents.ExceptionOutsideScript := True; //Don't blame script for this exception
     raise;

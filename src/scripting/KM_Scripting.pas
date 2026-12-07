@@ -953,6 +953,7 @@ begin
     RegisterMethodCheck(c, 'procedure AIWorkerLimit(aHand: Byte; aLimit: Byte)');
     RegisterMethodCheck(c, 'procedure CinematicEnd(aHand: Byte)');
     RegisterMethodCheck(c, 'procedure CinematicPanTo(aHand: Byte; X, Y: Integer; Duration: Integer)');
+    RegisterMethodCheck(c, 'procedure CinematicSetEaseInOut(aHand: Byte; aEase : Boolean)');
     RegisterMethodCheck(c, 'procedure CinematicStart(aHand: Byte)');
     RegisterMethodCheck(c, 'procedure FogCoverAll(aHand: Byte)');
     RegisterMethodCheck(c, 'procedure FogCoverCircle(aHand: Integer; X, Y: Integer; aRadius: Integer)');
@@ -1104,6 +1105,7 @@ begin
     RegisterMethodCheck(c, 'procedure ParticleAddWhiteLightning(aX, aY : Single)');
     RegisterMethodCheck(c, 'procedure ParticleAddGoldLightning(aX, aY : Single)');
     RegisterMethodCheck(c, 'procedure ParticleAddDust(aX, aY : Single)');
+    RegisterMethodCheck(c, 'procedure EffectAddGlow(aX: Integer; aY: Integer; aMaxRadius: Byte; aDuration: Integer; aColor: Cardinal)');
 
     RegisterMethodCheck(c, 'procedure CursorCustomSet(aPlayer : Shortint; aMode : TKMCursorRenderType; aTag1, aTag2 : Integer)');
     RegisterMethodCheck(c, 'procedure CampaignUnlockMission(aMission: Byte; aUnlocked: Boolean)');
@@ -1833,6 +1835,7 @@ begin
       RegisterMethod(@TKMScriptActions.AIWorkerLimit, 'AIWorkerLimit');
       RegisterMethod(@TKMScriptActions.CinematicEnd, 'CinematicEnd');
       RegisterMethod(@TKMScriptActions.CinematicPanTo, 'CinematicPanTo');
+      RegisterMethod(@TKMScriptActions.CinematicSetEaseInOut, 'CinematicSetEaseInOut');
       RegisterMethod(@TKMScriptActions.CinematicStart, 'CinematicStart');
       RegisterMethod(@TKMScriptActions.FogCoverAll, 'FogCoverAll');
       RegisterMethod(@TKMScriptActions.FogCoverCircle, 'FogCoverCircle');
@@ -1977,6 +1980,7 @@ begin
       RegisterMethod(@TKMScriptActions.ParticleAddWhiteLightning, 'ParticleAddWhiteLightning');
       RegisterMethod(@TKMScriptActions.ParticleAddGoldLightning, 'ParticleAddGoldLightning');
       RegisterMethod(@TKMScriptActions.ParticleAddDust, 'ParticleAddDust');
+      RegisterMethod(@TKMScriptActions.EffectAddGlow, 'EffectAddGlow');
 
       RegisterMethod(@TKMScriptActions.CursorCustomSet, 'CursorCustomSet');
       RegisterMethod(@TKMScriptActions.CampaignUnlockMission, 'CampaignUnlockMission');

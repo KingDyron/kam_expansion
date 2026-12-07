@@ -245,6 +245,10 @@ type
   function KMLerp(const A,B: TKMPoint; MixValue: Single): TKMPointF; overload;
   function KMLerp(const A,B: TKMPointF; MixValue: Single): TKMPointF; overload;
   function KMLerp(const A,B: TKMPointDir; MixValue: Single): TKMPointF; overload;
+  function KMEaseInOutLerp(const A,B: TKMPointF; MixValue: Single): TKMPointF;
+  function KMEaseOutLerp(const A,B: TKMPointF; MixValue: Single): TKMPointF;
+  function KMEaseInLerp(const A,B: TKMPointF; MixValue: Single): TKMPointF;
+  function KMQuadraticLerp(const A,B: TKMPointF; MixValue: Single): TKMPointF;
 
   procedure KMSwapPoints(var A,B: TKMPoint);
   procedure KMSwapPointDir(var A,B: TKMPointDir);
@@ -1455,6 +1459,47 @@ function KMLerp(const A,B: TKMPointDir; MixValue: Single): TKMPointF;
 begin
   Result.X := A.X + (B.X - A.X) * MixValue;
   Result.Y := A.Y + (B.Y - A.Y) * MixValue;
+end;
+
+function KMEaseInOutLerp(const A,B: TKMPointF; MixValue: Single): TKMPointF;
+var C : Single;
+begin
+
+  If MixValue < 0.5 then
+    C := Sqr(MixValue * 2) / 2
+  else
+    C := 1 - 0.5 * Sqr( (1 - MixValue) * 2);
+
+  Result := KMLerp(A, B, C);
+end;
+
+function KMEaseOutLerp(const A,B: TKMPointF; MixValue: Single): TKMPointF;
+var C : Single;
+begin
+  C := 1 - Sqr(1 - MixValue);
+  Result := KMLerp(A, B, C);
+end;
+
+function KMEaseInLerp(const A,B: TKMPointF; MixValue: Single): TKMPointF;
+var C : Single;
+begin
+  C := Sqr(MixValue);
+  Result := KMLerp(A, B, C);
+end;
+
+function KMQuadraticLerp(const A,B: TKMPointF; MixValue: Single): TKMPointF;
+var
+  P1, P2, P3, PN, PM : TKMPointF;
+begin
+
+  P1 := KMLerp(A, KMPointF(B.X, A.Y), MixValue);
+  P2 := KMLerp(KMPointF(B.X, A.Y), KMPointF(A.X, B.Y), MixValue);
+  P3 := KMLerp(KMPointF(A.X, B.Y), B, MixValue);
+
+  PN := KMLerp(P1, P2, MixValue);
+  PM := KMLerp(P2, P3, MixValue);
+  Result := KMLerp(PN, PM, MixValue);
+
 end;
 
 
