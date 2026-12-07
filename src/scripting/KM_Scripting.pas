@@ -1098,6 +1098,13 @@ begin
     RegisterMethodCheck(c, 'procedure PanelResize(aPlayer : Shortint; Left,Top, Width, Height : Integer)');
     RegisterMethodCheck(c, 'procedure PanelExpand(aPlayer: ShortInt; aExpanded: Boolean)');
 
+    RegisterMethodCheck(c, 'procedure ParticleAddFire(aX, aY : Single)');
+    RegisterMethodCheck(c, 'procedure ParticleAddSnow(aX, aY : Single)');
+    RegisterMethodCheck(c, 'procedure ParticleAddRain(aX, aY : Single)');
+    RegisterMethodCheck(c, 'procedure ParticleAddWhiteLightning(aX, aY : Single)');
+    RegisterMethodCheck(c, 'procedure ParticleAddGoldLightning(aX, aY : Single)');
+    RegisterMethodCheck(c, 'procedure ParticleAddDust(aX, aY : Single)');
+
     RegisterMethodCheck(c, 'procedure CursorCustomSet(aPlayer : Shortint; aMode : TKMCursorRenderType; aTag1, aTag2 : Integer)');
     RegisterMethodCheck(c, 'procedure CampaignUnlockMission(aMission: Byte; aUnlocked: Boolean)');
     RegisterMethodCheck(c, 'procedure MapTileSelect(X: Integer; Y: Integer; aSelected: Boolean)');
@@ -1961,7 +1968,16 @@ begin
       RegisterMethod(@TKMScriptActions.PanelControlEnabled, 'PanelControlEnabled');
       RegisterMethod(@TKMScriptActions.PanelControlAlphaStep, 'PanelControlAlphaStep');
       RegisterMethod(@TKMScriptActions.PanelResize, 'PanelResize');
+
       RegisterMethod(@TKMScriptActions.PanelExpand, 'PanelExpand');
+
+      RegisterMethod(@TKMScriptActions.ParticleAddFire, 'ParticleAddFire');
+      RegisterMethod(@TKMScriptActions.ParticleAddSnow, 'ParticleAddSnow');
+      RegisterMethod(@TKMScriptActions.ParticleAddRain, 'ParticleAddRain');
+      RegisterMethod(@TKMScriptActions.ParticleAddWhiteLightning, 'ParticleAddWhiteLightning');
+      RegisterMethod(@TKMScriptActions.ParticleAddGoldLightning, 'ParticleAddGoldLightning');
+      RegisterMethod(@TKMScriptActions.ParticleAddDust, 'ParticleAddDust');
+
       RegisterMethod(@TKMScriptActions.CursorCustomSet, 'CursorCustomSet');
       RegisterMethod(@TKMScriptActions.CampaignUnlockMission, 'CampaignUnlockMission');
       RegisterMethod(@TKMScriptActions.MapTileSelect, 'MapTileSelect');

@@ -297,6 +297,13 @@ type
     procedure PanelResize(aPlayer : Shortint; Left,Top, Width, Height : Integer);
     procedure PanelExpand(aPlayer : Shortint; aExpanded : Boolean);
 
+    procedure ParticleAddFire(aX, aY : Single);
+    procedure ParticleAddSnow(aX, aY : Single);
+    procedure ParticleAddRain(aX, aY : Single);
+    procedure ParticleAddWhiteLightning(aX, aY : Single);
+    procedure ParticleAddGoldLightning(aX, aY : Single);
+    procedure ParticleAddDust(aX, aY : Single);
+
     procedure PlayerAddWorkers(const aPlayer: Integer; addBoots: Boolean);
     procedure PlayerAllowFieldEx(const aPlayer: Integer; aFieldType : TKMLockFieldType; aAllow : Boolean);
     function PlanFieldAdd(aHand, X, Y: Integer; aFIeldType : TKMLockFieldType): Boolean;
@@ -349,6 +356,7 @@ uses
   KM_Resource, KM_ResUnits, KM_Hand, KM_ResMapElements,
   KM_PathFindingRoad,
   KM_Terrain,
+  KM_Particles,
   KM_ResTileset, KM_ResDevelopment,
   KM_SpecialAnim, KM_Music,
   KM_CommonUtils, KM_CommonClasses, KM_CommonClassesExt;
@@ -5019,6 +5027,101 @@ begin
     raise;
   end;
 
+end;
+procedure TKMScriptActions.ParticleAddFire(aX, aY : Single);
+begin
+  try
+    //Verify all input parameters
+    if gTerrain.PointFInMapCoords(KMPointF(aX,aY)) then
+    begin
+      gParticles.AddFireParticle(KMPointF(aX,aY));
+    end
+    else
+      LogIntParamWarn('Actions.ParticleAddFire', []);
+  except
+    gScriptEvents.ExceptionOutsideScript := True; //Don't blame script for this exception
+    raise;
+  end;
+end;
+
+procedure TKMScriptActions.ParticleAddSnow(aX, aY : Single);
+begin
+  try
+    //Verify all input parameters
+    if gTerrain.PointFInMapCoords(KMPointF(aX,aY)) then
+    begin
+      gParticles.AddSnow(KMPointF(aX,aY));
+    end
+    else
+      LogIntParamWarn('Actions.ParticleAddSnow', []);
+  except
+    gScriptEvents.ExceptionOutsideScript := True; //Don't blame script for this exception
+    raise;
+  end;
+end;
+
+procedure TKMScriptActions.ParticleAddRain(aX, aY : Single);
+begin
+  try
+    //Verify all input parameters
+    if gTerrain.PointFInMapCoords(KMPointF(aX,aY)) then
+    begin
+      gParticles.AddRain(KMPointF(aX,aY));
+    end
+    else
+      LogIntParamWarn('Actions.ParticleAddRain', []);
+  except
+    gScriptEvents.ExceptionOutsideScript := True; //Don't blame script for this exception
+    raise;
+  end;
+end;
+
+procedure TKMScriptActions.ParticleAddWhiteLightning(aX, aY : Single);
+begin
+  try
+    //Verify all input parameters
+    if gTerrain.PointFInMapCoords(KMPointF(aX,aY)) then
+    begin
+      gParticles.AddWhiteLightning(KMPointF(aX,aY));
+    end
+    else
+      LogIntParamWarn('Actions.ParticleAddWhiteLightning', []);
+  except
+    gScriptEvents.ExceptionOutsideScript := True; //Don't blame script for this exception
+    raise;
+  end;
+end;
+
+procedure TKMScriptActions.ParticleAddGoldLightning(aX, aY : Single);
+begin
+  try
+    //Verify all input parameters
+    if gTerrain.PointFInMapCoords(KMPointF(aX,aY)) then
+    begin
+      gParticles.AddGoldLightning(KMPointF(aX,aY));
+    end
+    else
+      LogIntParamWarn('Actions.ParticleAddGoldLightning', []);
+  except
+    gScriptEvents.ExceptionOutsideScript := True; //Don't blame script for this exception
+    raise;
+  end;
+end;
+
+procedure TKMScriptActions.ParticleAddDust(aX, aY : Single);
+begin
+  try
+    //Verify all input parameters
+    if gTerrain.PointFInMapCoords(KMPointF(aX,aY)) then
+    begin
+      gParticles.AddDustParticle(KMPointF(aX,aY));
+    end
+    else
+      LogIntParamWarn('Actions.ParticleAddDust', []);
+  except
+    gScriptEvents.ExceptionOutsideScript := True; //Don't blame script for this exception
+    raise;
+  end;
 end;
 
 procedure TKMScriptActions.CursorCustomSet(aPlayer : Shortint; aMode : TKMCursorRenderType; aTag1, aTag2 : Integer);

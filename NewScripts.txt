@@ -51,6 +51,13 @@
     procedure PanelResize(aPlayer : Shortint; Left,Top, Width, Height : Integer);
     procedure PanelExpand(aPlayer : Shortint; aExpanded : Boolean);
 
+    procedure ParticleAddFire(aX, aY : Single);
+    procedure ParticleAddSnow(aX, aY : Single);
+    procedure ParticleAddRain(aX, aY : Single);
+    procedure ParticleAddWhiteLightning(aX, aY : Single);
+    procedure ParticleAddGoldLightning(aX, aY : Single);
+    procedure ParticleAddDust(aX, aY : Single);
+	
     procedure PlayerAddWorkers(const aPlayer: Integer; addBoots: Boolean);//adds workers to every house for a given player
     procedure PlayerAllowFieldEx(const aPlayer: Integer; aFieldType : TKMLockFieldType; aAllow : Boolean);//allows/blocks planning fields
     function PlanFieldAdd(aHand, X, Y: Integer; aFIeldType : TKMLockFieldType): Boolean;//Returns true if the field plan was added

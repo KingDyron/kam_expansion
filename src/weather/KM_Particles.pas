@@ -27,6 +27,7 @@ type
       procedure AddWeatherParticle(aStartPos : TKMPointF; aClimate : TKMTerrainClimate);
       procedure AddDustParticle(aStartPos : TKMPointF);
       procedure AddUnitEffectParticle(aStartPos : TKMPointF; aEffect : TKMUnitEffectType);
+      procedure AddFireParticle(aStartPos : TKMPointF);
 
       procedure Delete(aIndex : Integer);
 
@@ -66,7 +67,8 @@ begin
                       Anim(0, 0, [1034]),//snow
                       Anim(0, 0, [1035]),//snow
                       Anim(0, 0, [1036]),//snow
-                      Anim(0, 0, [1037])//snow
+                      Anim(0, 0, [1037]),//snow
+                      Anim(0, 0, [1752, 1753, 1754, 1755, 1756, 1757, 1758, 1759])//fire
                     ]
 end;
 
@@ -181,6 +183,21 @@ begin
       rSpeed, //speed/vector
       15, rxGui, //lifeTime, rxType
       gRes.Units.EffectAnim[aEffect],
+      true
+    );
+end;
+
+procedure TKMParticlesCollection.AddFireParticle(aStartPos : TKMPointF);
+const MAX_SPEED_X = 0.04;
+var rSpeed : TKMPointF;
+begin
+  rSpeed.X := (Random(100) / 100 * MAX_SPEED_X) - MAX_SPEED_X / 2;
+  rSpeed.Y := -Random(100) / 100 / 10 - 0.02;
+  aStartPos.X := aStartPos.X + (Random * 0.2) - 0.1;
+  Add(aStartPos, //startpos
+      rSpeed, //speed/vector
+      8, rxTrees, //lifeTime, rxType
+      ParticlesAnims[14],
       true
     );
 end;
