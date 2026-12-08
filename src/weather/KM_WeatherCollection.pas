@@ -40,7 +40,8 @@ implementation
 uses
   SysUtils,
   KM_CommonUtils,
-  KM_Terrain, KM_TerrainTypes;
+  KM_Terrain, KM_TerrainTypes, KM_ResTileset;
+
 constructor TKMWeatherCollection.Create;
 begin
   Inherited;
@@ -157,7 +158,9 @@ begin
   //get random pos
   P.X := KaMRandom(gTerrain.MapX - 1, 'TKMWeatherCollection.SpawnNewWeather 1');
   P.Y := KaMRandom(gTerrain.MapX - 1, 'TKMWeatherCollection.SpawnNewWeather 2');
-
+  If gTerrain.TileInMapCoords(P) then
+    If not gTerrain.Land^[P.Y, P.X].TileOverlay2.CanSpawnWeather then
+      Exit;
   speed.X := KaMRandomS2(Settings.MaxCloudSpeed, 'TKMWeatherCollection.SpawnNewWeather 3');
   speed.Y := KaMRandomS2(Settings.MaxCloudSpeed, 'TKMWeatherCollection.SpawnNewWeather 4');
   lifeTime := 100 + KaMRandom(100 + Settings.MaxLifeTime, 'TKMWeatherCollection.SpawnNewWeather 5'); //weather should not live longer than 1.5 minutes

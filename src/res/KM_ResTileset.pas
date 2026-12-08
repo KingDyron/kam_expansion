@@ -19,8 +19,10 @@ type
   TKMTilesParamsArray = array{ [0..TILES_CNT-1]} of TKMTileParams;
 
 
-  TKMTerrainOverlayFunction = (tofNone, tofRoadDig, tofRoad, tofInfinity, tofBlock, tofBlockBuilding, tofStopGrowing, tofAllowBuild,
-                              tofSnow, tofRoadWalk, tofSand, tofWalk);
+  TKMTerrainOverlayFunction = (tofNone,
+                              tofRoadDig, tofRoad, tofInfinity, tofBlock, tofBlockBuilding,
+                              tofStopGrowing, tofAllowBuild, tofSnow, tofRoadWalk, tofSand,
+                              tofWalk, tofNoWeather);
   //tofNone = decorative tile overlay
 
   {TKMTileOverlay = byte;(toNone, toDig1, toDig2, toDig3, toDig4, toRoad,
@@ -153,6 +155,7 @@ type
     function IsRoadWalkable: Boolean;
     function IsSand : Boolean;
     function AllowsWalking : Boolean;
+    function CanSpawnWeather : Boolean;
   end;
 
 const
@@ -1097,6 +1100,10 @@ end;
 function TKMTerrainOverlayHelper.AllowsWalking : Boolean;
 begin
   Result := gRes.Tileset.Overlay[Word(self)].funct = tofWalk;
+end;
+function TKMTerrainOverlayHelper.CanSpawnWeather : Boolean;
+begin
+  Result := gRes.Tileset.Overlay[Word(self)].funct <> tofNoWeather;
 end;
 
 end.

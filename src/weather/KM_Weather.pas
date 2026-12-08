@@ -125,7 +125,7 @@ uses
       KM_RenderPool,
       KM_Particles,
       KM_CommonUtils, KM_CommonHelpers,
-      KM_Terrain,
+      KM_Terrain, KM_ResTileSet,
       KM_ResSound, KM_Sound;
 
 constructor TKMWeather.Create(aType : TKMWeatherType; aPos, aSpeed : TKMPointF; aLifeTime : Cardinal; aRX: TRXType);
@@ -249,10 +249,17 @@ end;
 
 procedure TKMWeather.SetClimate;
 var oldC : TKMTerrainClimate;
+  P : TKMPoint;
 begin
   oldC := fCurrentClimate;
+  P := KMPoint(fPos);
+  fCurrentClimate := gTerrain.FindBestClimatType(P);
 
-  fCurrentClimate := gTerrain.FindBestClimatType(KMPoint(fPos));
+  //don't allow weather on non weather tiles
+  If gTerrain.TileInMapCoords(P) then
+  If not gTerrain.Land^[P.Y, P.X].TileOverlay2.CanSpawnWeather then
+    Inc(fAge, 1000);
+
   //let it disappear earlier when it passes different climates
   if fCurrentClimate <> oldC then
     Inc(fAge, 100);
@@ -316,8 +323,6 @@ begin
     end;
     fSoundPlayedAt := gGameApp.GlobalTickCount;
   end;
-
-
 end;
 
 

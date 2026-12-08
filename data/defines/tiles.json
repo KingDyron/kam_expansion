@@ -1299,7 +1299,8 @@
 	{"ID": 1234, "Iron" : 1, "Walkable": true, "Roadable": true, "CornersTerKinds": ["tkBarrenLand", "tkIron", "tkBarrenLand", "tkBarrenLand"]},	
 	{"ID": 1235, "Gold" : 1, "Walkable": false, "Roadable": false, "CornersTerKinds": ["tkGold", "tkGold", "tkBarrenLand", "tkGold"]},
 	{"ID": 1236, "Gold" : 1, "Walkable": true, "Roadable": false, "CornersTerKinds": ["tkGold", "tkGold", "tkBarrenLand", "tkBarrenLand"]},
-	{"ID": 1237, "Gold" : 1, "Walkable": true, "Roadable": true, "CornersTerKinds": ["tkBarrenLand", "tkGold", "tkBarrenLand", "tkBarrenLand"]}
+	{"ID": 1237, "Gold" : 1, "Walkable": true, "Roadable": true, "CornersTerKinds": ["tkBarrenLand", "tkGold", "tkBarrenLand", "tkBarrenLand"]},
+	{"ID": 1238, "Walkable": true, "Roadable": true, "CornersTerKinds": ["tkBarrenLand", "tkGold", "tkBarrenLand", "tkBarrenLand"]}
 
   ],
   "Overlays" : [
@@ -1384,7 +1385,8 @@
 	{"TileID": 1037, "IsFirstLayer": false, "Visible": true, "ViewInGame": true, "CanTree" : false, "Function" : 0, "Hint" : 0},  
 	{"TileID": 1038, "IsFirstLayer": false, "Visible": true, "ViewInGame": true, "CanTree" : false, "Function" : 0, "Hint" : 0},
 	{"TileID": 1110, "IsFirstLayer": false, "IsFrontLayer": true, "Visible": true, "ViewInGame": true, "CanTree" : false, "Function" : 11, "Hint" : 0},  
-	{"TileID": 1111, "IsFirstLayer": false, "IsFrontLayer": true, "Visible": true, "ViewInGame": true, "CanTree" : false, "Function" : 11, "Hint" : 0}   
+	{"TileID": 1111, "IsFirstLayer": false, "Visible": true, "ViewInGame": true, "CanTree" : false, "Function" : 11, "Hint" : 0},  
+	{"TileID": 1238, "IsFirstLayer": false, "Visible": false, "ViewInGame": false, "CanTree" : false, "Function" : 12, "Hint" : 2385}   
   ],
   
   "OverlayGuiOrder" : [0, 1, 2, 3, 4, 5,
@@ -1402,7 +1404,7 @@
 	0,
 	50, 51, 52, 54, 53, 55,
 	0,
-	56,57
+	58
 	]
   
 }
