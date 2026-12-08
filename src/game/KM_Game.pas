@@ -932,7 +932,7 @@ begin
 
   fIsStarted := True;
   fIsJustStarted := True; // Mark game as just started
-
+  gRes.Tileset.ResetTileOverlayVisibility;
   gLog.AddTime('After game start', True);
 
 end;

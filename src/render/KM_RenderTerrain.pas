@@ -869,8 +869,8 @@ const
   end;
 var
   road, ID, rot: Word;
-  to1, to2 : TKMTerrainOverlayParams;
-  to3: TKMTileOverlay;
+  toP1, toP2 : TKMTerrainOverlayParams;
+  to1, to2,to3: TKMTileOverlay;
 begin
 
   //Fake tiles for MapEd fields
@@ -881,11 +881,15 @@ begin
       1:  RenderTile(gGame.MapEditor.LandMapEd^[pY, pX].CornOrWineTerrain, pX, pY, 0, DoHighlight, HighlightColor); // Corn
       2:  RenderTile(gGame.MapEditor.LandMapEd^[pY, pX].CornOrWineTerrain, pX, pY, 0, DoHighlight, HighlightColor); //Wine
     end;
-  to1 := gTerrain.Land^[pY, pX].TileOverlay.Params;
-  to2 := gTerrain.Land^[pY, pX].TileOverlay2.Params;
-  if gTerrain.Land^[pY, pX].TileOverlay2 <> OVERLAY_NONE then
-    If (gGameParams.IsMapEditor or to2.ViewInGame) and to2.RenderFirst then
-      RenderTile(IfThen(not gGameParams.IsMapEditor and (to2.ViewAs > 0), to2.ViewAs, to2.TileID), pX, pY, IfThen(to2.Rotate, gTerrain.Land^[pY,pX].BaseLayer.Rotation, 0), DoHighlight, HighlightColor);
+  to1 := gTerrain.Land^[pY, pX].TileOverlay;
+  to2 := gTerrain.Land^[pY, pX].TileOverlay2;
+
+  toP1 := to1.Params;
+  toP2 := to2.Params;
+
+  if (to2 <> OVERLAY_NONE) and gRes.Tileset.TileOverlayVisible[to2] then
+    If (gGameParams.IsMapEditor or toP2.ViewInGame) and toP2.RenderFirst then
+      RenderTile(IfThen(not gGameParams.IsMapEditor and (toP2.ViewAs > 0), toP2.ViewAs, toP2.TileID), pX, pY, IfThen(toP2.Rotate, gTerrain.Land^[pY,pX].BaseLayer.Rotation, 0), DoHighlight, HighlightColor);
 
   //coal is rendered under the road
   {if gTerrain.Land^[pY, pX].TileOverlay2 in (COAL_LIKE_OVERLAYS - [toInfinityCoal, toInfinityClay]) then
@@ -903,7 +907,7 @@ begin
                       RenderTile(TILE_OVERLAY_IDS[toClay5], pX, pY, 0, DoHighlight, HighlightColor);
   end;}
 
-  if to1.funct = tofRoad then
+  if (toP1.funct = tofRoad) and gRes.Tileset.TileOverlayVisible[to1] then
   begin
     road := 0;
     if (pY - 1 >= 0) then
@@ -923,21 +927,21 @@ begin
 
     RenderTile(ID, pX, pY, rot, DoHighlight, HighlightColor);
   end else
-  if gTerrain.Land^[pY, pX].TileOverlay <> OVERLAY_NONE then
-    RenderTile(gTerrain.Land^[pY, pX].TileOverlay.TileID, pX, pY,  IfThen(to1.Rotate, gTerrain.Land^[pY,pX].BaseLayer.Rotation, 0), DoHighlight, HighlightColor);
+  if (to1 <> OVERLAY_NONE) and gRes.Tileset.TileOverlayVisible[to1] then
+    RenderTile(gTerrain.Land^[pY, pX].TileOverlay.TileID, pX, pY,  IfThen(toP1.Rotate, gTerrain.Land^[pY,pX].BaseLayer.Rotation, 0), DoHighlight, HighlightColor);
 
-  if gTerrain.Land^[pY, pX].TileOverlay2 <> OVERLAY_NONE then
+  if (to2 <> OVERLAY_NONE) and gRes.Tileset.TileOverlayVisible[to2]  then
   begin
-    If to2.FrontLayer then
+    If toP2.FrontLayer then
     begin
-      If (gGameParams.IsMapEditor or to2.ViewInGame) then
+      If (gGameParams.IsMapEditor or toP2.ViewInGame) then
         gRenderPool.RenderList.AddTile(pX, pY,
-                                      IfThen(not gGameParams.IsMapEditor and (to2.ViewAs > 0), to2.ViewAs, to2.TileID),
-                                      IfThen(to2.Rotate, gTerrain.Land^[pY,pX].BaseLayer.Rotation, 0));
+                                      IfThen(not gGameParams.IsMapEditor and (toP2.ViewAs > 0), toP2.ViewAs, toP2.TileID),
+                                      IfThen(toP2.Rotate, gTerrain.Land^[pY,pX].BaseLayer.Rotation, 0));
 
     end else
     begin
-      If to2.HasRoadConnection then
+      If toP2.HasRoadConnection then
       begin
         to3 := gTerrain.Land^[pY, pX].TileOverlay2;
         road := 0;
@@ -949,13 +953,13 @@ begin
           road := road + Byte(gTerrain.Land^[pY + 1, pX].TileOverlay2 = to3) shl 2;
         if (pX - 1 >= 1) then
           road := road + Byte(gTerrain.Land^[pY, pX - 1].TileOverlay2 = to3) shl 3;
-        ID := to2.RoadConnection[road].Tile;
-        rot := to2.RoadConnection[road].Rot;
+        ID := toP2.RoadConnection[road].Tile;
+        rot := toP2.RoadConnection[road].Rot;
         RenderTile(ID, pX, pY, rot, DoHighlight, HighlightColor);
         //RenderTile(762 + rot, pX, pY, 0, DoHighlight, HighlightColor);
       end else
-      If (gGameParams.IsMapEditor or to2.ViewInGame) and not to2.RenderFirst then
-        RenderTile(IfThen(not gGameParams.IsMapEditor and (to2.ViewAs > 0), to2.ViewAs, to2.TileID), pX, pY,  IfThen(to2.Rotate, gTerrain.Land^[pY,pX].BaseLayer.Rotation, 0), DoHighlight, HighlightColor);
+      If (gGameParams.IsMapEditor or toP2.ViewInGame) and not toP2.RenderFirst then
+        RenderTile(IfThen(not gGameParams.IsMapEditor and (toP2.ViewAs > 0), toP2.ViewAs, toP2.TileID), pX, pY,  IfThen(toP2.Rotate, gTerrain.Land^[pY,pX].BaseLayer.Rotation, 0), DoHighlight, HighlightColor);
 
     end;
   end;

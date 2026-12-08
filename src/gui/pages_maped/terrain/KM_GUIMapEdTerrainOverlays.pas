@@ -2,7 +2,7 @@ unit KM_GUIMapEdTerrainOverlays;
 {$I KaM_Remake.inc}
 interface
 uses
-   Math, SysUtils,
+   Math, SysUtils, Classes,
    KM_InterfaceDefaults,
    KM_Controls, KM_ControlsBase, KM_ControlsSwitch, KM_ControlsTrackBar,
    KM_Defaults, KM_Pics, KM_TerrainTypes;
@@ -13,13 +13,14 @@ type
     fLastOverlay: Word;
 
     procedure OverlayChange(Sender: TObject);
+    procedure OverlayChangeShift(Sender: TObject; Shift: TShiftState);
     procedure OverlaySet(aIndex: Integer);
     procedure OverlayRefresh(Sender: TObject);
   protected
     Panel_Overlays: TKMPanel;
     CheckBox_Override : TKMCheckBox;
     CheckBox_ApplyOnRoad : TKMCheckBox;
-    OverlaysTable: array of TKMButtonFlat;
+    OverlaysTable: array of TKMButtonFlatBlock;
 
     BrushSize: TKMTrackBar;
     BrushCircle: TKMButtonFlat;
@@ -139,7 +140,7 @@ begin
       Continue;
     end;
     SetLength(OverlaysTable, J + 1);
-    OverlaysTable[J] := TKMButtonFlat.Create(Panel_Overlays, 9 + (C mod BTNS_PER_ROW) * BTN_SIZE,
+    OverlaysTable[J] := TKMButtonFlatBlock.Create(Panel_Overlays, 9 + (C mod BTNS_PER_ROW) * BTN_SIZE,
                                                              top + (C div BTNS_PER_ROW) * BTN_SIZE,
                                                              BTN_SIZE,
                                                              BTN_SIZE,
@@ -147,8 +148,11 @@ begin
                                                              rxTiles);
     OverlaysTable[J].Tag := TTO;
     if gRes.Tileset.Overlay[TTO].Hint > 0 then
-      OverlaysTable[J].Hint := gResTexts[gRes.Tileset.Overlay[TTO].Hint];
-    OverlaysTable[J].OnClick := OverlayChange;
+    begin
+      OverlaysTable[J].Hint := gResTexts[gRes.Tileset.Overlay[TTO].Hint] + '||' + gResTexts[2386];
+    end else
+      OverlaysTable[J].Hint := gResTexts[2386];
+    OverlaysTable[J].OnClickShift := OverlayChangeShift;
 
     if gRes.Tileset.Overlay[TTO].HasRoadConnection then
       OverlaysTable[J].BackBevelColor := $55FF0000;
@@ -188,6 +192,27 @@ begin
       gCursor.MapEdOverlayOnRoad := OverlaysTable[I].Tag;
     end;
 
+end;
+
+procedure TKMMapEdTerrainOverlays.OverlayChangeShift(Sender: TObject; Shift: TShiftState);
+var
+  I, J : Integer;
+begin
+  If ssRight in Shift then
+  begin
+    for I := Low(OverlaysTable) to High(OverlaysTable) do
+      if Sender = OverlaysTable[I] then
+      begin
+        J := OverlaysTable[I].Tag;
+        gRes.Tileset.TileOverlayVisible[J] := not gRes.Tileset.TileOverlayVisible[J];
+
+        If gRes.Tileset.TileOverlayVisible[J] then
+          OverlaysTable[I].SetBlock(0)
+        else
+          OverlaysTable[I].SetBlock(4);
+      end;
+  end else
+    OverlayChange(Sender);
 end;
 
 

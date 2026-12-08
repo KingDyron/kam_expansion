@@ -87,7 +87,7 @@ type
 //      u2: Byte; // 0/1 Boolean? seems to have no logical explanation
 //      u3: Byte; // 1/2/4/8 bitfield, seems to have no logical explanation
 //    end;
-
+    TileOverlayVisible : array of Boolean;//tile overlay visibility can be disabled in MapEd.
     constructor Create;
     destructor Destroy; override;
 
@@ -122,6 +122,7 @@ type
     function TileIsEdge(aTile: Word): Boolean;
 
 //    procedure SaveToXML;
+    procedure ResetTileOverlayVisibility;
 
     procedure SaveToJson(aCompact: Boolean = False; aSaveStream: TKMemoryStream = nil);
     function LoadFromJson(aPath : String) : Cardinal;
@@ -531,6 +532,12 @@ begin
   end;
 end;
 
+procedure TKMResTileset.ResetTileOverlayVisibility;
+var I : Integer;
+begin
+  for I := 0 to High(TileOverlayVisible) do
+    TileOverlayVisible[I] := true;
+end;
 
 // Check if requested tile is water suitable for fish and/or sail. No waterfalls, but swamps/shallow water allowed
 function TKMResTileset.TileIsWater(aTile: Word): Boolean;
@@ -943,6 +950,8 @@ begin
 
     nTiles := nRoot.A['Overlays'];
     SetLength(fOverlays, Min(nTiles.Count, 255));
+    SetLength(TileOverlayVisible, length(fOverlays));
+    ResetTileOverlayVisibility;
     for I := 0 to high(fOverlays) do
       with fOverlays[I] do
       begin
