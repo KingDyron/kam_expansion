@@ -22,8 +22,8 @@ const
   FPS_INTERVAL          = 1000;         //Time in ms between FPS measurements, bigger value = more accurate result
   MENU_DESIGN_X         = 1024;         //Thats the size menu was designed for. All elements are placed in this size
   MENU_DESIGN_Y         = 768;          //Thats the size menu was designed for. All elements are placed in this size
-  MIN_RESOLUTION_WIDTH  = 1024;         //Lowest supported resolution X
-  MIN_RESOLUTION_HEIGHT = 800;          //Lowest supported resolution Y
+  MIN_RESOLUTION_WIDTH  = 1920;         //Lowest supported resolution X
+  MIN_RESOLUTION_HEIGHT = 1080;          //Lowest supported resolution Y
   MIN_NIGHT_DARKNESS    = 0.2;
   NIGHT_SPEED           = 360;
   MAX_NIGHT_SPEED       = 21;       //21 * 360
@@ -679,7 +679,8 @@ type
     utFighter,      utSpikedTrap,   utWoodenWall,    utTorchMan,
     utMedic,        utBattleShip,   utBoat,          utPyro,
     utLekter,       utMobileTower,  utSkirmisher,    utBerserker,
-    utChampion,     utWarfareCart,  utAlchemist,
+    utChampion,     utWarfareCart,  utAlchemist,     utGuardian,
+    utDefender,
 
     utWolf,         utFish,         utWatersnake,    utSeastar,
     utCrab,         utWaterflower,  utWaterleaf,     utDuck,
@@ -700,13 +701,13 @@ const
   CITIZEN_MIN = utSerf;
   CITIZEN_MAX = utMountedSerf;
   WARRIOR_MIN = utMilitia;
-  WARRIOR_MAX = utAlchemist;
+  WARRIOR_MAX = utDefender;
   WARRIOR_EQUIPABLE_BARRACKS_MIN = utMilitia; //Available from barracks
   WARRIOR_EQUIPABLE_BARRACKS_MAX = utKnight;
   WARRIOR_EQUIPABLE_TH_MIN = utBarbarian; //Available from Townhall
   WARRIOR_EQUIPABLE_TH_MAX =  utWarrior;
   HUMANS_MIN = utSerf;
-  HUMANS_MAX =  utAlchemist;
+  HUMANS_MAX =  utDefender;
   ANIMAL_MIN = utWolf;
   ANIMAL_MAX = utSpider;
   WARRIOR_BITIN_EQUIPABLE = [ utSwordFighter, utCrossbowman, utPikeman, utKnight, utCatapult, utShieldBearer,
@@ -721,7 +722,7 @@ const
                       utMilitia, utAxeFighter, utBowman, utLanceCarrier, utScout, utBarbarian];
   WARRIORS_IRON = [utSwordFighter, utCrossbowman, utPikeman, utKnight, utWarrior, utFlailFighter, utShieldBearer];
   SPECIAL_UNITS = [utPaladin, utTrainedWolf, utArcher, utSpy, utAmmoCart, utShip, utBoat, utBattleShip, utPyro, utLekter, utTorchMan, utMedic,
-                  utChampion, utAlchemist];
+                  utChampion, utAlchemist, utGuardian, utDefender];
 
   CITIZENS_CNT = Integer(CITIZEN_MAX) - Integer(CITIZEN_MIN) + 1;
   WARRIORS_CNT = Integer(WARRIOR_MAX) - Integer(WARRIOR_MIN) + 1;
@@ -807,7 +808,9 @@ const
     gtMelee,
     gtMounted,
     gtMachinesMelee,//utWarfareCart
-    gtRanged //alchemist
+    gtRanged, //alchemist
+    gtAntiHorse,
+    gtRanged
     );
 
 type
@@ -1333,7 +1336,8 @@ const
     2, 2, 2, 2, 10, 10,
     10,
     4, 5,
-    16, 10, 10
+    16, 10, 10,
+    16, 16
   );
 
   TOWN_TUTORIAlS_COUNT = 11;

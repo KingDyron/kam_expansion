@@ -185,7 +185,7 @@ const
     'bowman', 'pikeman', 'wolf', 'machines', 'machines', 'machines',
     'swordman', 'bowman', 'crossbowman', 'vagabond', 'fighter', 'machines', 'machines',//club man, maceF, flailF, shield bearer, fighter, spiked trap, wooden wall,
     'destroyer', 'bowman', '', '', 'knights', 'axeman', 'machines', 'militia', 'axeman',//destroyer, medic, battle ship, boat, pyro, lekter, mobile wall
-    'champion', 'machines','alchemist'
+    'champion', 'machines','alchemist', 'guardian', 'defender'
     );
 
   //TPR warriors reuse TSK voices in some languages, so if the specific ones don't exist use these
@@ -196,7 +196,7 @@ const
     'bowman', 'lanceman', 'wolf', 'machines', 'machines', 'machines',
     'swordman', 'bowman', 'crossbowman', 'cavalry', 'lanceman', 'machines', 'machines',
     'knights', 'bowman', '', '', 'crossbowman', 'axeman', 'machines', 'militia', 'axeman',
-    'knights', 'machines', 'swordman');
+    'knights', 'machines', 'swordman', 'pikeman', 'bowman');
 
   WARRIOR_SFX: array[TWarriorSpeech] of string = (
     'select', 'eat', 'left', 'right', 'halve',

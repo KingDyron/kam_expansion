@@ -1042,8 +1042,31 @@ begin
                           if fMembers[I].IsIdle
                           and (fOrderLoc.Dir <> dirNA) and (fMembers[I].Direction <> fOrderLoc.Dir) then
                           begin
-                            fMembers[I].Direction := fOrderLoc.Dir;
-                            fMembers[I].SetActionStay(50, uaWalk); //Make sure the animation still frame is updated
+                            If (fMembers[I] is TKMUnitWarriorDefender) then
+                            begin
+                              IF TKMUnitWarriorDefender(fMembers[I]).Folded then
+                              begin
+                                fMembers[I].Direction := fOrderLoc.Dir;
+                                fMembers[I].SetActionStay(10, uaWalk);
+                              end else
+                              if TKMUnitWarriorDefender(fMembers[I]).Unfolded then
+                              begin
+                                TKMUnitWarriorDefender(fMembers[I]).TryToFold;
+                                orderExecuted := false;
+                                fMembers[I].SetActionStay(10, uaWalk);
+                              end else
+                              if TKMUnitWarriorDefender(fMembers[I]).UnfoldsOrFolds then
+                              begin
+                                orderExecuted := false;
+                                fMembers[I].SetActionStay(10, uaWalk);
+                              end;
+
+
+                            end else
+                            begin
+                              fMembers[I].Direction := fOrderLoc.Dir;
+                              fMembers[I].SetActionStay(50, uaWalk); //Make sure the animation still frame is updated
+                            end;
                           end;
                         end
                         else

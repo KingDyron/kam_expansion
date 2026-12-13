@@ -195,25 +195,61 @@ begin
                   Exit;
                 end;
 
-              //Calculate base aiming delay
-              Delay := AimingDelay;
 
-              //Prevent rate of fire exploit by making archers pause for longer if they shot recently
-              Cycle := Max(gRes.Units[UnitType].UnitAnim[uaWork, Direction].Count, 1) - FiringDelay;
-              if NeedsToReload(Cycle) then
-                Delay := Delay + Cycle - (gGameParams.Tick - LastShootTime);
+              If (fUnit is TKMUnitWarriorDefender) and not TKMUnitWarriorDefender(fUnit).CanAttack then
+                SetActionLockedStay(0,uaWork) //Pretend to aim
+              else
+              begin
+                //Calculate base aiming delay
+                Delay := AimingDelay;
 
-              SetActionLockedStay(Delay,uaWork); //Pretend to aim
+                //Prevent rate of fire exploit by making archers pause for longer if they shot recently
+                Cycle := Max(gRes.Units[UnitType].UnitAnim[uaWork, Direction].Count, 1) - FiringDelay;
+                if NeedsToReload(Cycle) then
+                  Delay := Delay + Cycle - (gGameParams.Tick - LastShootTime);
+
+                SetActionLockedStay(Delay,uaWork); //Pretend to aim
+              end;
 
               if not KMSamePoint(Position, fHouse.GetClosestCell(Position)) then //Unbuilt houses can be attacked from within
               begin
-                Direction := KMGetDirection(PositionNext, fHouse.Entrance); //Look at house
-                if UnitType in UNITS_SHIPS then
-                  Direction := DIR_TO_NEXT2[Direction];
+                dir := KMGetDirection(PositionNext, fHouse.Entrance);
+
+                If (fUnit is TKMUnitWarriorDefender) then
+                begin
+                  If TKMUnitWarriorDefender(fUnit).UnfoldsOrFolds then
+                    Exit;
+                  //defender must correct his direction
+                  If (fUnit.Direction <> dir) then
+                  begin
+                    if TKMUnitWarriorDefender(fUnit).Unfolded then
+                      TKMUnitWarriorDefender(fUnit).TryToFoldToUnfold
+                    else
+                    if TKMUnitWarriorDefender(fUnit).Folded then
+                    begin
+                      fUnit.Direction := Dir;
+                      TKMUnitWarriorDefender(fUnit).TryToUnfold;
+                    end;
+                    Exit;
+                  end else
+                  If not TKMUnitWarriorDefender(fUnit).Unfolded then
+                  begin
+                    TKMUnitWarriorDefender(fUnit).TryToUnfold;
+                    Exit;
+                  end;
+
+                end
+                else
+                begin
+                  Direction := dir; //Look at house
+                  if UnitType in UNITS_SHIPS then
+                    Direction := DIR_TO_NEXT2[Direction];
+                end;
               end;
 
               if gMySpectator.FogOfWar.CheckTileRevelation(Round(PositionF.X), Round(PositionF.Y)) >= 255 then
               case UnitType of
+                utDefender,
                 utBattleShip,
                 utCrossbowman: gSoundPlayer.Play(sfxCrossbowDraw, PositionF); //Aiming
                 utArcher,
@@ -223,6 +259,7 @@ begin
                 utCatapult:  gSoundPlayer.Play(sfxBowDraw,      PositionF); //Aiming
                 utBallista:  gSoundPlayer.Play(sfxCrossbowDraw, PositionF); //Aiming
                 utSkirmisher:  ; //Aiming
+
                 else           raise Exception.Create('Unknown shooter');
               end;
 
@@ -678,6 +715,19 @@ begin
               SetActionStay(0, uaWalk);
               Exit;
             end;
+
+            If (fUnit is TKMUnitWarriorDefender) then
+              If not TKMUnitWarriorDefender(fUnit).CanAttack then
+              begin
+                If TKMUnitWarriorDefender(fUnit).Folded then
+                begin
+                  TKMUnitWarriorDefender(fUnit).TryToUnfold;
+                  SetActionStay(15, uaWalk);
+                end else
+                  SetActionStay(0, uaWalk);
+                Exit;
+              end;
+
             //Calculate base aiming delay
             Delay := AimingDelay;
 
@@ -697,6 +747,7 @@ begin
 
             if gMySpectator.FogOfWar.CheckTileRevelation(Round(PositionF.X), Round(PositionF.Y)) >= 255 then
             case UnitType of
+              utDefender,
               utBattleShip,
               utCrossbowman: gSoundPlayer.Play(sfxCrossbowDraw, PositionF); //Aiming
               utArcher,

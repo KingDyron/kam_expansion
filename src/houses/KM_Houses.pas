@@ -9159,6 +9159,8 @@ begin
     utSkirmisher,
     utAlchemist: Result := 1;
 
+    utDefender: Result := 2;
+
     utBallista:  Result := 5;
     utCatapult:  Result := 6;
     utMobileTower:  Result := 6;

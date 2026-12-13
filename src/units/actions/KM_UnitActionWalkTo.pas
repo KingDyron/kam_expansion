@@ -1210,6 +1210,15 @@ begin
     Exit(arActDone);
   end;
 
+
+  // Defender has a special animation before he can start walking
+  If (fUnit is TKMUnitWarriorDefender)
+    and not TKMUnitWarriorDefender(fUnit).CanMove then
+  begin
+    TKMUnitWarriorDefender(fUnit).TryToFold;
+    Exit;
+  end;
+
   // Execute the route in series of moves
   // Use umtWalk move type here, since we just want to evaluate if we are close enough
   //distance := gRes.Units[fUnit.UnitType].GetEffectiveWalkSpeed(False);

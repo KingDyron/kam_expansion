@@ -494,6 +494,39 @@ type
       function GetProjectileDefence(isBolt : Boolean) : Single; override;
   end;
 
+  TKMUnitWarriorDefender = class(TKMunitWarrior)
+    private
+      type
+        TKMDefenderState = (wdsNone, wdsUnfolds, wdsUnfolded, wdsFolds, wdsFoldsToUnfold, wdsFoldedToUnfold);
+      var
+        fDefState : TKMDefenderState;
+        fFoldAnimStep : Byte;
+    protected
+      function GetDefence : SmallInt;override;
+    procedure PaintUnit(aTickLag: Single); override;
+    public
+    constructor Load(LoadStream: TKMemoryStream); override;
+    procedure Save(SaveStream: TKMemoryStream); override;
+
+    function UpdateState : Boolean; override;
+    function ObjToString(const aSeparator: String = '|'): String; override;
+
+    function GetProjectileDefence(isBolt : Boolean) : Single; override;
+
+    function Folded : Boolean;
+    function Unfolded : Boolean;
+    function Unfolds : Boolean;
+    function Folds : Boolean;
+    function UnfoldsOrFolds : Boolean;
+    function CanAttack : Boolean;
+    function CanMove : Boolean;
+
+    procedure TryToFold;
+    procedure TryToUnfold;
+    procedure TryToFoldToUnfold;
+
+  end;
+
 
 implementation
 uses
@@ -1779,6 +1812,7 @@ begin
       utCatapult:  Result := CATAPULT_FIRING_DELAY;
       utSkirmisher: Result := 4;
       utAlchemist: Result := 3;
+      utDefender: Result := 1;
       else raise Exception.Create('Unknown shooter');
     end;
 end;
@@ -1798,8 +1832,13 @@ const
   BALLISTA_AIMING_DELAY_MIN = 20; //minimum time for balista to aim
 begin
   Result := 0;
+
   If gHands[Owner].ArmyDevUnlocked(37) then
-    Exit(2 + KaMRandom(3, 'TKMUnitWarrior.GetAimingDelay 6'));
+    case UnitType of
+      utDefender:     Exit(5 + KaMRandom(5, 'TKMUnitWarrior.GetAimingDelay 8'));
+      else Exit(2 + KaMRandom(3, 'TKMUnitWarrior.GetAimingDelay 6'));
+    end;
+
   if IsRanged then
     case UnitType of
       utBattleShip : Result := 16;
@@ -1814,6 +1853,7 @@ begin
       utCatapult:  Result := CATAPULT_AIMING_DELAY_MIN + KaMRandom(CATAPULT_AIMING_DELAY_ADD, 'TKMUnitWarrior.GetAimingDelay 5');
       utSkirmisher: Result := 10 + KaMRandom(5, 'TKMUnitWarrior.GetAimingDelay 6');
       utAlchemist: Result := 6 + KaMRandom(10, 'TKMUnitWarrior.GetAimingDelay 7');
+      utDefender:     Result := 21 + KaMRandom(20, 'TKMUnitWarrior.GetAimingDelay');
       else raise Exception.Create('Unknown shooter');
     end;
 
@@ -1991,6 +2031,8 @@ begin
       utBallista : Result := 40;
       utCatapult : Result := 50;
       utSkirmisher: Result := 20;
+      utAlchemist: Result := 18;
+      utDefender: Result := 25;
       else raise Exception.Create('Unknown shooter');
     end;
   Result := Result * 2;
@@ -2073,6 +2115,7 @@ begin
     utRogue:  Result := ptSlingRock;
     utSkirmisher:  Result := ptLance;
     utAlchemist:  Result := ptRedVial;
+    utDefender: Result := ptBolt;
     else raise Exception.Create('Unknown shooter');
   end;
 end;
@@ -4387,7 +4430,7 @@ function TKMUnitWarriorChampion.GetDamageUnit: Word;
 begin
   Result := Inherited;
   If Action is TKMUnitActionStormAttack then
-    Result := Result * 2;
+    Result := Result * 4;
 end;
 
 function TKMUnitWarriorChampion.GetDamageHouse: Word;
@@ -4412,5 +4455,225 @@ begin
     Result := Result * 2;
 end;
 
+
+function TKMUnitWarriorDefender.GetDefence: SmallInt;
+begin
+  Result := Inherited;
+  If  fDefState =  wdsUnfolded then
+    Inc(Result, 2);
+end;
+
+function TKMUnitWarriorDefender.GetProjectileDefence(isBolt: Boolean): Single;
+begin
+  Result := Inherited;
+  If  fDefState = wdsUnfolded then
+    Inc(Result, 2);
+end;
+
+function TKMUnitWarriorDefender.Folds: Boolean;
+begin
+  Result := fDefState in [wdsFolds, wdsFoldsToUnfold];
+end;
+
+function TKMUnitWarriorDefender.Folded : Boolean;
+begin
+  Result := fDefState in [wdsNone, wdsFoldedToUnfold];
+end;
+
+function TKMUnitWarriorDefender.Unfolded : Boolean;
+begin
+  Result := fDefState in [wdsUnfolded];
+end;
+
+function TKMUnitWarriorDefender.Unfolds: Boolean;
+begin
+  Result := fDefState in [wdsUnfolds];
+end;
+
+function TKMUnitWarriorDefender.UnfoldsOrFolds : Boolean;
+begin
+  Result := fDefState in [wdsUnfolds, wdsFolds, wdsFoldsToUnfold];
+end;
+
+function TKMUnitWarriorDefender.CanAttack: Boolean;
+begin
+  Result := (fDefState = wdsUnfolded);
+end;
+
+function TKMUnitWarriorDefender.CanMove: Boolean;
+begin
+  Result := Folded;
+end;
+
+procedure TKMUnitWarriorDefender.TryToFold;
+begin
+  If fDefState in [wdsNone, wdsFolds] then
+    Exit;
+
+  If fDefState in [wdsNone, wdsUnfolded] then
+    fFoldAnimStep := 15;
+  fDefState := wdsFolds;
+end;
+
+procedure TKMUnitWarriorDefender.TryToUnfold;
+begin
+  If fDefState in [wdsUnFolded, wdsUnfolds] then
+    Exit;
+
+  If fDefState in [wdsNone, wdsUnfolded, wdsFoldedToUnfold] then
+    fFoldAnimStep := 0;
+  fDefState := wdsUnfolds;
+end;
+
+procedure TKMUnitWarriorDefender.TryToFoldToUnfold;
+begin
+  If fDefState in [wdsNone, wdsFolds, wdsFoldsToUnfold] then
+    Exit;
+
+  If fDefState in [wdsNone, wdsUnfolded, wdsFoldedToUnfold] then
+    fFoldAnimStep := 15;
+  fDefState := wdsFoldsToUnfold;
+end;
+
+constructor TKMUnitWarriorDefender.Load(LoadStream: TKMemoryStream);
+begin
+  Inherited;
+  LoadStream.ReadData(fDefState);
+  LoadStream.Read(fFoldAnimStep);
+end;
+
+procedure TKMUnitWarriorDefender.Save(SaveStream: TKMemoryStream);
+begin
+  Inherited;
+
+  SaveStream.WriteData(fDefState);
+  SaveStream.Write(fFoldAnimStep);
+end;
+
+function TKMUnitWarriorDefender.UpdateState: Boolean;
+begin
+  Result := Inherited;
+
+
+  If not Result then
+    Exit;
+  If IsDeadOrDying then
+    Exit;
+  case fDefState of
+    wdsNone: ;
+    wdsUnfolds: begin
+                  Inc(fFoldAnimStep);
+                  If fFoldAnimStep >= 16 then
+                  begin
+                    fFoldAnimStep := 0;
+                    fDefState := wdsUnfolded;
+                  end;
+                end;
+    wdsUnfolded: ;
+
+    wdsFolds: begin
+                If fFoldAnimStep > 0 then
+                  Dec(fFoldAnimStep);
+                If fFoldAnimStep <= 0 then
+                begin
+                  fFoldAnimStep := 0;
+                  fDefState := wdsNone;
+                end;
+              end;
+
+    wdsFoldsToUnfold: begin
+                        Dec(fFoldAnimStep);
+                        If fFoldAnimStep = 0 then
+                        begin
+                          fFoldAnimStep := 0;
+                          fDefState := wdsFoldedToUnfold;
+                        end;
+                      end;
+  end;
+
+  //always unfold
+  If IsIdle and ((fGroup = nil) or (TKMUnitGroup(fGroup).Direction = Direction)) then
+    If Folded then
+      TryToUnfold;
+end;
+
+function TKMUnitWarriorDefender.ObjToString(const aSeparator: string = '|'): string;
+begin
+  Result := Inherited + Format('State : %d  -  FoldAnimStep : %d%s', [byte(fDefState), fFoldAnimStep, aSeparator]);
+end;
+
+procedure TKMUnitWarriorDefender.PaintUnit(aTickLag: Single);
+var
+  V: TKMUnitVisualState;
+  act: TKMUnitActionType;
+  step : Integer;
+  unitPos: TKMPointF;
+  fillColor, lineColor: Cardinal;
+begin
+  V := fVisual.GetLerp(aTickLag);
+
+  act := V.Action;
+  step := V.AnimStep;
+  unitPos.X := V.PositionF.X + UNIT_OFF_X + V.SlideX;
+  unitPos.Y := V.PositionF.Y + UNIT_OFF_Y + V.SlideY;
+
+  If Unfolds then
+  begin
+    act := uaWork1;
+    step := fFoldAnimStep;
+  end else
+  If Unfolded and (act <> uaWork) then
+  begin
+    act := uaWork1;
+    step := 15;
+  end else
+  If Folds then
+  begin
+    act := uaWork1;
+    step := fFoldAnimStep;
+  end else
+  If fDefState = wdsFoldedToUnfold then
+  begin
+    act := uaWork1;
+    step := 0;
+  end;
+
+
+  if fRageTime > RageDelay then
+  begin
+
+    gRenderPool.AddAnimation(unitPos + KMPointF(0.3, -1.9), gRes.Units.RageAnim, fTicker,
+                            IfThen(FlagColor <> 0, FlagColor, gHands[Owner].GameFlagColor), rxUnits,
+                            false, false, 0, true);
+  end;
+
+  gRenderPool.AddUnit(fType, UID, act, V.Dir, step, V.AnimFraction, unitPos.X, unitPos.Y, IfThen(FlagColor <> 0, FlagColor, gHands[Owner].GameFlagColor), True);
+
+  if (fThought <> thNone) then
+    gRenderPool.AddUnitThought(fType, act, V.Dir, step, fThought, unitPos.X, unitPos.Y)
+  else
+  if (gGameParams.IsMapEditor and BitinAdded) then
+    gRenderPool.AddUnitThought(fType, act, V.Dir, step, thArmor, unitPos.X, unitPos.Y);
+
+
+
+  if SHOW_ATTACK_RADIUS or (mlUnitsAttackRadius in gGameParams.VisibleLayers) then
+    if IsRanged then
+    begin
+      fillColor := gHands[Owner].GameFlagColor and $40FFFFFF;
+      lineCOlor := gHands[Owner].GameFlagColor;
+      if (gMySpectator.Selected = Self)
+        or ((gMySpectator.Selected is TKMUnitGroup)
+          and (TKMUnitGroup(gMySpectator.Selected).FlagBearer = Self)) then
+      begin
+        fillColor := icRed and fillColor;
+        lineColor := icCyan;
+      end;
+
+      gRenderPool.RenderDebug.RenderTiledArea(Position, GetFightMinRange, GetFightMaxRange, GetLength, fillColor, lineColor);
+    end;
+  //If not IsDeadOrDying and (Group <> nil) then
+    //gRenderAux.Quad(PositionF.X, PositionF.Y, IfThen(TKMUnitGroup(Group).HasMember(self), $FF00FF00, $FF0000FF));
+end;
 
 end.

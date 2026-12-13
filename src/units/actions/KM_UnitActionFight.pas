@@ -72,7 +72,8 @@ begin
 
   fFightDelay     := -1;
   fOpponent       := aOpponent.GetPointer;
-  aUnit.Direction := KMGetDirection(fUnit.PositionF, fOpponent.PositionF); //Face the opponent from the beginning
+  If aUnit.UnitType <> utDefender then
+    aUnit.Direction := KMGetDirection(fUnit.PositionF, fOpponent.PositionF); //Face the opponent from the beginning
   fVertexOccupied := KMPOINT_ZERO;
   if KMStepIsDiag(fUnit.Position, fOpponent.Position) and not TKMUnitWarrior(fUnit).IsRanged then
     if not (TKMUnitWarrior(fUnit).CanShootAndFight and (KMLengthDiag(fUnit.Position, fOpponent.Position) > 1.42)) then
@@ -218,7 +219,9 @@ begin
       fFightDelay := -1;
       //Ranged units should turn to face the new opponent immediately
       if TKMUnitWarrior(fUnit).IsRanged then
-        fUnit.Direction := KMGetDirection(fUnit.PositionF, fOpponent.PositionF)
+        If fUnit.UnitType <> utDefender then
+          fUnit.Direction := KMGetDirection(fUnit.PositionF, fOpponent.PositionF)
+        else
       else
         //Melee: If we haven't yet placed our strike, reset the animation step
         //Otherwise finish this strike then we can face the new opponent automatically
@@ -249,6 +252,13 @@ begin
     Result := true;
     fFightDelay :=  W.AimingDelay;
     Exit;
+  end;
+
+  // Defender has a special animation before he can start walking
+  If (W is TKMUnitWarriorDefender)
+    and not TKMUnitWarriorDefender(W).CanAttack then
+  begin
+    Exit(true);
   end;
 
   if Step = 0 then
@@ -444,6 +454,7 @@ function TKMUnitActionFight.Execute: TKMActionResult;
 var
   cycle, step: Byte;
   W: TKMUnitWarrior;
+  toDir : TKMDirection;
 begin
   W := TKMUnitWarrior(fUnit);
 
@@ -465,10 +476,32 @@ begin
   //Opponent can walk next to us, keep facing him
   if step = 0 then //Only change direction between strikes, otherwise it looks odd
   begin
-    fUnit.Direction := KMGetDirection(fUnit.PositionF, fOpponent.PositionF);
-    {if fUnit.UnitType = utBattleShip then
-      fUnit.Direction := DIR_TO_NEXT2[KMGetDirection(fUnit.PositionF, fOpponent.PositionF)]
-    else}
+
+    If fUnit.UnitType = utDefender then
+    begin
+      If TKMUnitWarriorDefender(fUnit).UnfoldsOrFolds then
+        Exit;
+      toDir := KMGetDirection(fUnit.PositionF, fOpponent.PositionF);
+      //defender must correct his direction
+      If (fUnit.Direction <> toDir) then
+      begin
+        if TKMUnitWarriorDefender(fUnit).Unfolded then
+          TKMUnitWarriorDefender(fUnit).TryToFoldToUnfold
+        else
+        if TKMUnitWarriorDefender(fUnit).Folded then
+        begin
+          fUnit.Direction := ToDir;
+          TKMUnitWarriorDefender(fUnit).TryToUnfold;
+        end;
+        Exit;
+      end else
+      if not TKMUnitWarriorDefender(fUnit).Unfolded then
+      begin
+        TKMUnitWarriorDefender(fUnit).TryToUnfold;
+        Exit;
+      end;
+
+    end else
       fUnit.Direction := KMGetDirection(fUnit.PositionF, fOpponent.PositionF);
   end;
 

@@ -36,6 +36,7 @@ type
     function ProjectileVisible(aIndex: Integer): Boolean;
     procedure AddProjectileToRenderPool(aProj: TKMProjectileType; const aRenderPos, aTilePos: TKMPointF; aDir: TKMDirection; aFlight: Single); inline;
     procedure HitAllInRadius(aOwner, aBaseUnit: TKMUnit; aTilePos: TKMPointF; aRadius: Single; Damage, UDamage : Integer);
+    procedure HitInStraightLine(aOwner, aBaseUnit: TKMUnit; aTilePos: TKMPointF; aHits: Byte);
     procedure HitAlchemist(aOwner: TKMUnit; aTilePos: TKMPointF; aRadius: Single);
   public
     constructor Create(aOnAddProjectileToRenderPool: TKMRenderPoolAddProjectileEvent);
@@ -294,6 +295,51 @@ begin
   gparticles.AddDustParticle(aTilePos);
 end;
 
+procedure TKMProjectiles.HitInStraightLine(aOwner, aBaseUnit: TKMUnit; aTilePos: TKMPointF; aHits: Byte);
+var U : TKMUnit;
+  I : Integer;
+  newPos : TKMPointF;
+  dmg, uDmg : Integer;
+begin
+
+  for I := 1 to aHits do
+  begin
+    case aOwner.Direction of
+      dirNA: ;//do nothing;
+      dirN: newPos := KMPointF(aTilePos.X, aTilePos.Y - I);
+      dirNE: newPos := KMPointF(aTilePos.X + I, aTilePos.Y - I);
+      dirE: newPos := KMPointF(aTilePos.X + I, aTilePos.Y);
+      dirSE: newPos := KMPointF(aTilePos.X + I, aTilePos.Y + I);
+      dirS: newPos := KMPointF(aTilePos.X, aTilePos.Y + I);
+      dirSW: newPos := KMPointF(aTilePos.X - I, aTilePos.Y + I);
+      dirW: newPos := KMPointF(aTilePos.X - I, aTilePos.Y);
+      dirNW: newPos := KMPointF(aTilePos.X - I, aTilePos.Y - I);
+    end;
+    U := gTerrain.UnitsHitTestF(newPos);
+
+    If (U = nil) or (U = aBaseUnit) then
+      Continue;
+    If gHands.CheckAlliance(aOwner.Owner, U.Owner) = atAlly then
+      Continue;
+
+    U.SetHitTime;
+    dmg := aOwner.Attack;
+    If U.UnitType in UNITS_WARRIORS then
+      If UNIT_TO_GROUP_TYPE[U.UnitType] = gtMounted then
+        dmg := dmg + aOwner.AttackHorse;
+
+    uDmg := Max(TKMUnitWarrior(aOwner).DamageUnits, 1);
+
+    uDmg := EnsureRange(uDmg - Round(U.ProjectilesDefence / 4), 1, high(Byte));
+
+    dmg := Round(dmg / Math.max(U.GetProjectileDefence(true), 1)); //Max is not needed, but animals have 0 defence
+
+    if (dmg >= KaMRandom(101, 'TKMProjectiles.UpdateState:Damage')) or (U.Defence = 0) then
+      U.HitPointsDecrease(uDmg, aOwner);
+  end;
+
+end;
+
 procedure TKMProjectiles.HitAlchemist(aOwner: TKMUnit; aTilePos: TKMPointF; aRadius: Single);
 begin
   gHands.HitAlchemist(aOwner, aTilePos, aRadius);
@@ -337,7 +383,10 @@ begin
               gScriptEvents.ProcUnitHit(U, fOwner);
 
           if fType = ptCatapultRock then
-            HitAllInRadius(fOwner, U, fTarget, 1.3, 200, 2);
+            HitAllInRadius(fOwner, U, fTarget, 1.3, 200, 2)
+          else
+          If fOwner is TKMUnitWarriorDefender then
+            HitInStraightLine(fOwner, U, fTarget, 1);
           //Projectile can miss depending on the distance to the unit
           if (U = nil) or ((1 - Math.Min(KMLength(U.PositionF, fTarget), 1)) > KaMRandom('TKMProjectiles.UpdateState')) then
           begin
