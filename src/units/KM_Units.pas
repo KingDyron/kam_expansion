@@ -154,6 +154,7 @@ type
     function GetSight : SmallInt;virtual;
     procedure SetAttack(aValue : SmallInt);
     function GetAttack : SmallInt; virtual;
+    function GetAttackHorse : SmallInt; virtual;
     procedure UpdateLastTimeTrySetActionWalk;
     function GetUnitSpec : TKMUnitSpec;
     function IsSelected : Boolean; virtual;
@@ -271,7 +272,7 @@ type
     procedure SetHitTime; virtual;
     property DefAttack: SmallInt read fAttack;
     property  Attack : SmallInt read GetAttack write SetAttack;
-    property  AttackHorse : SmallInt read  fAttackHorse write fAttackHorse;
+    property  AttackHorse : SmallInt read  GetAttackHorse write fAttackHorse;
     property  Defence : SmallInt read  GetDefence write SetDefence;
     property  ProjectilesDefence : Single read  fProjectileDefence write fProjectileDefence;
     property  Speed : Byte read fSpeed;
@@ -2656,6 +2657,7 @@ begin
     gSoundPlayer.PlayWarrior(aAttacker.UnitType, spBattleCry, aAttacker.PositionF);
 
   case aAttacker.UnitType of
+    utDefender,
     utGolem,
     utBallista,
     utCatapult,
@@ -3745,6 +3747,11 @@ begin
     Result := Round(Result * 0.75);
 
   Result := Max(Result, 1);
+end;
+
+function TKMUnit.GetAttackHorse : SmallInt;
+begin
+  Result := fAttackHorse;
 end;
 
 Procedure TKMUnit.SetAttack(aValue : SmallInt);

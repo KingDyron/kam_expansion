@@ -445,7 +445,13 @@ begin
                                 if not (fType in [ptBallistaBolt, ptCatapultRock]) then
                                   Damage := Round(Damage / Math.max(U.GetProjectileDefence(fType in [ptBolt, ptBallistaBolt, ptCatapultRock]), 1)); //Max is not needed, but animals have 0 defence
 
-
+                                If (U.UnitType = utGuardian)
+                                and not (fType in [ptBallistaBolt, ptCatapultRock, ptRedVial])
+                                and ( 50 >= KaMRandom(100, 'TKMProjectiles.UpdateState: return to sender')) then
+                                begin
+                                  If not ((fOwner is TKMUnitWarrior) and (TKMUnitWarrior(fOwner).IsInSiegeTower)) then
+                                    AddItem(fTarget, fShotFrom, fShotFrom, fSpeed, fArc, fMaxLength, fType, U, fOwner);
+                                end else
                                 if (FRIENDLY_FIRE or (gHands.CheckAlliance(fOwner.Owner, U.Owner)= atEnemy))
                                 and ( (Damage >= KaMRandom(101, 'TKMProjectiles.UpdateState:Damage')) or (U.Defence = 0)) then
                                   U.HitPointsDecrease(UDamage, fOwner);

@@ -179,6 +179,7 @@ begin
 
   case fUnit.UnitType of
     utGolem,
+    utDefender,
     utBallista,
     utCatapult,
     utCrossbowman: gSoundPlayer.Play(sfxCrossbowDraw, fUnit.PositionF); // Aiming

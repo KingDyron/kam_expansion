@@ -90,6 +90,7 @@ type
     procedure SetAllowAllyToSelect(aAllow: Boolean); override;
     function GetDefence : SmallInt;override;
     function GetAttack : SmallInt; override;
+    function GetAttackHorse : SmallInt; override;
     procedure PaintUnit(aTickLag: Single); override;
     procedure DoDismiss;override;
     function IsSelected : Boolean; override;
@@ -153,6 +154,7 @@ type
     function TakeBolt : Boolean;
     property BitinAdded: Boolean read fBitinAdded write fBitinAdded;
     procedure SetActionFight(aAction: TKMUnitActionType; aOpponent: TKMUnit);
+    function GetProjectileDefence(isBolt : Boolean) : Single; override;
 
     function GetFightMinRange: Single;
     function GetFightMaxRange(aTileBased: Boolean = False): Single;
@@ -174,6 +176,7 @@ type
     function CheckForEnemy: Boolean; virtual;
     procedure ProceedClosedTower;
     function IsShootingFromTower : Boolean;
+    function IsInSiegeTower : Boolean;
 
     procedure LeaveHome;
     procedure CheckForTowerEnemy; virtual;
@@ -944,6 +947,7 @@ begin
 
   case fType of
     utMobileTower:  Result := fBoltCount <= 225;
+    utDefender,
     utGolem,
     utArcher,
     utCrossbowman,
@@ -961,6 +965,7 @@ function TKMUnitWarrior.MinAmmoCountToOrder: Word;
 begin
   case fType of
     utGolem,
+    utDefender,
     utArcher,
     utCrossbowman,
     utBowman,
@@ -1012,6 +1017,7 @@ begin
     case UnitType of
       utMobileTower,
       utGolem,
+      utDefender,
       utArcher,
       utCrossbowMan,
       utBowMan : count := ammoCart.TakeAmmo(gRes.Units[UnitType].AmmoType, IfThen(UnitType = utMobileTower, 150, 50));
@@ -1671,6 +1677,7 @@ procedure TKMUnitWarrior.CheckForTowerEnemy;
     case UnitType of
       utMobileTower,
       utGolem,
+      utDefender,
       utArcher,
       utCrossbowMan,
       utBowMan : count := cart.TakeAmmo(gRes.Units[UnitType].AmmoType, IfThen(UnitType = utMobileTower, 150, 50));
@@ -1724,6 +1731,11 @@ end;
 function TKMUnitWarrior.IsShootingFromTower: Boolean;
 begin
   Result := (fHome is TKMHouseSiegeTower) and (fTask is TKMTaskShootFromSiegeTower);
+end;
+
+function TKMUnitWarrior.IsInSiegeTower: Boolean;
+begin
+  Result := (fHome is TKMHouseSiegeTower);
 end;
 
 
@@ -1894,7 +1906,7 @@ begin
   if not (UnitType in SPECIAL_UNITS) then
     if UNIT_TO_GROUP_TYPE[UnitType] = gtAntiHorse then
       if fGroup <> nil then
-        if TKMUnitGroup(fGroup).HasUnitType(utPikeMachine) then  //add attack
+        if TKMUnitGroup(fGroup).HasUnitType(utGuardian) then  //add attack
           Result := Result + 15;
   If gHands[Owner].HasPearl(ptAgros) then
     Result := Result + 20;
@@ -1914,6 +1926,27 @@ begin
 
   If not (UnitType in SIEGE_MACHINES) and fBitinAdded then
     Result := Result + 15;
+end;
+
+function TKMUnitWarrior.GetAttackHorse : SmallInt;
+begin
+  Result := Inherited;
+
+  if not (UnitType in SPECIAL_UNITS) then
+  if UNIT_TO_GROUP_TYPE[UnitType] = gtAntiHorse then
+    if fGroup <> nil then
+      if TKMUnitGroup(fGroup).HasUnitType(utGuardian) then  //add attack
+        Result := Result + 15;
+end;
+
+function TKMUnitWarrior.GetProjectileDefence(isBolt: Boolean): Single;
+begin
+  Result := Inherited;
+  if not (UnitType in SPECIAL_UNITS) then
+  if UNIT_TO_GROUP_TYPE[UnitType] = gtAntiHorse then
+    if fGroup <> nil then
+      if TKMUnitGroup(fGroup).HasUnitType(utGuardian) then  //add defence
+        Result := Result + 2;
 end;
 
 function TKMUnitWarrior.GetSpeed: Byte;
@@ -2066,7 +2099,7 @@ begin
   if fGroup <> nil then
     if not (UnitType in SPECIAL_UNITS) then
       if UNIT_TO_GROUP_TYPE[UnitType] = gtRanged then
-        if TKMUnitGroup(fGroup).HasUnitType(utArcher) then //
+        if TKMUnitGroup(fGroup).HasUnitType(utDefender) then //
           Result := 2;
 
   If fInHouse is TKMHouseSiegeTower then
@@ -2087,7 +2120,7 @@ begin
   if fGroup <> nil then
     if not (UnitType in SPECIAL_UNITS) then
       if UNIT_TO_GROUP_TYPE[UnitType] = gtRanged then
-        if TKMUnitGroup(fGroup).HasUnitType(utArcher) then //add bonus
+        if TKMUnitGroup(fGroup).HasUnitType(utDefender) then //add bonus
           Result := Result + 2;
 
   If gHands[Owner].HasPearl(ptAgros) then

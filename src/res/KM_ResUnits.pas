@@ -730,6 +730,8 @@ begin
     utChampion: Result := 1211;
     utWarfareCart: Result := 1213;
     utAlchemist: Result := 1215;
+    utGuardian:           Result := 1239;
+    utDefender:           Result := 1240;
   else
     if IsCitizen then
       Result := 141 + UNIT_TYPE_TO_ID[fUnitType]
@@ -786,6 +788,8 @@ begin
       utChampion: Result := 1210;
       utWarfareCart: Result := 1212;
       utAlchemist: Result := 1214;
+    utGuardian:           Result := 1237;
+    utDefender:           Result := 1238;
     end;
   end;
 end;
@@ -894,7 +898,9 @@ begin
     utBerserker:         Result := 2324;
     utChampion:          Result := 2360;
     utWarfareCart:       Result := 2361;
-    utAlchemist:       Result := 2363;
+    utAlchemist:          Result := 2363;
+    utGuardian:           Result := 2387;
+    utDefender:           Result := 2389;
   else
     Result := TX_UNITS_NAMES__29 + UNIT_TYPE_TO_ID[fUnitType];
   end;

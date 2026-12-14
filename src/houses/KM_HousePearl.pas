@@ -676,7 +676,7 @@ end;
 function TKMHousePearl.AgrosGetRandomUnit: TKMUnitType;
 var C : Integer;
 begin
-  C := KamRandom(318 + 200 + 1, 'TKMHousePearl.AgrosDoExchange') + 1;
+  C := KamRandom(340 + 200 + 1, 'TKMHousePearl.AgrosDoExchange') + 1;
   case C of
     101..125  : Result := utPyro;
     126..150  : Result := utTorchMan;
@@ -690,6 +690,10 @@ begin
     286..295  : Result := utPikeMachine;
     296..315  : Result := utSpikedTrap;
     316..318  : Result := utPaladin;
+    319..323  : Result := utDefender;
+    324..329  : Result := utGuardian;
+    330..333  : Result := utChampion;
+    334..340  : Result := utAlchemist;
     else Result := utFighter;
   end;
 end;

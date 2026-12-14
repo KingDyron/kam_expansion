@@ -1722,7 +1722,7 @@
 1787:GOLEM został stworzony na potrzeby kampanii KamStar. Nie można go szkolić.
 1788:GIGANT został stworzony na potrzeby kampanii KamStar. Nie można go szkolić.
 1789:Paladyn jest uzbrojony w zbroję ze stali bitynowej. Zwykłe pociski nie robią na nim wrażenia. Jego potężny miecz z łatwością pokona każdy rodzaj jednostki. Ciężka zbroja spowalnia jego chód, jednakże ochroni go przed niemalże każdym ciosem.||Będąc w oddziale piechoty wesprze pozostałych bonusem do obrony.|Posiada umiejętność "Szał"
-1790:Strzelec na koniu może uciec z każdej ryzykownej sytuacji.||Wymaga dostarczania kołczanów.||Będąc w oddziale strzelców zwiększy ich zasięg oddania strzału, jak i zmniejszy minimalny zasięg.
+1790:Strzelec na koniu może uciec z każdej ryzykownej sytuacji.||Wymaga dostarczania kołczanów.
 1791:Dodatkowe ustawienia
 1792:Podmenu 7
 1793:Szablony
@@ -1853,7 +1853,7 @@
 1916:Atak do budowli: 
 1917:Kliknij aby znaleźdź budynek, który produkuje ten towar
 1918:Machina pikowa
-1919:Wytrzymała machina, która dzięki swoim włóczniom szybko rozprawi się z kawalerią.||Będąc w oddziale anty-jazdy wzmacnia atak pozostałych jednostek.||Atakuje trzy jednostki na raz.
+1919:Wytrzymała machina, która dzięki swoim włóczniom szybko rozprawi się z kawalerią.||Atakuje trzy jednostki na raz.
 1920:Wózek z amunicją można naładować bełtami oraz kamiennymi pociskami.||Będąc w oddziale machin zasięgowych, wszystkie balisty i katapulty nie będą potrzebowały przyniesienia pocisków jeśli wózek będzie je posiadał. 
 1921:Wilk jest bardzo groźny i drapieżny. Wytresowany będzie ci służył w walce z przeciwnikiem. Jest zwinny dzięki czemu z łatwością unika strzał. Szybko atakuje jednak łatwo go zranić.||Jednostka ta posiada umiejętność "szturm", która daje tymczasowe, niekontrolowane przyśpieszenie.
 1922:Zaopatrz oddział w pociski.
@@ -2326,3 +2326,7 @@
 2384:Czy gracz może kontynuować rozgrywkę po wygranej lub przegranej?
 2385:Wyłącza pogodę na postawionych płytkach
 2386:Kliknij PPM aby wyłączyć pokazywanie tej płytki dekoracyjnej
+2387:Strażnik
+2388:Ciężka żelazna zbroja, długa halabarda oraz wysokie umiejętności to idealna receptura aby poradzić sobie z jeźdźcami oraz strzelcami.||Będąc w oddziale anty-jazdy wzmacnia atak pozostałych jednostek oraz zwiększa ich bonus przeciwko jeździe. Dodatkowo zwiększa ich obronę przeciwko pociskom.||Potrafi odbić pocisk nieprzyjaciela spowrotem do nadawcy.
+2389:Obrońca
+2390:Kusznik bez odpowiedniej obrony nie wiele zdziała. Za to Obrońca, z wielką drewnianą tarczą rozbije szeregi wrogów i obroni twoje miasto.||Wymaga dostarczania kołczanów.||Będąc w oddziale strzelców zwiększy ich zasięg oddania strzału, jak i zmniejszy minimalny zasięg.||Po rozstawieniu tarczy otrzymuje bonus do obrony, szczególnie przeciwko pociskom.||Specjalna umiejętność: Przeszycie - może zaatakować dwie jednostki jednym bełtem.

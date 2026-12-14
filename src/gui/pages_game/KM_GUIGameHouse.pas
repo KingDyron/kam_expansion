@@ -4285,7 +4285,7 @@ begin
   Button_Palace_UnitPlan.TexID := gRes.Units[UT].GUIScroll;
   Button_Palace_UnitPlan.FlagColor := gHands[aHouse.Owner].FlagColor;
 
-  If UT in [utPaladin, utAmmoCart, utPikeMachine, utArcher, utPyro] then
+  If UT in [utPaladin, utChampion, utDefender, utGuardian, utAmmoCart, utPyro] then
     Button_Palace_UnitPlan.BackBevelColor := icGoldenYellow and $40FFFFFF
   else
     Button_Palace_UnitPlan.BackBevelColor := icLightCyan and $40FFFFFF;

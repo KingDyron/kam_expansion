@@ -5087,17 +5087,17 @@
 		{
 			"UnitType" : "utGuardian",
 			"GameID" : 82,
-			"DescriptionID" : 1789,
+			"DescriptionID" : 2388,
 			"SchoolTime" : 30,
 			"HitPoints" : 7,
-			"Attack" : 90,
+			"Attack" : 100,
 			"AttackHorse" : 210,
 			"Defence" : 7,
 			"Speed" : 24,
 			"Sight" : 7,
 			"HouseDamage" : 5,
 			"UnitDamage" : 4,
-			"ProjectileDefence" : 3.00000,
+			"ProjectileDefence" : 1.00000,
 			"CanOrderAmmo" : False,
 			"CanStorm" : False,
 			"CanAttackUnits" : true,
@@ -5106,7 +5106,7 @@
 			"AmmoType" : "uatNone",
 			"MinRange" : 0.00000,
 			"MaxRange" : 0.00000,
-			"StrikeSteps" : [6],
+			"StrikeSteps" : [7],
 			"ProducesWares" : ["wtAll"],
 			"PalaceCost" : 
 			{
@@ -5156,7 +5156,7 @@
 		{
 			"UnitType" : "utDefender",
 			"GameID" : 82,
-			"DescriptionID" : 1789,
+			"DescriptionID" : 2390,
 			"SchoolTime" : 30,
 			"HitPoints" : 5,
 			"Attack" : 180,

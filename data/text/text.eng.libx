@@ -1733,7 +1733,7 @@
 1787:GOLEM was created for the KamStar campaign. He cannot be trained.
 1788:GIGANT was created for the KamStar campaign. He cannot be trained.
 1789:The Paladin is armed with bitin steel armor. Ordinary bullets have no effect on him. His powerful sword will easily defeat any type of unit. Heavy armor slows down his speed, but it will protect him from almost any blow.||When in a melee group, he will support the others with a defense bonus.|Has skill "Rage".
-1790:Mounted archer can escape from any risky situation.||Requires quivers.||Being in a group of ranged units will increase their shooting range and reduce the minimum range.
+1790:Mounted archer can escape from any risky situation.||Requires quivers.
 1791:Additional player settings
 1792:Sub-menu 7
 1793:Patterns
@@ -1862,7 +1862,7 @@
 1916:House attack: 
 1917:Click to find house that produces this ware
 1918:Pike machine
-1919:A durable machine that strengthens the antihorse group in which it is located. Multiple spears will make short work of cavalry.||Attack three units at once
+1919:A durable machine. Multiple spears will make short work of cavalry.||Attack three units at once
 1920:The ammunition cart can be loaded with bolts and stone bolts. All ballistas and catapults in the group will not need to bring resorces if the cart has them.
 1921:The wolf is very dangerous and predatory. Once trained, it will serve you in the fight against your opponent. He is agile and can easily avoid arrows. He attacks quickly, but is easily injured.
 1922:Stock the group with bullets/ammo.
@@ -2330,3 +2330,7 @@
 2384:Can the player continue game after victory or defeat?
 2385:Disables weather on placed tiles.
 2386:Click RMB to disable rendering this tile overlay
+2387:Guardian
+2388:Heavy iron armor, a long halberd, and a high level of skill make for the perfect combination to deal with cavalry and archers.||When part of an anti-horse group, this fighter boosts the attack of other units and enhances their bonus against cavalry. Additionally, it increases their defense against projectiles.||Capable of deflecting an enemy projectile back toward its owner.
+2389:Defender
+2390:A crossbowman cannot achieve much without proper protection. A Defender, however, equipped with a large wooden shield, can break enemy ranks and safeguard your city.||Requires a supply of quivers.||When part of a ranged unit squad, he increases their firing range and reduces their minimum range.||Once his shield is deployed, he gains a defensive bonus, especially against projectiles.||Special ability: Piercing Shot – can strike two units with a single bolt.
