@@ -792,7 +792,6 @@ end;
 procedure TKMUnitWarrior.Kill(aFrom: TKMHandID; aShowAnimation, aForceDelay: Boolean);
 var
   alreadyDeadOrDying: Boolean;
-  I : Integer;
   aMulti : byte;
 begin
   alreadyDeadOrDying := IsDeadOrDying; //Inherited will kill the unit
@@ -829,8 +828,8 @@ begin
       end else
       if UnitType in SPECIAL_UNITS then
       begin
-        for I := 0 to high(gRes.Units[UnitType].PalaceCost.PhaseWares) do
-          VirtualWareTake(gRes.Units[UnitType].PalaceCost.PhaseWares[I].W, - gRes.Units[UnitType].PalaceCost.PhaseWares[I].C div 5 * aMulti);
+        //for I := 0 to high(gRes.Units[UnitType].PalaceCost.PhaseWares) do
+        VirtualWareTake('vtCoin', -gRes.Units[UnitType].PalaceCost.MoneyPerPhase);
         If KaMRandom(100, 'Random chance to get card 4') < 50 then
           GiveWareToRandomStore(wtCard, 1);
 
@@ -1983,7 +1982,7 @@ end;
 function TKMUnitWarrior.CanIgnoreDefence(aOpponent : TKMUnit) : Boolean;
 begin
   Result := ((UNIT_TO_GROUP_TYPE[UnitType] = gtWreckers) or (UnitType = utPikeMachine))
-          and not (aOpponent.UnitType in [utPaladin]);
+          and not ((aOpponent.UnitType in [utPaladin]) and (UnitType <> utCrusher));
 end;
 
 procedure TKMUnitWarrior.SetRageTime(aTime : Word);
@@ -2025,7 +2024,7 @@ begin
   if fGroup <> nil then
     if not (UnitType in SPECIAL_UNITS) then
       if UNIT_TO_GROUP_TYPE[UnitType] = gtWreckers then
-        if TKMUnitGroup(fGroup).HasUnitType(utPyro) then //
+        if TKMUnitGroup(fGroup).HasUnitType(utCrusher) then //
           Result := Result + 1;
 
   If (UnitType = utTrainedWolf) and gHands[Owner].ArmyDevUnlocked(25) then
@@ -2043,7 +2042,7 @@ begin
   if fGroup <> nil then
     if not (UnitType in SPECIAL_UNITS) then
       if UNIT_TO_GROUP_TYPE[UnitType] = gtWreckers then
-        if TKMUnitGroup(fGroup).HasUnitType(utPyro) then //
+        if TKMUnitGroup(fGroup).HasUnitType(utCrusher) then //
           Result := Result + Result;
 end;
 

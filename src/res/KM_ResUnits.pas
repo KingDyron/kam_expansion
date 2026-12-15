@@ -85,7 +85,12 @@ type
       W : TKMWareType;
       C : Integer;
     end;
-    PalaceCost : TKMVWarePlan;
+    PalaceCost : record
+      PhaseCount : Word;
+      PhaseDuration : Word;
+      Certificates: Word;
+      MoneyPerPhase: Word;
+    end;
     TownhallCost : Byte;
     SiegePhasesCount : Byte;
     SiegeCost : TKMWarePlan;
@@ -178,7 +183,6 @@ type
     procedure ExportCSV(const aPath: UnicodeString);
     procedure SaveToJson(const aPath: UnicodeString);
     procedure SetUnitHousesList;
-    procedure SetUnitPalaceCostVWareID;
     procedure SaveCustomData(aSaveStream: TKMemoryStream);
     procedure LoadCustomData(aLoadStream: TKMemoryStream);
     function LoadFromJson(aPath : String) : Cardinal;
@@ -211,12 +215,12 @@ const
     14,15,16,17,18,19,20,21,22,23, //Warriors
     -1,-1,-1,-1, -1,-1, -1, -1, -1, -1, -1, - 1, -1, -1, -1, -1, //TPR warriors (can't be placed with SET_UNIT)
     -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-    -1, -1, -1, -1, -1, -1,
+    -1, -1, -1, -1, -1, -1, -1,
     24,25,26,27,28,29,30,31, 37, 38, 39, 40, 41, 42, 43,
     44, 45, 46); //Animals
 
   //This is a map of the valid values for !SET_GROUP, and the corresponing unit that will be created (matches KaM behavior)
-  UNIT_ID_TO_TYPE: array[0..86] of TKMUnitType = (
+  UNIT_ID_TO_TYPE: array[0..87] of TKMUnitType = (
     utSerf,utWoodcutter,utMiner,utAnimalBreeder,utFarmer,
     utCarpenter,utBaker,utButcher,utFisher,utBuilder,
     utStonemason,utSmith,utMetallurgist,utRecruit, //Units
@@ -236,7 +240,7 @@ const
     utLandDuck, utRabbit,utWhiteBear, utSandSnake, utSpider,
     utMobileTower, utFeeder, utHouseBuilder, utMountedSerf,
     utSkirmisher, utBerserker, utChampion, utWarfareCart,
-    utAlchemist, utGuardian, utDefender,
+    utAlchemist, utGuardian, utDefender, utCrusher,
     utNone, utNone, utNone
     );
 
@@ -249,7 +253,7 @@ const
     38, 39, 40, 41, 42, 43, 44, 45, 46, 47,//My Warriors
     48, 49, 50, 52, 53, 54, 55, 57, 58, 59, 60,
     61, 62, 73, 77, 78, 79, 80, 81,//pyro, lekter, mobile wall, skirmisher, Champion, Cart
-    82, 83, //utGuardian, utDefender
+    82, 83, 84,//utGuardian, utDefender
     30,31,32,33,34,35,36,37, //Animals
     63, 64, 65, 66, 67, 68, 69, 70, 71, 72);//deerMale .. utWarehouseMan
 
@@ -587,6 +591,7 @@ const
     [uaWalk, uaWork, uaDie, uaEat, uaSpec, uaStay],//utAlchemist
     [uaWalk, uaWork, uaDie, uaEat, uaStay],//utGuardian
     [uaWalk, uaWork, uaDie, uaEat, uaWork1],//utDefender
+    [uaWalk, uaWork, uaDie, uaEat],//utCrusher
 
     [uaWalk], [uaWalk], [uaWalk], [uaWalk], [uaWalk], [uaWalk], [uaWalk], [uaWalk], //Animals
     [uaWalk], [uaWalk], [uaWalk], [uaWalk], [uaWalk], [uaWalk], [uaWalk], [uaWalk],//deermale
@@ -659,7 +664,8 @@ const
     ftMelee,
     ftRanged,
     ftMelee,
-    ftRanged
+    ftRanged,
+    ftMelee
   );
 begin
   If fUnitType in UNITS_WARRIORS then
@@ -732,6 +738,7 @@ begin
     utAlchemist: Result := 1215;
     utGuardian:           Result := 1239;
     utDefender:           Result := 1240;
+    utCrusher:           Result := 1242;
   else
     if IsCitizen then
       Result := 141 + UNIT_TYPE_TO_ID[fUnitType]
@@ -788,8 +795,9 @@ begin
       utChampion: Result := 1210;
       utWarfareCart: Result := 1212;
       utAlchemist: Result := 1214;
-    utGuardian:           Result := 1237;
-    utDefender:           Result := 1238;
+      utGuardian:           Result := 1237;
+      utDefender:           Result := 1238;
+      utCrusher:           Result := 1241;
     end;
   end;
 end;
@@ -807,7 +815,7 @@ const
     $80B0B0 ,$80B0B0,$80B0B0,$80B0B0,$80B0B0, $80B0B0, $80B0B0, $80B0B0, $80B0B0, $80B0B0,
     $80B0B0, $80B0B0 ,$80B0B0,$80B0B0, $80B0B0, $80B0B0 ,$80B0B0,$80B0B0,$80B0B0,$80B0B0,
     $80B0B0,$80B0B0,$80B0B0,$80B0B0,$80B0B0,$80B0B0,$80B0B0,$80B0B0,$80B0B0,$80B0B0,$80B0B0,
-    $80B0B0,$80B0B0,$80B0B0,$80B0B0,$80B0B0,$80B0B0,$80B0B0,$80B0B0, $80B0B0, $80B0B0, $80B0B0); //Exact colors can be tweaked
+    $80B0B0,$80B0B0,$80B0B0,$80B0B0,$80B0B0,$80B0B0,$80B0B0,$80B0B0, $80B0B0, $80B0B0, $80B0B0, $80B0B0); //Exact colors can be tweaked
 begin
   Result := MM_COLOR[fUnitType] or $FF000000;
 end;
@@ -898,9 +906,10 @@ begin
     utBerserker:         Result := 2324;
     utChampion:          Result := 2360;
     utWarfareCart:       Result := 2361;
-    utAlchemist:          Result := 2363;
-    utGuardian:           Result := 2387;
-    utDefender:           Result := 2389;
+    utAlchemist:         Result := 2363;
+    utGuardian:          Result := 2387;
+    utDefender:          Result := 2389;
+    utCrusher:           Result := 2391;
   else
     Result := TX_UNITS_NAMES__29 + UNIT_TYPE_TO_ID[fUnitType];
   end;
@@ -1151,38 +1160,13 @@ begin
 
   If aUnit.Contains('PalaceCost') then
   begin
-    PalaceCost.PhaseDuration := aUnit.O['PalaceCost'].I['PhaseDuration'];
-    PalaceCost.PhaseCount := aUnit.O['PalaceCost'].I['PhaseCount'];
-    nArr := aUnit.O['PalaceCost'].A['VirtualWares'];
-    if nArr.Count > 0 then
-    begin
-      SetLength(PalaceCost.MainWares, 0);
-      SetLength(PalaceCost.PhaseWares, 0);
-    end;
+    var aPalace : TKMJson;
+    aPalace := aUnit.O['PalaceCost'];
 
-    for I := 0 to nArr.Count - 1 do
-    begin
-      if nArr[I].I['Count'] = 0 then
-        Continue;
-
-
-      VName := nArr[I].S['VirtualWareName'];
-      If (VName = 'vtCoin')
-        or (VName = 'vtCertificate')
-        or (VName = 'vtPearl') then
-        begin
-          SetLength(PalaceCost.MainWares, length(PalaceCost.MainWares) + 1);
-          PalaceCost.MainWares[high(PalaceCost.MainWares)].W := nArr[I].S['VirtualWareName'];
-          PalaceCost.MainWares[high(PalaceCost.MainWares)].C := nArr[I].I['Count'];
-        end
-        else
-        begin
-          SetLength(PalaceCost.PhaseWares, length(PalaceCost.PhaseWares) + 1);
-          PalaceCost.PhaseWares[high(PalaceCost.PhaseWares)].W := nArr[I].S['VirtualWareName'];
-          PalaceCost.PhaseWares[high(PalaceCost.PhaseWares)].C := nArr[I].I['Count'];
-        end;
-    end;
-
+    PalaceCost.PhaseDuration := aPalace.I['PhaseDuration'];
+    PalaceCost.PhaseCount := aPalace.I['PhaseCount'];
+    PalaceCost.Certificates := aPalace.I['Certificates'];
+    PalaceCost.MoneyPerPhase := aPalace.I['MoneyPerPhase'];
   end;
 
   nArr := aUnit.A['BarracksCost'];
@@ -1348,22 +1332,6 @@ begin
   //fHouses
 end;
 
-procedure TKMResUnits.SetUnitPalaceCostVWareID;
-var I : Integer;
-  U : TKMUnitType;
-begin
-  for U := UNIT_MIN to UNIT_MAX do
-  begin
-    for I := 0 to High(fItems[U].PalaceCost.PhaseWares) do
-      fItems[U].PalaceCost.PhaseWares[I].Index := gRes.Wares.VirtualWares.WareS[fItems[U].PalaceCost.PhaseWares[I].W].Index;
-
-    for I := 0 to High(fItems[U].PalaceCost.MainWares) do
-      fItems[U].PalaceCost.MainWares[I].Index := gRes.Wares.VirtualWares.WareS[fItems[U].PalaceCost.MainWares[I].W].Index;
-  end;
-
-
-end;
-
 procedure TKMResUnits.ExportCSV(const aPath: UnicodeString);
 var
   ft: textfile;
@@ -1465,40 +1433,7 @@ begin
             Inc(J);
           end;
           root.EndLineArray;
-          ///palace cost
-          {If (PalaceCost.PhaseCount > 0) and (PalaceCost.PhaseDuration > 0) and (length(PalaceCost.Wares) > 0) then
-          begin
-            root.WriteObject('PalaceCost');
-              with PalaceCost do
-              begin
-                root.Write('PhaseCount', PhaseCount, true);
-                root.Write('PhaseDuration', PhaseDuration);
 
-                root.WriteArray('VirtualWares');
-                for J := 0 to High(Wares) do
-                begin
-                  root.WriteLineObject('', J = 0);
-                    root.Write('VirtualWareName', Wares[J].W, true);
-                    root.Write('Count', Wares[J].C);
-                  root.EndLineObject;
-                end;
-                root.EndArray;
-
-                root.WriteArray('Wares');
-                for J := 0 to High(Plan) do
-                begin
-                  root.WriteLineObject('', J = 0);
-                    If not TKMEnumUtils.GetName<TKMWareType>(Plan[J].W, S) then
-                      raise Exception.Create('Wrong TKMWareType; TKMResUnits');
-
-                    root.Write('WareType', S, true);
-                    root.Write('Count', Plan[J].C);
-                  root.EndLineObject;
-                end;
-                root.EndArray;
-              end;
-            root.EndObject;
-          end;}
           ///Barracks cost
           If length(BarracksCost) > 0 then
           begin

@@ -385,8 +385,8 @@ begin
     If (fUnit.UnitType = utPyro) and (fOpponent.UnitType in SIEGE_MACHINES) then
       TKMUnitWarriorMachine(fOpponent).SetOnFire;
 
-    If fUnit.UnitType in [utClubMan, utMaceFighter, utFlailFighter] then
-      If TKMUnitGroup(TKMUnitWarrior(fUnit).Group).HasUnitType(utPyro) then
+    If fUnit.UnitType in [utClubMan, utMaceFighter, utFlailFighter, utCrusher] then
+      If TKMUnitGroup(TKMUnitWarrior(fUnit).Group).HasUnitType(utCrusher) then
       begin
         If fOpponent is TKMUnitWarrior then
         begin
@@ -394,9 +394,9 @@ begin
           TKMUnitWarrior(fOpponent).Thought := thNone;
         end;
         case fUnit.UnitType of
-          utClubMan : fOpponent.Attack := fOpponent.DefAttack - 2;
-          utMaceFighter : fOpponent.Attack := fOpponent.DefAttack - 3;
-          utFlailFighter : fOpponent.Attack := fOpponent.DefAttack - 10;
+          utClubMan : fOpponent.Attack := fOpponent.DefAttack - 1;
+          utMaceFighter : fOpponent.Attack := fOpponent.DefAttack - 2;
+          utFlailFighter : fOpponent.Attack := fOpponent.DefAttack - 5;
         end;
       end;
 

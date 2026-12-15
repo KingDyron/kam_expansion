@@ -2559,20 +2559,8 @@
 			{
 				"PhaseCount" : 6,
 				"PhaseDuration" : 900,
-				"VirtualWares" : 
-				[
-					{"VirtualWareName" : "vtPearl","Count" : 5},
-					{"VirtualWareName" : "vtCertificate","Count" : 50},
-					{"VirtualWareName" : "vtCoin","Count" : 450},
-					
-					{"VirtualWareName" : "vtBitinFrag","Count" : 5},
-					{"VirtualWareName" : "vtLeatherSheet","Count" : 2},
-					{"VirtualWareName" : "vtIronFerrule","Count" : 5},
-					{"VirtualWareName" : "vtGemStone","Count" : 10},
-					{"VirtualWareName" : "vtHoney","Count" : 8},
-					{"VirtualWareName" : "vtNeedle","Count" : 3},
-					{"VirtualWareName" : "vtHerbs","Count" : 10}
-				]
+				"Certificates" : 50,
+				"MoneyPerPhase" : 600
 			},
 			"FullUnitAnimations" : 
 			[	
@@ -2635,20 +2623,8 @@
 			{
 				"PhaseCount" : 9,
 				"PhaseDuration" : 550,
-				"VirtualWares" : 
-				[
-					{"VirtualWareName" : "vtPearl","Count" : 2},
-					{"VirtualWareName" : "vtCertificate","Count" : 20},
-					{"VirtualWareName" : "vtCoin","Count" : 200},
-					
-					{"VirtualWareName" : "vtLeatherSheet","Count" : 1},
-					{"VirtualWareName" : "vtIronFerrule","Count" : 1},
-					{"VirtualWareName" : "vtGemStone","Count" : 3},
-					{"VirtualWareName" : "vtHoney","Count" : 1},
-					{"VirtualWareName" : "vtNeedle","Count" : 1},
-					{"VirtualWareName" : "vtWoodenPlate","Count" : 3},
-					{"VirtualWareName" : "vtHerbs","Count" : 22}
-				]
+				"Certificates" : 20,
+				"MoneyPerPhase" : 150
 			},
 			"Animations" : 
 			[
@@ -2722,16 +2698,8 @@
 			{
 				"PhaseCount" : 7,
 				"PhaseDuration" : 500,
-				"VirtualWares" : 
-				[
-					{"VirtualWareName" : "vtPearl","Count" : 5},
-					{"VirtualWareName" : "vtCoin","Count" : 300},
-					{"VirtualWareName" : "vtCertificate","Count" : 45},
-					
-					{"VirtualWareName" : "vtLeatherSheet","Count" : 7},
-					{"VirtualWareName" : "vtGemStone","Count" : 10},
-					{"VirtualWareName" : "vtNeedle","Count" : 8}
-				]
+				"Certificates" : 45,
+				"MoneyPerPhase" : 300
 			},
 			"Animations" : 
 			[
@@ -2804,12 +2772,8 @@
 			{
 				"PhaseCount" : 1,
 				"PhaseDuration" : 1000,
-				"VirtualWares" : 
-				[
-					{"VirtualWareName" : "vtCoin","Count" : 10},
-					{"VirtualWareName" : "vtLeatherSheet","Count" : 8},
-					{"VirtualWareName" : "vtHerbs","Count" : 100}
-				]
+				"Certificates" : 0,
+				"MoneyPerPhase" : 250
 			},
 			"TownhallCost" : 4,
 			"Animations" : 
@@ -2876,18 +2840,8 @@
 			{
 				"PhaseCount" : 6,
 				"PhaseDuration" : 420,
-				"VirtualWares" : 
-				[
-					{"VirtualWareName" : "vtPearl","Count" : 4},
-					{"VirtualWareName" : "vtCertificate","Count" : 10},
-					{"VirtualWareName" : "vtCoin","Count" : 250},
-					
-					{"VirtualWareName" : "vtLeatherSheet","Count" : 1},
-					{"VirtualWareName" : "vtIronFerrule","Count" : 6},
-					{"VirtualWareName" : "vtResin","Count" : 30},
-					{"VirtualWareName" : "vtNeedle","Count" : 1},
-					{"VirtualWareName" : "vtWoodenPlate","Count" : 80}
-				]
+				"Certificates" : 10,
+				"MoneyPerPhase" : 500
 			},
 			"Animations" : 
 			[
@@ -2961,19 +2915,8 @@
 			{
 				"PhaseCount" : 12,
 				"PhaseDuration" : 100,
-				"VirtualWares" : 
-				[
-					{"VirtualWareName" : "vtPearl","Count" : 3},
-					{"VirtualWareName" : "vtCoin","Count" : 200},
-					{"VirtualWareName" : "vtCertificate","Count" : 60},
-					
-					{"VirtualWareName" : "vtHoney","Count" : 2},
-					{"VirtualWareName" : "vtGemStone","Count" : 1},
-					{"VirtualWareName" : "vtResin","Count" : 12},
-					{"VirtualWareName" : "vtWoodenPlate","Count" : 35},
-					{"VirtualWareName" : "vtIronFerrule","Count" : 2},
-					{"VirtualWareName" : "vtLeatherSheet","Count" : 1}
-				]
+				"Certificates" : 60,
+				"MoneyPerPhase" : 200
 			},
 			"Animations" : 
 			[
@@ -3451,10 +3394,8 @@
 			{
 				"PhaseCount" : 1,
 				"PhaseDuration" : 80,
-				"VirtualWares" : 
-				[
-					{"VirtualWareName" : "vtCertificate","Count" : 1}
-				]
+				"Certificates" : 1,
+				"MoneyPerPhase" : 20
 			},
 			"TownhallCost" : 1,
 			"Animations" : 
@@ -3529,16 +3470,8 @@
 			{
 				"PhaseCount" : 5,
 				"PhaseDuration" : 200,
-				"VirtualWares" : 
-				[
-					{"VirtualWareName" : "vtPearl","Count" : 1},
-					{"VirtualWareName" : "vtCoin","Count" : 200},
-					{"VirtualWareName" : "vtIronFerrule","Count" : 6},
-					{"VirtualWareName" : "vtResin","Count" : 40},
-					{"VirtualWareName" : "vtHoney","Count" : 4},
-					{"VirtualWareName" : "vtHerbs","Count" : 20},
-					{"VirtualWareName" : "vtWoodenPlate","Count" : 20}
-				]
+				"Certificates" : 2,
+				"MoneyPerPhase" : 50
 			},
 			"Animations" : 
 			[
@@ -3780,18 +3713,8 @@
 			{
 				"PhaseCount" : 1,
 				"PhaseDuration" : 1200,
-				"VirtualWares" : 
-				[
-					{"VirtualWareName" : "vtPearl","Count" : 0},
-					{"VirtualWareName" : "vtBitinFrag","Count" : 0},
-					{"VirtualWareName" : "vtLeatherSheet","Count" : 10},
-					{"VirtualWareName" : "vtCoin","Count" : 80},
-					{"VirtualWareName" : "vtIronFerrule","Count" : 10},
-					{"VirtualWareName" : "vtResin","Count" : 100},
-					{"VirtualWareName" : "vtHoney","Count" : 10},
-					{"VirtualWareName" : "vtCertificate","Count" : 5},
-					{"VirtualWareName" : "vtNeedle","Count" : 5}
-				]
+				"Certificates" : 5,
+				"MoneyPerPhase" : 600
 			},
 			"Animations" : 
 			[
@@ -3873,18 +3796,8 @@
 			{
 				"PhaseCount" : 4,
 				"PhaseDuration" : 300,
-				"VirtualWares" : 
-				[
-					{"VirtualWareName" : "vtCoin","Count" : 80},
-					{"VirtualWareName" : "vtCertificate","Count" : 6},
-					
-					{"VirtualWareName" : "vtLeatherSheet","Count" : 3},
-					{"VirtualWareName" : "vtIronFerrule","Count" : 1},
-					{"VirtualWareName" : "vtResin","Count" : 11},
-					{"VirtualWareName" : "vtHoney","Count" : 5},
-					{"VirtualWareName" : "vtNeedle","Count" : 6},
-					{"VirtualWareName" : "vtHerbs","Count" : 41}
-				]
+				"Certificates" : 6,
+				"MoneyPerPhase" : 150
 			},
 			"TownhallCost" : 4,
 			"Animations" : 
@@ -4079,19 +3992,8 @@
 			{
 				"PhaseCount" : 3,
 				"PhaseDuration" : 600,
-				"VirtualWares" : 
-				[
-					{"VirtualWareName" : "vtPearl","Count" : 2},
-					{"VirtualWareName" : "vtCoin","Count" : 200},
-					{"VirtualWareName" : "vtCertificate","Count" : 15},
-					
-					{"VirtualWareName" : "vtLeatherSheet","Count" : 7},
-					{"VirtualWareName" : "vtResin","Count" : 150},
-					{"VirtualWareName" : "vtHoney","Count" : 2},
-					{"VirtualWareName" : "vtHerbs","Count" : 10},
-					{"VirtualWareName" : "vtGemStone","Count" : 10},
-					{"VirtualWareName" : "vtWoodenPlate","Count" : 15}
-				]
+				"Certificates" : 15,
+				"MoneyPerPhase" : 400
 			},
 			"Animations" : 
 			[
@@ -4173,18 +4075,8 @@
 			{
 				"PhaseCount" : 2,
 				"PhaseDuration" : 3000,
-				"VirtualWares" : 
-				[
-					{"VirtualWareName" : "vtPearl","Count" : 0},
-					{"VirtualWareName" : "vtCertificate","Count" : 10},
-					{"VirtualWareName" : "vtCoin","Count" : 120},
-					
-					{"VirtualWareName" : "vtLeatherSheet","Count" : 8},
-					{"VirtualWareName" : "vtIronFerrule","Count" : 2},
-					{"VirtualWareName" : "vtWoodenPlate","Count" : 3},
-					{"VirtualWareName" : "vtHoney","Count" : 2},
-					{"VirtualWareName" : "vtNeedle","Count" : 5}
-				]
+				"Certificates" : 10,
+				"MoneyPerPhase" : 850
 			},
 			"Animations" : 
 			[
@@ -4914,19 +4806,8 @@
 			{
 				"PhaseCount" : 8,
 				"PhaseDuration" : 350,
-				"VirtualWares" : 
-				[
-					{"VirtualWareName" : "vtPearl","Count" : 7},
-					{"VirtualWareName" : "vtCertificate","Count" : 40},
-					{"VirtualWareName" : "vtCoin","Count" : 350},
-					
-					{"VirtualWareName" : "vtLeatherSheet","Count" : 1},
-					{"VirtualWareName" : "vtIronFerrule","Count" : 13},
-					{"VirtualWareName" : "vtGemStone","Count" : 7},
-					{"VirtualWareName" : "vtHoney","Count" : 6},
-					{"VirtualWareName" : "vtNeedle","Count" : 3},
-					{"VirtualWareName" : "vtHerbs","Count" : 68}
-				]
+				"Certificates" : 40,
+				"MoneyPerPhase" : 250
 			},
 			"FullUnitAnimations" : 
 			[	
@@ -4981,17 +4862,8 @@
 			{
 				"PhaseCount" : 7,
 				"PhaseDuration" : 300,
-				"VirtualWares" : 
-				[
-					{"VirtualWareName" : "vtPearl","Count" : 3},
-					{"VirtualWareName" : "vtCertificate","Count" : 10},
-					{"VirtualWareName" : "vtCoin","Count" : 200},
-					
-					{"VirtualWareName" : "vtLeatherSheet","Count" : 1},
-					{"VirtualWareName" : "vtIronFerrule","Count" : 4},
-					{"VirtualWareName" : "vtResin","Count" : 45},
-					{"VirtualWareName" : "vtWoodenPlate","Count" : 100}
-				]
+				"Certificates" : 10,
+				"MoneyPerPhase" : 200
 			},
 			"FullUnitAnimations" : 
 			[	
@@ -5044,18 +4916,8 @@
 			{
 				"PhaseCount" : 4,
 				"PhaseDuration" : 420,
-				"VirtualWares" : 
-				[
-					{"VirtualWareName" : "vtPearl","Count" : 1},
-					{"VirtualWareName" : "vtCertificate","Count" : 15},
-					{"VirtualWareName" : "vtCoin","Count" : 150},
-					
-					{"VirtualWareName" : "vtLeatherSheet","Count" : 5},
-					{"VirtualWareName" : "vtResin","Count" : 45},
-					{"VirtualWareName" : "vtWoodenPlate","Count" : 85},
-					{"VirtualWareName" : "vtHoney","Count" : 7},
-					{"VirtualWareName" : "vtHerbs","Count" : 34}
-				]
+				"Certificates" : 15,
+				"MoneyPerPhase" : 50
 			},
 			"FullUnitAnimations" : 
 			[	
@@ -5110,22 +4972,10 @@
 			"ProducesWares" : ["wtAll"],
 			"PalaceCost" : 
 			{
-				"PhaseCount" : 6,
+				"PhaseCount" : 5,
 				"PhaseDuration" : 900,
-				"VirtualWares" : 
-				[
-					{"VirtualWareName" : "vtPearl","Count" : 5},
-					{"VirtualWareName" : "vtCertificate","Count" : 50},
-					{"VirtualWareName" : "vtCoin","Count" : 450},
-					
-					{"VirtualWareName" : "vtBitinFrag","Count" : 5},
-					{"VirtualWareName" : "vtLeatherSheet","Count" : 2},
-					{"VirtualWareName" : "vtIronFerrule","Count" : 5},
-					{"VirtualWareName" : "vtGemStone","Count" : 10},
-					{"VirtualWareName" : "vtHoney","Count" : 8},
-					{"VirtualWareName" : "vtNeedle","Count" : 3},
-					{"VirtualWareName" : "vtHerbs","Count" : 10}
-				]
+				"Certificates" : 30,
+				"MoneyPerPhase" : 300
 			},
 			"FullUnitAnimations" : 
 			[	
@@ -5143,19 +4993,19 @@
 				{"ActionType" : "uaDie","Dir" : "dirSW","X" : 0,"Y" : 0,"StepStart" : 5236,"Count" : 15},
 				{"ActionType" : "uaDie","Dir" : "dirW","X" : 0,"Y" : 0,"StepStart" : 5917,"Count" : 18},
 				{"ActionType" : "uaDie","Dir" : "dirNW","X" : 0,"Y" : 0,"StepStart" : 5917,"Count" : 18},
-				{"ActionType" : "uaWalkArm","Dir" : "dirN","X" : 8,"Y" : -42,"Steps" : [5006, 5007, 5008, 5009, 5010, 5011, 5004, 5005]},
-				{"ActionType" : "uaWalkArm","Dir" : "dirNE","X" : 6,"Y" : -40,"Steps" : [5022, 5023, 5024, 5025, 5026, 5027, 5020, 5021]},
-				{"ActionType" : "uaWalkArm","Dir" : "dirE","X" : 6,"Y" : -40,"Steps" : [5032, 5033, 5034, 5035, 5028, 5029, 5030, 5031]},
-				{"ActionType" : "uaWalkArm","Dir" : "dirSE","X" : -6,"Y" : -44,"Steps" : [5014, 5015, 5016, 5017, 5018, 5019, 5012, 5013]},
-				{"ActionType" : "uaWalkArm","Dir" : "dirS","X" : -8,"Y" : -45,"Steps" : [5006, 5007, 5008, 5009, 5010, 5011, 5004, 5005]},
-				{"ActionType" : "uaWalkArm","Dir" : "dirSW","X" : -3,"Y" : -46,"Steps" : [5022, 5023, 5024, 5025, 5026, 5027, 5020, 5021]},
-				{"ActionType" : "uaWalkArm","Dir" : "dirW","X" : 8,"Y" : -45,"Steps" : [5032, 5033, 5034, 5035, 5028, 5029, 5030, 5031]},
-				{"ActionType" : "uaWalkArm","Dir" : "dirNW","X" : 6,"Y" : -43,"Steps" : [5014, 5015, 5016, 5017, 5018, 5019, 5012, 5013]}
+				{"ActionType" : "uaWalkArm","Dir" : "dirN","X" : 6,"Y" : -47,"Steps" : [5040, 5041, 5042, 5043, 5036, 5037, 5038, 5039]},
+				{"ActionType" : "uaWalkArm","Dir" : "dirNE","X" : 5,"Y" : -45,"Steps" : [5056, 5057, 5058, 5059, 5052, 5053, 5054, 5055]},
+				{"ActionType" : "uaWalkArm","Dir" : "dirE","X" : 7,"Y" : -45,"Steps" : [5064, 5065, 5066, 5067, 5060, 5061, 5062, 5063]},
+				{"ActionType" : "uaWalkArm","Dir" : "dirSE","X" : -3,"Y" : -49,"Steps" : [5048, 5049, 5050, 5051, 5044, 5045, 5046, 5047]},
+				{"ActionType" : "uaWalkArm","Dir" : "dirS","X" : -10,"Y" : -50,"Steps" : [5040, 5041, 5042, 5043, 5036, 5037, 5038, 5039]},
+				{"ActionType" : "uaWalkArm","Dir" : "dirSW","X" : -4,"Y" : -51,"Steps" : [5056, 5057, 5058, 5059, 5052, 5053, 5054, 5055]},
+				{"ActionType" : "uaWalkArm","Dir" : "dirW","X" : 10,"Y" : -50,"Steps" : [5064, 5065, 5066, 5067, 5060, 5061, 5062, 5063]},
+				{"ActionType" : "uaWalkArm","Dir" : "dirNW","X" : 9,"Y" : -48,"Steps" : [5048, 5049, 5050, 5051, 5044, 5045, 5046, 5047]}
 			]
 		},
 		{
 			"UnitType" : "utDefender",
-			"GameID" : 82,
+			"GameID" : 83,
 			"DescriptionID" : 2390,
 			"SchoolTime" : 30,
 			"HitPoints" : 5,
@@ -5177,6 +5027,13 @@
 			"MaxRange" : 11.00000,
 			"StrikeSteps" : [6],
 			"ProducesWares" : ["wtAll"],
+			"PalaceCost" : 
+			{
+				"PhaseCount" : 6,
+				"PhaseDuration" : 600,
+				"Certificates" : 45,
+				"MoneyPerPhase" : 230
+			},
 			"FullUnitAnimations" : 
 			[	
 				{"ActionType" : "uaWalk", "StartStep" : 19455, "StepsCount" : 8}
@@ -5225,6 +5082,61 @@
 				{"ActionType" : "uaWalkArm","Dir" : "dirSW","X" : -3,"Y" : -46,"Steps" : [5022, 5023, 5024, 5025, 5026, 5027, 5020, 5021]},
 				{"ActionType" : "uaWalkArm","Dir" : "dirW","X" : 8,"Y" : -45,"Steps" : [5032, 5033, 5034, 5035, 5028, 5029, 5030, 5031]},
 				{"ActionType" : "uaWalkArm","Dir" : "dirNW","X" : 6,"Y" : -43,"Steps" : [5014, 5015, 5016, 5017, 5018, 5019, 5012, 5013]}
+			]
+		},
+		{
+			"UnitType" : "utCrusher",
+			"GameID" : 84,
+			"DescriptionID" : 2392,
+			"HitPoints" : 7,
+			"Attack" : 50,
+			"AttackHorse" : 15,
+			"Defence" : 6,
+			"Speed" : 20,
+			"Sight" : 7,
+			"HouseDamage" : 24,
+			"UnitDamage" : 2,
+			"ProjectileDefence" : 2.00000,
+			"CanOrderAmmo" : False,
+			"CanStorm" : False,
+			"CanAttackUnits" : true,
+			"CanAttackHouses" : true,
+			"FightType" : "ftMelee",
+			"AmmoType" : "uatNone",
+			"MinRange" : 0.00000,
+			"MaxRange" : 0.00000,
+			"StrikeSteps" : [9],
+			"ProducesWares" : ["wtAll"],
+			"PalaceCost" : 
+			{
+				"PhaseCount" : 4,
+				"PhaseDuration" : 600,
+				"Certificates" : 55,
+				"MoneyPerPhase" : 270
+			},
+			"FullUnitAnimations" : 
+			[	
+				{"ActionType" : "uaWalk", "StartStep" : 19647, "StepsCount" : 10},
+				{"ActionType" : "uaWork", "StartStep" : 19727, "StepsCount" : 15}
+			],
+			"Animations" : 
+			[
+				{"ActionType" : "uaDie","Dir" : "dirN","X" : 0,"Y" : 0,"Steps" : [5950, 5935, 5936, 5937, 5938, 5939, 5940, 5941, 5942, 5943, 5944, 5945, 5946, 5947, 5948, 5949]},
+				{"ActionType" : "uaDie","Dir" : "dirNE","X" : 0,"Y" : 0,"Steps" : [5950, 5935, 5936, 5937, 5938, 5939, 5940, 5941, 5942, 5943, 5944, 5945, 5946, 5947, 5948, 5949]},
+				{"ActionType" : "uaDie","Dir" : "dirE","X" : 0,"Y" : 0,"StepStart" : 5903,"Count" : 14},
+				{"ActionType" : "uaDie","Dir" : "dirSE","X" : 0,"Y" : 0,"StepStart" : 5903,"Count" : 14},
+				{"ActionType" : "uaDie","Dir" : "dirS","X" : 0,"Y" : 0,"StepStart" : 5236,"Count" : 15},
+				{"ActionType" : "uaDie","Dir" : "dirSW","X" : 0,"Y" : 0,"StepStart" : 5236,"Count" : 15},
+				{"ActionType" : "uaDie","Dir" : "dirW","X" : 0,"Y" : 0,"StepStart" : 5917,"Count" : 18},
+				{"ActionType" : "uaDie","Dir" : "dirNW","X" : 0,"Y" : 0,"StepStart" : 5917,"Count" : 18},
+				{"ActionType" : "uaWalkArm","Dir" : "dirN","X" : 8,"Y" : -42,"StepStart" : 4962,"Count" : 8},
+				{"ActionType" : "uaWalkArm","Dir" : "dirNE","X" : 6,"Y" : -40,"StepStart" : 4978,"Count" : 8},
+				{"ActionType" : "uaWalkArm","Dir" : "dirE","X" : 6,"Y" : -40,"Steps" : [4988, 4999, 5000, 5001, 5002, 5003, 4986, 4987]},
+				{"ActionType" : "uaWalkArm","Dir" : "dirSE","X" : -6,"Y" : -44,"StepStart" : 4970,"Count" : 8},
+				{"ActionType" : "uaWalkArm","Dir" : "dirS","X" : -8,"Y" : -45,"StepStart" : 4962,"Count" : 8},
+				{"ActionType" : "uaWalkArm","Dir" : "dirSW","X" : -3,"Y" : -46,"StepStart" : 4978,"Count" : 8},
+				{"ActionType" : "uaWalkArm","Dir" : "dirW","X" : 8,"Y" : -45,"Steps" : [4988, 4999, 5000, 5001, 5002, 5003, 4986, 4987]},
+				{"ActionType" : "uaWalkArm","Dir" : "dirNW","X" : 6,"Y" : -43,"StepStart" : 4970,"Count" : 8}
 			]
 		}
 	],
@@ -5937,6 +5849,6 @@
 	"Barracks Order" : ["utFighter","utMilitia","utAxeFighter","utSwordFighter","utBowman","utCrossbowman","utLanceCarrier","utPikeman","utMaceFighter","utFlailFighter","utScout","utKnight"],
 	"Townhall Order" : ["utFighter","utRebel","utRogue","utClubMan","utVagabond", "utSkirmisher", "utBerserker","utShieldBearer","utBarbarian","utWarrior", "utMobileTower", "utFeeder", "utHouseBuilder", "utMountedSerf"],
 	"SiegeWorkshop Order" : ["utBallista","utCatapult","utRam","utWoodenWall"],
-	"Palace Order" : ["utFighter","utTrainedWolf","utAlchemist","utTorchMan","utLekter","utMedic","utSpy","utSpikedTrap","utPaladin", "utDefender", "utGuardian","utChampion","utAmmoCart", "utWarfareCart","utPikeMachine","utArcher","utPyro"],
+	"Palace Order" : ["utFighter","utTrainedWolf","utAlchemist","utTorchMan","utLekter","utMedic","utSpy","utArcher","utPyro","utSpikedTrap","utPikeMachine", "utPaladin", "utDefender", "utGuardian","utChampion", "utCrusher","utAmmoCart", "utWarfareCart"],
 	"Shipyard Order" : ["utNone", "utBoat","utShip","utBattleShip"]
 }

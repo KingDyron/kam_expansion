@@ -222,12 +222,12 @@ const
   TownHall_Order: array [0..7] of TKMUnitType = (
     utRebel, utRogue, utClubMan, utVagabond, utSkirmisher, utShieldBearer, utBarbarian, utWarrior);
 
-  Soldiers_Order: array[0..44] of TKMUnitType = (
+  Soldiers_Order: array[0..46] of TKMUnitType = (
     utFighter, utMilitia, utAxeFighter, utSwordFighter, utBarbarian, utWarrior, utPaladin,
     utRogue, utBowman, utCrossbowMan, utArcher, utDefender,
     utRebel, utLanceCarrier, utPikeman, utGuardian, utPikeMachine,
-    utClubMan, utMaceFighter, utFlailFighter,
-    utVagabond, utScout, utKnight, utTrainedWolf,
+    utClubMan, utMaceFighter, utFlailFighter, utCrusher,
+    utVagabond, utScout, utKnight, utChampion, utTrainedWolf,
     utCatapult, utBallista, utAmmoCart, utSkirmisher, utBerserker, utShieldBearer, utWoodenWall, utRam, utMobileTower,
     utPyro, utAlchemist, utTorchMan, utLekter, utMedic, utSpy, utSpikedTrap, utBoat, utShip, utBattleShip,
     utGolem, utGiant);
@@ -275,14 +275,14 @@ const
     (HouseType: (htStore, htSchool, htInn, htMarket, htNone);                             UnitType: (utSerf, utBuilder))
     ); }
 
-  MapEd_Order: array [0..46] of TKMUnitType = (
+  MapEd_Order: array [0..47] of TKMUnitType = (
     utFighter, utMilitia, utAxeFighter, utSwordFighter, utBowman, utCrossbowman,
     utLanceCarrier, utPikeman, utMaceFighter, utFlailFighter,
     utScout, utKnight,
     utRebel, utRogue, utClubMan, utVagabond, utSkirmisher, utBerserker, utShieldBearer, utBarbarian, utWarrior,
     utCatapult, utBallista, utRam, utWoodenWall, utMobileTower,
     utAmmoCart, utPikeMachine,
-    utTorchMan, utPyro, utAlchemist, utLekter, utMedic, utChampion, utPaladin, utDefender, utGuardian, utArcher, utSpy, utTrainedWolf, utSpikedTrap,
+    utTorchMan, utPyro, utAlchemist, utLekter, utMedic, utChampion, utPaladin, utDefender, utGuardian, utCrusher, utArcher, utSpy, utTrainedWolf, utSpikedTrap,
     utWarfareCart,
     utBoat, utShip, utBattleShip, utGolem, utGiant);
 

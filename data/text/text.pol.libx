@@ -1922,8 +1922,8 @@
 1984:Rozpocznij samouczek
 1985:Nazwa mapy
 1986:Sprzedaj po jednym surowcu za: %d|Prawym przyciskiem myszy sprzedaj wszystko za: %d
-1987:Sprzedaj: [ %s x %d ]|na : [ %s x %d ]
-1988:Wymień: [ %s x %d ]|na : [ %s x %d ]
+1987:Sprzedaj:|[ %s x %d ]|za:|[ %s x %d ]
+1988:Sprzedaj wszystko za:|[ %s x %d ]
 1989:Samouczki Bitewne
 1990:Łąka
 1991:Warzywniak
@@ -2097,10 +2097,10 @@
 2155:Maks. ilość zwierząt
 2156:Czas spawnowania
 2157:Progress budowy
-2158:Dzięki swej maczudze Wandal rozprawi się szybko z budynkami wroga, a także powstrzyma każde uzbrojenie przeciwnika.||Ignoruje defensywę przeciwnika
-2159:Osiłek uzbrojony w maczugę oraz zbroję płytkową jest idealny do rozprawienia się z budynkami wroga, kiedy to inni walczą z żołnierzami przeciwnika.||Ignoruje defensywę przeciwnika
-2160:Po jednym ataku swego kiścienia potrafi zniszczyć każde fundamenty. Żelazne uzbrojenie nie jest dla niego przeszkodą w pokonaniu wroga.||Ignoruje defensywę przeciwnika||Kiedy walczy z przeciwnikiem, może uderzyć drugiego wroga, który jest za nim.
-2161:Gdy tylko Piroman zbliży swoją pochodnię do budynku, ten będzie się palił dopóki nie pozostaną z niego tylko zgliszcza.|Może podpalić również machiny oblężnicze|Będąc w oddziale burzycieli doda im bonus do obrażeń przeciwko budynkom.|Burzyciele w oddziale otrzymują umiejętność "Rozbrojenie". Każdy przeciwnik mający uzbrojenie bitynowe traci je oraz zmniejszony jest jego atak.
+2158:Dzięki swej maczudze Wandal rozprawi się szybko z budynkami wroga, a także powstrzyma każde uzbrojenie przeciwnika.||Ignoruje defensywę przeciwnika(nie licząc paladyna)
+2159:Osiłek uzbrojony w maczugę oraz zbroję płytkową jest idealny do rozprawienia się z budynkami wroga, kiedy to inni walczą z żołnierzami przeciwnika.||Ignoruje defensywę przeciwnika(nie licząc paladyna)
+2160:Po jednym ataku swego kiścienia potrafi zniszczyć każde fundamenty. Żelazne uzbrojenie nie jest dla niego przeszkodą w pokonaniu wroga.||Ignoruje defensywę przeciwnika(nie licząc paladyna)||Kiedy walczy z przeciwnikiem, może uderzyć drugiego wroga, który jest za nim.
+2161:Gdy tylko Piroman zbliży swoją pochodnię do budynku, ten będzie się palił dopóki nie pozostaną z niego tylko zgliszcza.|Może podpalić również machiny oblężnicze
 2162:Lekter przejmie każdy wrogi budynek, który potem będzie należał do ciebie.
 2163:Dzięki medykowi zyskasz możliwość leczenia jednostek podczas walki. Im więcej ich posiadasz w oddziale tym efekt ich jest bardziej widoczny.
 2164:Dzięki łódce będziesz mógł przemieżyć wody aby wyłowić z niej pyszne ryby. Również jeśli znajdzie się w pobliżu lądu, zbierze dla ciebie surowce.
@@ -2330,3 +2330,5 @@
 2388:Ciężka żelazna zbroja, długa halabarda oraz wysokie umiejętności to idealna receptura aby poradzić sobie z jeźdźcami oraz strzelcami.||Będąc w oddziale anty-jazdy wzmacnia atak pozostałych jednostek oraz zwiększa ich bonus przeciwko jeździe. Dodatkowo zwiększa ich obronę przeciwko pociskom.||Potrafi odbić pocisk nieprzyjaciela spowrotem do nadawcy.
 2389:Obrońca
 2390:Kusznik bez odpowiedniej obrony nie wiele zdziała. Za to Obrońca, z wielką drewnianą tarczą rozbije szeregi wrogów i obroni twoje miasto.||Wymaga dostarczania kołczanów.||Będąc w oddziale strzelców zwiększy ich zasięg oddania strzału, jak i zmniejszy minimalny zasięg.||Po rozstawieniu tarczy otrzymuje bonus do obrony, szczególnie przeciwko pociskom.||Specjalna umiejętność: Przeszycie - może zaatakować dwie jednostki jednym bełtem.
+2391:Kruszyciel
+2392:Kruszyciel zniszczy nawet najtrwalszą zbroję swoim ciężkim młotem. Budynki również nie stanowią dla niego problemu.||Ignoruje defensywę przeciwnika||Będąc w oddziale burzycieli doda im bonus do obrażeń przeciwko budynkom.||Burzyciele w oddziale otrzymują umiejętność "Rozbrojenie". Każdy przeciwnik mający uzbrojenie bitynowe traci je oraz zmniejszony jest jego atak.

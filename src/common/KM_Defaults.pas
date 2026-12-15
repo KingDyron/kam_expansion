@@ -680,7 +680,7 @@ type
     utMedic,        utBattleShip,   utBoat,          utPyro,
     utLekter,       utMobileTower,  utSkirmisher,    utBerserker,
     utChampion,     utWarfareCart,  utAlchemist,     utGuardian,
-    utDefender,
+    utDefender,     utCrusher,
 
     utWolf,         utFish,         utWatersnake,    utSeastar,
     utCrab,         utWaterflower,  utWaterleaf,     utDuck,
@@ -701,13 +701,13 @@ const
   CITIZEN_MIN = utSerf;
   CITIZEN_MAX = utMountedSerf;
   WARRIOR_MIN = utMilitia;
-  WARRIOR_MAX = utDefender;
+  WARRIOR_MAX = utCrusher;
   WARRIOR_EQUIPABLE_BARRACKS_MIN = utMilitia; //Available from barracks
   WARRIOR_EQUIPABLE_BARRACKS_MAX = utKnight;
   WARRIOR_EQUIPABLE_TH_MIN = utBarbarian; //Available from Townhall
   WARRIOR_EQUIPABLE_TH_MAX =  utWarrior;
   HUMANS_MIN = utSerf;
-  HUMANS_MAX =  utDefender;
+  HUMANS_MAX =  utCrusher;
   ANIMAL_MIN = utWolf;
   ANIMAL_MAX = utSpider;
   WARRIOR_BITIN_EQUIPABLE = [ utSwordFighter, utCrossbowman, utPikeman, utKnight, utCatapult, utShieldBearer,
@@ -722,7 +722,7 @@ const
                       utMilitia, utAxeFighter, utBowman, utLanceCarrier, utScout, utBarbarian];
   WARRIORS_IRON = [utSwordFighter, utCrossbowman, utPikeman, utKnight, utWarrior, utFlailFighter, utShieldBearer];
   SPECIAL_UNITS = [utPaladin, utTrainedWolf, utArcher, utSpy, utAmmoCart, utShip, utBoat, utBattleShip, utPyro, utLekter, utTorchMan, utMedic,
-                  utChampion, utAlchemist, utGuardian, utDefender];
+                  utChampion, utAlchemist, utGuardian, utDefender, utCrusher];
 
   CITIZENS_CNT = Integer(CITIZEN_MAX) - Integer(CITIZEN_MIN) + 1;
   WARRIORS_CNT = Integer(WARRIOR_MAX) - Integer(WARRIOR_MIN) + 1;
@@ -810,7 +810,8 @@ const
     gtMachinesMelee,//utWarfareCart
     gtRanged, //alchemist
     gtAntiHorse,
-    gtRanged
+    gtRanged,
+    gtWreckers
     );
 
 type
@@ -1337,7 +1338,7 @@ const
     10,
     4, 5,
     16, 10, 10,
-    16, 16
+    16, 16, 16
   );
 
   TOWN_TUTORIAlS_COUNT = 11;
