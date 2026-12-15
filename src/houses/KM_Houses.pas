@@ -763,10 +763,10 @@ type
     fProgress, fPhase, fWait, fOrderCount : Word;
 
     function HasMainVWares(aIndex : Integer; aOrderCount : Byte = 1) : Boolean;
-    function HasPhaseVWares(aIndex : Integer; aOrderCount : Byte = 1) : Boolean;
+    function HasPhaseMoney(aIndex : Integer; aOrderCount : Byte = 1) : Boolean;
     function HasCard : Boolean;
     Procedure TakeMainVWares;
-    procedure TakePhaseVWares;
+    procedure TakePhaseMoney;
     procedure TakeCard;
 
     function GetUnitIndex(aUnitType : TKMUnitType) : Integer;
@@ -803,6 +803,10 @@ type
     function TryStartTraining : Boolean;
     procedure TrySetMaxOrder;
 
+    function GetCertificateCost(aUnitType : TKMUnitType; aOrderCount : Byte = 1) : Word;
+    function GetCoinCost(aUnitType : TKMUnitType; aOrderCount : Byte = 1) : Word;
+
+
     constructor Create(aUID: Integer; aHouseType: TKMHouseType; PosX, PosY: Integer; aOwner: TKMHandID; aBuildState: TKMHouseBuildState);
     constructor Load(LoadStream: TKMemoryStream); override;
     procedure Save(SaveStream: TKMemoryStream); override;
@@ -814,30 +818,28 @@ type
   TKMHouseStall = class(TKMHouse)
   private
     fTicker : Cardinal;
-    fSpecialPriceTick : Cardinal;
-    fWareMultiplier: array[1..WARES_IN_OUT_COUNT] of Single;
-    fCostMultiplier: array[0..5] of Single;
-    fVWaresCount: array[0..5] of  Byte;
-    fVWares: array[0..5] of String;
-    procedure SetRandomWares(aUnique : Boolean);
-    procedure SetRandomCost(aSpecialPrice : Boolean);
-    function GetVWareName(aIndex : Byte) : String;
-    function GetVWareCount(aIndex : Byte) : Byte;
+    fPrevPricingTime, fNextPricingTime, fGreatDemantTime : Cardinal;
+    fOldMultiplier, fCostMultiplier: array of Single; //from 1 to 2
+    fGreatDemand: array of Boolean; //doubles the price for selected items for certain amount of time
+
+    procedure SetOldCost;
+    procedure SetRandomCost;
+    procedure SetGreatDemand;
+    procedure ClearGreatDemand;
+    function GetVWareFromOrder(aIndex : Integer): TKMVirtualWare;
+    function GetPriceFactor : Single;
   protected
     procedure Activate(aWasBuilt: Boolean); override;
   public
-    procedure BuyItem(aIndex : Byte; aCount : Byte);
-    procedure BuyCoin(aIndex : Byte; aCount : Byte);
-    function RatioFrom(aIndex : Byte) : Word;
-    function RatioTo(aIndex : Byte) : Word;
-    function WareRatioTo(aIndex : Byte) : Word;
-    function CanBuyItem(aIndex : Byte) : Boolean;
-    property VWare[aIndex : Byte] : String read GetVWareName;
-    property VWareCount[aIndex : Byte] : Byte read GetVWareCount;
-    function GetWarePrice(aIndex : Byte) : Word;
-    function GetWareMaxPrice(aIndex : Byte) : Word;
-    function GetAllWaresPrice : Word;
-    function GetAllWaresMaxPrice : Word;
+    procedure SellItem(aIndex : Byte; aCount : Word);
+    procedure BuyCoin(aCount : Word);
+
+    function CanSellItem : Boolean;
+
+    function GetCurrentCostMultiplier(aIndex : Byte) : Single;
+    function GetVWarePrice(aIndex : Byte) : Word;
+    function GetVWarePriceFactor(aIndex : Byte) : Single;
+    function GetTotalVWaresPrice : Word;
 
     constructor Create(aUID: Integer; aHouseType: TKMHouseType; PosX, PosY: Integer; aOwner: TKMHandID; aBuildState: TKMHouseBuildState);
     constructor Load(LoadStream: TKMemoryStream); override;
@@ -845,6 +847,7 @@ type
     procedure UpdateState(aTick: Cardinal); override;
 
     procedure Paint; Override;
+    function ObjToString(const aSeparator: String = '|'): String; override;
 
   end;
 
@@ -7445,10 +7448,7 @@ begin
 end;
 //v-wares that are taken only once
 function TKMHousePalace.HasMainVWares(aIndex: Integer; aOrderCount : Byte = 1): Boolean;
-var K : Integer;
-    UT : TKMUnitType;
-    vC : Integer;
-    multi : Single;
+var UT : TKMUnitType;
 begin
   If aIndex = NO_TRRAINING_ID then
     Exit(false);
@@ -7457,25 +7457,11 @@ begin
   if GetPhaseCount(UT) = 0 then
     Exit;
 
-  multi := gHands[Owner].GetPalaceCostMultiplier;
-
-  for K := 0 to High(gRes.Units[UT].PalaceCost.MainWares) do
-    with gRes.Units[UT].PalaceCost.MainWares[K] do
-    begin
-      vC := Trunc(C * multi);
-      if (W = 'vtCoin') and gHands[Owner].ArmyDevUnlocked(36) then
-        vC := Max(1, vC * 4 div 5);
-
-      if gHands[Owner].VirtualWare[Index] < vC * aOrderCount then
-        Exit(false);
-    end;
+  Result := gHands[Owner].VirtualWare['vtCertificate'] >= GetCertificateCost(UT, aOrderCount);
 end;
  //v-wares that are taken every time
-function TKMHousePalace.HasPhaseVWares(aIndex: Integer; aOrderCount : Byte = 1): Boolean;
-var K : Integer;
-    UT : TKMUnitType;
-    vC : Integer;
-    multi : Single;
+function TKMHousePalace.HasPhaseMoney(aIndex: Integer; aOrderCount : Byte = 1): Boolean;
+var UT : TKMUnitType;
 begin
   If aIndex = NO_TRRAINING_ID then
     Exit(false);
@@ -7484,24 +7470,44 @@ begin
   if GetPhaseCount(UT) = 0 then
     Exit;
 
-  multi := gHands[Owner].GetPalaceCostMultiplier;
-
-  for K := 0 to High(gRes.Units[UT].PalaceCost.PhaseWares) do
-    with gRes.Units[UT].PalaceCost.PhaseWares[K] do
-    begin
-      vC := Trunc(C * multi);
-      if gHands[Owner].ArmyDevUnlocked(38) then
-        vC := Max(1, vC * 4 div 5);
-
-      if gHands[Owner].VirtualWare[Index] < vC * aOrderCount then
-        Exit(false);
-    end;
+  Result := gHands[Owner].VirtualWare['vtCoin'] >= GetCoinCost(UT, aOrderCount);
 end;
 
+function TKMHousePalace.GetCertificateCost(aUnitType : TKMUnitType; aOrderCount : Byte = 1) : Word;
+var vC : Integer;
+    multi : Single;
+begin
+  if (fPhase > 0) or (fProgress > 0) then
+    Exit(0);
+
+
+  multi := gHands[Owner].GetPalaceCostMultiplier;
+
+  vC := Trunc(gRes.Units[aUnitType].PalaceCost.Certificates * multi);
+  if gHands[Owner].ArmyDevUnlocked(38) then
+    vC := Max(1, vC * 4 div 5);
+  Result := vC * aOrderCount;
+
+end;
+
+function TKMHousePalace.GetCoinCost(aUnitType : TKMUnitType; aOrderCount : Byte = 1) : Word;
+var vC : Integer;
+    multi : Single;
+begin
+
+  multi := gHands[Owner].GetPalaceCostMultiplier;
+
+  vC := Trunc(gRes.Units[aUnitType].PalaceCost.MoneyPerPhase * multi);
+  if gHands[Owner].ArmyDevUnlocked(36) then
+    vC := Max(1, vC * 4 div 5);
+  Result := vC * aOrderCount;
+end;
+
+
 procedure TKMHousePalace.TakeMainVWares;
-var K : Integer;
-  UT : TKMUnitType;
+var UT : TKMUnitType;
   vC : Integer;
+  multi : Single;
 begin
   UT := PALACE_UNITS_ORDER[fTrainingID];
   if GetPhaseCount(UT) = 0 then
@@ -7509,36 +7515,31 @@ begin
 
   if fPhase = 0 then
   begin
-    for K := 0 to High(gRes.Units[UT].PalaceCost.MainWares) do
-      with gRes.Units[UT].PalaceCost.MainWares[K] do
-      begin
-        vC := C;
-        if (W = 'vtCoin') and gHands[Owner].ArmyDevUnlocked(36) then
-          vC := vC * 4 div 5;
-        gHands[Owner].VirtualWareTake(W, vC * fOrderCount );
-      end;
+    multi := gHands[Owner].GetPalaceCostMultiplier;
+    vC := Trunc(gRes.Units[UT].PalaceCost.Certificates * multi);
+    if gHands[Owner].ArmyDevUnlocked(38) then
+      vC := Max(1, vC * 4 div 5);
+
+    gHands[Owner].VirtualWareTake('vtCertificate', vC * fOrderCount );
   end;
 
 end;
 
-procedure TKMHousePalace.TakePhaseVWares;
+procedure TKMHousePalace.TakePhaseMoney;
 var K : Integer;
   UT : TKMUnitType;
   vC : Integer;
+  multi : Single;
 begin
   UT := PALACE_UNITS_ORDER[fTrainingID];
   if GetPhaseCount(UT) = 0 then
     Exit;
 
-  for K := 0 to High(gRes.Units[UT].PalaceCost.PhaseWares) do
-    with gRes.Units[UT].PalaceCost.PhaseWares[K] do
-    begin
-      vC := C;
-      if gHands[Owner].ArmyDevUnlocked(38) then
-        vC := Max(1, vC * 4 div 5);
-
-      gHands[Owner].VirtualWareTake(W, vC * fOrderCount );
-    end;
+  multi := gHands[Owner].GetPalaceCostMultiplier;
+  vC := Trunc(gRes.Units[UT].PalaceCost.MoneyPerPhase * multi);
+  if gHands[Owner].ArmyDevUnlocked(36) then
+    vC := Max(1, vC * 4 div 5);
+  gHands[Owner].VirtualWareTake('vtCoin', vC * fOrderCount );
 end;
 
 procedure TKMHousePalace.TakeCard;
@@ -7548,7 +7549,7 @@ end;
 
 function TKMHousePalace.CanEquip(aIndex: Integer): Boolean;
 begin
-  Result := HasCard and HasMainVWares(aIndex) and HasPhaseVWares(aIndex);
+  Result := HasCard and HasMainVWares(aIndex) and HasPhaseMoney(aIndex);
 end;
 
 function TKMHousePalace.TrainedUnitType : TKMUnitType;
@@ -7572,14 +7573,14 @@ begin
     and HasCard
     and (gHands[Owner].GetWorklessCount >= fOrderCount)
     and HasMainVWares(fTrainingID, fOrderCount)
-    and HasPhaseVWares(fTrainingID, fOrderCount);
+    and HasPhaseMoney(fTrainingID, fOrderCount);
 end;
 
 procedure TKMHousePalace.StartTraining;
 var I : integer;
 begin
   TakeMainVWares;
-  TakePhaseVWares;
+  TakePhaseMoney;
   TakeCard;
   for I := 1 to fOrderCount do
     gHands[Owner].TakeWorkless;
@@ -7663,9 +7664,9 @@ begin
 
     if fPhase > 0 then
     begin
-      if HasPhaseVWares(fTrainingID, fOrderCount) then
+      if HasPhaseMoney(fTrainingID, fOrderCount) then
       begin
-        TakePhaseVWares;
+        TakePhaseMoney;
         fProgress := UnitProgress(PALACE_UNITS_ORDER[fTrainingID])
       end else
         fWait := 100;
@@ -7744,8 +7745,17 @@ var I : Integer;
 begin
   Inherited;
 
-  for I := Low(fWareMultiplier) to High(fWareMultiplier) do
-    fWareMultiplier[I] := 1;
+  SetLength(fCostMultiplier, length(gRes.Wares.VirtualWares.PALACE_WARES));
+  SetLength(fOldMultiplier, length(fCostMultiplier));
+
+  SetLength(fGreatDemand, length(fCostMultiplier));
+
+  fPrevPricingTime := fTicker;
+  fNextPricingTime := fTicker + 600;
+  fGreatDemantTime := 0;
+
+  //SetRandomCost;
+  //SetOldCost;
 end;
 
 constructor TKMHouseStall.Load(LoadStream: TKMemoryStream);
@@ -7753,19 +7763,22 @@ var I : Integer;
 begin
   inherited;
   LoadStream.Read(fTicker);
-  LoadStream.Read(fSpecialPriceTick);
+  LoadStream.Read(fGreatDemantTime);
+  LoadStream.Read(fPrevPricingTime);
+  LoadStream.Read(fNextPricingTime);
 
-  for I := Low(fWareMultiplier) to High(fWareMultiplier) do
-    LoadStream.Read(fWareMultiplier[I]);
+  SetLength(fCostMultiplier, length(gRes.Wares.VirtualWares.PALACE_WARES));
+  SetLength(fGreatDemand, length(gRes.Wares.VirtualWares.PALACE_WARES));
+  SetLength(fOldMultiplier, length(gRes.Wares.VirtualWares.PALACE_WARES));
 
   for I := Low(fCostMultiplier) to High(fCostMultiplier) do
     LoadStream.Read(fCostMultiplier[I]);
 
-  for I := Low(fVWaresCount) to High(fVWaresCount) do
-    LoadStream.Read(fVWaresCount[I]);
+  for I := Low(fOldMultiplier) to High(fOldMultiplier) do
+    LoadStream.Read(fOldMultiplier[I]);
 
-  for I := Low(fVWares) to High(fVWares) do
-    LoadStream.ReadANSI(fVWares[I]);
+  for I := Low(fGreatDemand) to High(fGreatDemand) do
+    LoadStream.Read(fGreatDemand[I]);
 end;
 
 procedure TKMHouseStall.Save(SaveStream: TKMemoryStream);
@@ -7773,289 +7786,183 @@ var I : Integer;
 begin
   inherited;
   SaveStream.Write(fTicker);
-  SaveStream.Write(fSpecialPriceTick);
+  SaveStream.Write(fGreatDemantTime);
+  SaveStream.Write(fPrevPricingTime);
+  SaveStream.Write(fNextPricingTime);
 
-  for I := Low(fWareMultiplier) to High(fWareMultiplier) do
-    SaveStream.Write(fWareMultiplier[I]);
+
   for I := Low(fCostMultiplier) to High(fCostMultiplier) do
     SaveStream.Write(fCostMultiplier[I]);
-  for I := Low(fVWaresCount) to High(fVWaresCount) do
-    SaveStream.Write(fVWaresCount[I]);
-  for I := Low(fVWares) to High(fVWares) do
-    SaveStream.WriteANSI(fVWares[I]);
+  for I := Low(fOldMultiplier) to High(fOldMultiplier) do
+    SaveStream.Write(fOldMultiplier[I]);
+  for I := Low(fGreatDemand) to High(fGreatDemand) do
+    SaveStream.Write(fGreatDemand[I]);
 end;
 
 procedure TKMHouseStall.Activate(aWasBuilt: Boolean);
 begin
   Inherited;
-  //SetRandomWares(true);
+  //SetRandomCost;
+  //SetOldCost;
 end;
 
-procedure TKMHouseStall.SetRandomCost(aSpecialPrice : Boolean);
+function TKMHouseStall.GetVWareFromOrder(aIndex : Integer): TKMVirtualWare;
+begin
+  Result := gRes.Wares.VirtualWares[ gRes.Wares.VirtualWares.PALACE_WARES[aIndex]  ];
+end;
+
+procedure TKMHouseStall.SetOldCost;
 var I : integer;
 begin
-  if aSpecialPrice then
-  begin
-    fSpecialPriceTick := gGameParams.Tick + 1200;
-    for I := 0 to High(fCostMultiplier) do
-    begin
-      case KaMRandom(100, 'TKMHouseStall.SetRandomCost:Type') of
-        0..9 : fCostMultiplier[I] := 0.1 + KaMRandom('TKMHouseStall.SetRandomCost:Count') / 2;
-        10..49 : fCostMultiplier[I] := 0.4 + KaMRandom('TKMHouseStall.SetRandomCost:Count') / 2;
-        50..84 : fCostMultiplier[I] := 0.3 + KaMRandom('TKMHouseStall.SetRandomCost:Count') / 2;
-        85..99 : fCostMultiplier[I] := 0.2 + KaMRandom('TKMHouseStall.SetRandomCost:Count') / 2;
-      end;
-      If gHands[Owner].HasPearl(ptArium) then
-        fCostMultiplier[I] := fCostMultiplier[I] * 0.8
-    end;
-
-    for I := Low(fWareMultiplier) to High(fWareMultiplier) do
-      fWareMultiplier[I] := 1 + KaMRandom('');
-
-    If gHands[Owner].HasPearl(ptArium) then
-      for I := Low(fWareMultiplier) to High(fWareMultiplier) do
-        fWareMultiplier[I] := fWareMultiplier[I] * 1.2
-
-  end else
-  begin
-    if gGameParams.Tick < fSpecialPriceTick then
-      Exit;
-
-    for I := 0 to High(fCostMultiplier) do
-    begin
-      case KaMRandom(100, 'TKMHouseStall.SetRandomCost:Type') of
-        0..9 : fCostMultiplier[I] := 0.1 + KaMRandom('TKMHouseStall.SetRandomCost:Count');
-        10..49 : fCostMultiplier[I] := 0.9 + KaMRandom('TKMHouseStall.SetRandomCost:Count') / 2;
-        50..84 : fCostMultiplier[I] := 0.5 + KaMRandom('TKMHouseStall.SetRandomCost:Count');
-        85..99 : fCostMultiplier[I] := 0.75 + KaMRandom('TKMHouseStall.SetRandomCost:Count') / 3;
-      end;
-      If gHands[Owner].HasPearl(ptArium) then
-        fCostMultiplier[I] := fCostMultiplier[I] * 0.8
-    end;
-    for I := Low(fWareMultiplier) to High(fWareMultiplier) do
-      fWareMultiplier[I] := 0.75 + KaMRandom('') / 2;
-    If gHands[Owner].HasPearl(ptArium) then
-      for I := Low(fWareMultiplier) to High(fWareMultiplier) do
-        fWareMultiplier[I] := fWareMultiplier[I] * 1.2
-  end;
+  for I := 0 to High(fCostMultiplier) do
+    fOldMultiplier[I] := fCostMultiplier[I];
 end;
 
-procedure TKMHouseStall.SetRandomWares(aUnique: Boolean);
-
-  function HasWare(aWare : String) : Boolean;
-  var I : integer;
-  begin
-    Result := false;
-    for I := 0 to High(fVWares) do
-      If fVWares[I] = aWare then
-        Exit(true);
-  end;
-var I, K : Integer;
-  wareName : String;
-  stallsQty : Word;
+procedure TKMHouseStall.SetRandomCost;
+var I : integer;
 begin
-  for I := 0 to High(fVWares) do
-    fVWares[I] := '';
+  SetOldCost;
+  for I := 0 to High(fCostMultiplier) do
+    fCostMultiplier[I] := 0.75 + KaMRandom('TKMHouseStall.SetRandomCost') * 1.25;
 
-  I := 0;
-  stallsQty := gHands[Owner].Stats.GetHouseQty(htStall) div 2 + 1;
-  If gHands[Owner].HasPearl(ptArium) then
-    stallsQty := 1;
-  while I < length(fVWares) do
-  begin
-    K := KamRandom(gRes.Wares.VirtualWares.Count, 'TKMHouseStall.SetRandomWares:VWareID');
-    wareName := gRes.Wares.VirtualWares.Ware[K].Name;
-    if aUnique then
-      while HasWare(wareName) or (gRes.Wares.VirtualWares.Ware[K].CoinPrice = 0) do
-      begin
-        K := KamRandom(gRes.Wares.VirtualWares.Count, 'TKMHouseStall.SetRandomWares:VWareID2');
-        wareName := gRes.Wares.VirtualWares.Ware[K].Name;
-      end;
+  fPrevPricingTime := fTicker;
+  fNextPricingTime := fTicker + 1355;
 
-    fVWares[I] := wareName;
-    fVWaresCount[I] := KamRandom(Max((gRes.Wares.VirtualWares.Ware[K].MaxCountInStall + 1) div stallsQty, 2), 'TKMHouseStall.SetRandomWares:Count');
-    //fCostMultiplier[I] := KaMRandom('') * 2;
-    Inc(I);
-  end;
-  SetRandomCost(false);
 end;
+
+procedure TKMHouseStall.SetGreatDemand;
+var I, C : integer;
+begin
+  fGreatDemantTime := fTicker + 600;
+  C := 0;
+  while C <= 2 do
+    for I := 0 to High(fGreatDemand) do
+    begin
+      If KaMRandom(100, 'SetGreatDemand') >= 50 then
+      begin
+        fGreatDemand[I] := true;
+        Inc(C);
+        If C >= 5 then
+          Exit;
+      end;
+    end;
+
+end;
+
+procedure TKMHouseStall.ClearGreatDemand;
+var I : integer;
+begin
+  for I := 0 to High(fGreatDemand) do
+      fGreatDemand[I] := false;
+end;
+
 procedure TKMHouseStall.UpdateState(aTick: Cardinal);
 begin
   Inherited;
   if not HasWorkerInside then
     Exit;
-  if gGameParams.Tick = fSpecialPriceTick then
-    SetRandomCost(false);
-
+  if gGameParams.Tick = fGreatDemantTime then
+    ClearGreatDemand;
+  If not HasWorkerInside then
+    Exit;
   Inc(fTicker);
-  if fTicker mod 3000 = 0 then
-  begin
-    SetRandomWares(true)
-  end
-  else
-  if fTicker mod 600 = 0 then
-    SetRandomCost(false);
 
-  if fTicker mod 14000 = 0 then
-    SetRandomCost(true);
+  if fTicker = fNextPricingTime then
+    SetRandomCost;
+
+  if fTicker mod 6000 = 0 then
+    SetGreatDemand;
 
 end;
 
-function TKMHouseStall.WareRatioTo(aIndex: Byte): Word;
-var costFrom, costTo : Single;
+function TKMHouseStall.GetPriceFactor: Single;
 begin
-  Assert(InRange(aIndex, 1, WARES_IN_OUT_COUNT));
-
-  costFrom := 1;
-  costTo := gRes.Wares[fWareinput[aIndex]].CoinPrice * fWareMultiplier[aIndex];
-  if (CostTo = 0) or (costFrom = 0) then
-    Exit(0);
-
-  If gHands[Owner].EconomyDevUnlocked(15) then
-    costFrom := 0.8;
-
-  Result := Round(costTo / Min(costTo, costFrom));
+  Result := (fTicker - fPrevPricingTime) / (fNextPricingTime - fPrevPricingTime)
 end;
 
-function TKMHouseStall.RatioFrom(aIndex : Byte) : Word;
-var costFrom, costTo : Single;
+function TKMHouseStall.GetCurrentCostMultiplier(aIndex : Byte): Single;
 begin
-  Assert(InRange(aIndex, 0, high(fVWares)) );
-
-  costFrom := 1;
-  costTo := gRes.Wares.VirtualWares.WareS[fVWares[aIndex]].CoinPrice * Max(fCostMultiplier[aIndex], 1);
-  if (CostTo = 0) or (costFrom = 0) then
-    Exit(0);
-  Result := Round(costTo / Min(costTo, costFrom));
+  Result := Lerp(fOldMultiplier[aIndex], fCostMultiplier[aIndex], GetPriceFactor);
 end;
 
-function TKMHouseStall.RatioTo(aIndex : Byte) : Word;
-var costFrom, costTo : Single;
+function TKMHouseStall.GetVWarePriceFactor(aIndex: Byte): Single;
 begin
-  Assert(InRange(aIndex, 0, high(fVWares)));
-
-  costFrom := 1;
-  costTo := gRes.Wares.VirtualWares.WareS[fVWares[aIndex]].CoinPrice * fCostMultiplier[aIndex];
-  if (CostTo = 0) or (costFrom = 0) then
-    Exit(0);
-  Result := Round(costFrom / Min(costTo, costFrom));
+  Result := GetCurrentCostMultiplier(aIndex) * (byte(fGreatDemand[aIndex]) + 1);
 end;
 
-function TKMHouseStall.GetWarePrice(aIndex : Byte) : Word;
+function TKMHouseStall.GetVWarePrice(aIndex: Byte): Word;
 begin
-  If gRes.Wares[fWareInput[aIndex]].IsValid then
-    Result := WareRatioTo(aIndex)
-  else
-    Result := 0;
+  Result := Max(Trunc( GetVWareFromOrder(aIndex).CoinPrice * GetVWarePriceFactor(aIndex) ), 1);
 end;
 
-function TKMHouseStall.GetWareMaxPrice(aIndex : Byte) : Word;
-begin
-  If gRes.Wares[fWareInput[aIndex]].IsValid then
-    Result := WareRatioTo(aIndex) * fWareIn[aIndex]
-  else
-    Result := 0;
-end;
-
-function TKMHouseStall.GetAllWaresPrice : Word;
+function TKMHouseStall.GetTotalVWaresPrice: Word;
 var I : Integer;
 begin
   Result := 0;
-  for I := 1 to WARES_IN_OUT_COUNT do
-    If fWareIn[I] > 0 then
-      Inc(Result, GetWarePrice(I));
-end;
-
-function TKMHouseStall.GetAllWaresMaxPrice : Word;
-var I : Integer;
-begin
-  Result := 0;
-  for I := 1 to WARES_IN_OUT_COUNT do
-    Inc(Result, GetWarePrice(I) * fWareIn[I]) ;
+  for I := 0 to high(fCostMultiplier) do
+      Inc(Result, GetVWarePrice(I));
 end;
 
 
-function TKMHouseStall.CanBuyItem(aIndex: Byte): Boolean;
+function TKMHouseStall.CanSellItem: Boolean;
 begin
-  Result := false;
-  if not HasWorkerInside then
-    Exit(false);
-  Assert(InRange(aIndex, 0, high(fVWares)));
-
-  if fVWaresCount[aIndex] <= 0 then
-    Exit;
-
-  if gHands[Owner].VirtualWare['vtCoin'] < RatioFrom(aIndex) then
-    Exit;
-
-  Result := true;
+  Result := HasWorkerInside and (gHands[Owner].VirtualWare['vtCoin'] < high(word));
 end;
 
-procedure TKMHouseStall.BuyCoin(aIndex: Byte; aCount : Byte);
-var W : TKMWareType;
-  I : Integer;
+procedure TKMHouseStall.BuyCoin(aCount : Word);
+var I, C, idx : Integer;
 begin
-  if not HasWorkerInside then
+  if not CanSellItem then
     Exit;
-  Assert(InRange(aIndex, 1, WARES_IN_OUT_COUNT));
 
-  W := WareInput[aIndex];
-  for I := 1 to aCount do
+  for I := 0 to high(fCostMultiplier) do
   begin
-    if ResIn[aIndex] <= 0 then Exit;
+    idx := GetVWareFromOrder(I).Index;
+    C := Min(aCount, gHands[Owner].VirtualWare[idx]);
+    gHands[Owner].VirtualWareTake(idx, C);
 
-    WareTakeFromIn(W, 1, true);
-
-    gHands[Owner].SetVirtualWareCnt('vtCoin', WareRatioTo(aIndex));
+    gHands[Owner].VirtualWareTake( 'vtCoin', -C * GetVWarePrice(I) );
   end;
 
+
 end;
 
-procedure TKMHouseStall.BuyItem(aIndex: Byte; aCount : Byte);
-var I : integer;
+procedure TKMHouseStall.SellItem(aIndex: Byte; aCount : Word);
+var C, idx : integer;
 begin
-  if not HasWorkerInside then
+  If not CanSellItem then
     Exit;
-  Assert(InRange(aIndex, 0, high(fVWares)));
 
-  for I := 1 to aCount do
-  begin
-    if not CanBuyItem(aIndex) then
-      Exit;
+  idx := GetVWareFromOrder(aIndex).Index;
+  C := Min(aCount, gHands[Owner].VirtualWare[idx]);
 
-    Dec(fVWaresCount[aIndex], Min(RatioTo(aIndex), fVWaresCount[aIndex]));
-
-    gHands[Owner].SetVirtualWareCnt(fVWares[aIndex], RatioTo(aIndex));
-    gHands[Owner].SetVirtualWareCnt('vtCoin', -RatioFrom(aIndex));
-  end;
-end;
-
-function TKMHouseStall.GetVWareName(aIndex: Byte): string;
-begin
-  Assert(InRange(aIndex, 0, high(fVWares)));
-  Result := fVWares[aIndex];
-end;
-
-function TKMHouseStall.GetVWareCount(aIndex: Byte): Byte;
-begin
-  Assert(InRange(aIndex, 0, high(fVWares)));
-  Result := fVWaresCount[aIndex];
+  gHands[Owner].VirtualWareTake(idx, C);
+  gHands[Owner].VirtualWareTake( 'vtCoin', -C * GetVWarePrice(aIndex) );
 end;
 
 procedure TKMHouseStall.Paint;
-var I : integer;
+var I, C : integer;
 begin
   Inherited;
   if not IsComplete then
     Exit;
-  for I := 0 to High(fVWares) do
-    if (fVWares[I] <> '') and (fVWaresCount[I] > 0) then
-      gRenderPool.AddSpriteWH(Position, KMPoint(57 - 6 * I,15 + 1 * I),
-                              gRes.Wares.VirtualWares.WareS[fVWares[I]].SpriteInStall,
-                              rxHouses,
-                              gHands[Owner].FlagColor);
-  If gGameParams.Tick < fSpecialPriceTick then
+  C := 0;
+  for I := 0 to High(fGreatDemand) do
+    If fGreatDemand[I] then
+    begin
+        gRenderPool.AddSpriteWH(Position, KMPoint(57 - 6 * C,15 + 1 * C),
+                                GetVWareFromOrder(I).SpriteInStall,
+                                rxHouses,
+                                gHands[Owner].FlagColor);
+      Inc(C);
+    end;
+  If gGameParams.Tick < fGreatDemantTime then
     gRenderPool.AddSpriteWH(Position, KMPoint(0, 0), 2508, rxHouses, gHands[Owner].FlagColor);
+end;
+
+function TKMHouseStall.ObjToString(const aSeparator: string = '|'): string;
+begin
+  Result := Inherited + 'Factor: ' + FloatToStr(GetCurrentCostMultiplier(0));
 end;
 
 constructor TKMHouseProdThatch.Create(aUID: Integer; aHouseType: TKMHouseType; PosX: Integer; PosY: Integer; aOwner: ShortInt; aBuildState: TKMHouseBuildState);

@@ -134,7 +134,7 @@ type
           Label_Defense,
           Label_HP : TKMLabel;
           Label_UnitDescription : TKMMemo;
-          VWareCost: TKMControlArray;
+          VWareCost: array[0..1] of TKMButtonFlat;
           WareCost : array[1..4] of TKMWaresRow;
 
         Panel_Grain : TKMPanel;
@@ -337,7 +337,7 @@ begin
 
 
   ////////////////////////Units
-  Panel_Unit := TKMPanel.Create(Panel_Scroll, -5, 300, 490, 400);
+  Panel_Unit := TKMPanel.Create(Panel_Scroll, -5, 340, 490, 400);
   Panel_Unit.Hitable := false;
 
     TKMBevel.Create(Panel_Unit, 20, -5, 450,  Panel_Unit.Height - 20);
@@ -369,13 +369,18 @@ begin
     end;
 
     top := WareCost[high(WareCost)].Bottom + 5;
-    SetLength(VWareCost, 12);
     for I := 0 to High(VWareCost) do
     begin
-      VWareCost[I] := TKMButtonFlat.Create(Panel_Unit, 272 + (I mod 6) * 30, top + (I div 6) * 32, 27, 30, 0, rxGui);
+      VWareCost[I] := TKMButtonFlat.Create(Panel_Unit, 272 + (I mod 6) * 50, top + (I div 6) * 50, 47, 40, 0, rxGui);
       VWareCost[I].Tag2 := 1;
       VWareCost[I].OnClick := WaresRowClick;
     end;
+    VWareCost[0].TexID := gRes.Wares.VirtualWares.WareS['vtCertificate'].GUIIcon;
+    VWareCost[0].Tag := gRes.Wares.VirtualWares.WareS['vtCertificate'].Index;
+    VWareCost[0].Hint := gResTexts[gRes.Wares.VirtualWares.WareS['vtCertificate'].TextID];
+    VWareCost[1].TexID := gRes.Wares.VirtualWares.WareS['vtCoin'].GUIIcon;
+    VWareCost[1].Tag := gRes.Wares.VirtualWares.WareS['vtCoin'].Index;
+    VWareCost[1].Hint := gResTexts[gRes.Wares.VirtualWares.WareS['vtCoin'].TextID];
 
 
     Label_UnitDescription := TKMMemo.Create(Panel_Unit, 30, 195, 430, 170, fntGrey, bsGame, false);
@@ -721,28 +726,15 @@ begin
                 J := 0;
                 with gRes.Units[UT].PalaceCost do
                 begin
-                  for I := 0 to High(MainWares) do
-                  begin
-                    fullCount := MainWares[I].C;
-                    TKMButtonFlat(VWareCost[J]).TexID := gRes.Wares.VirtualWares.Ware[MainWares[I].Index].GUIIcon;
-                    TKMButtonFlat(VWareCost[J]).Caption := fullCount.ToString;
-                    VWareCost[J].Tag := MainWares[I].Index;
-                    VWareCost[J].Show;
-                    VWareCost[J].Hint := gResTexts[gRes.Wares.VirtualWares.Ware[MainWares[I].Index].TextID];
-                    Inc(J);
-                  end;
-                  for I := 0 to High(PhaseWares) do
-                  begin
-                    fullCount := PhaseWares[I].C * PhaseCount;
-                    TKMButtonFlat(VWareCost[J]).TexID := gRes.Wares.VirtualWares.Ware[PhaseWares[I].Index].GUIIcon;
-                    TKMButtonFlat(VWareCost[J]).Caption := fullCount.ToString;
-                    VWareCost[J].Tag := PhaseWares[I].Index;
-                    VWareCost[J].Show;
-                    VWareCost[J].Hint := gResTexts[gRes.Wares.VirtualWares.Ware[PhaseWares[I].Index].TextID];
-                    Inc(J);
-                  end;
+                  fullCount := Certificates;
+                  VWareCost[0].Caption := fullCount.ToString;
+                  VWareCost[0].Show;
+
+                  fullCount := MoneyPerPhase * PhaseCount;
+                  VWareCost[1].Caption := fullCount.ToString;
+                  VWareCost[1].Show;
+
                 end;
-                SortVisibleControls(265, 50, 190, 3, VWareCost, false, true);
               end;
     htBarracks: for I := 0 to high(gRes.Units[UT].BarracksCost) do
                   if gRes.Units[UT].BarracksCost[I].W <> wtNone then

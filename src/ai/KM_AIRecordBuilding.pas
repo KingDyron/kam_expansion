@@ -350,8 +350,8 @@ begin
                                        srcHouse.Hand.ProceedStoreBell(srcHouse.PointBelowEntrance);
 
       gicHouseForceWork:             srcHouse.ForceWorking := not srcHouse.ForceWorking;
-      gicHouseStallBuyCoin:          If srcHouse.Stall.NotNil then srcHouse.Stall.BuyCoin(Params[0], Params[1]);
-      gicHouseStallBuyItem:          If srcHouse.Stall.NotNil then srcHouse.Stall.BuyItem(Params[0], Params[1]);
+      gicHouseStallBuyCoin:          If srcHouse.Stall.NotNil then srcHouse.Stall.BuyCoin(Params[1]);
+      gicHouseStallBuyItem:          If srcHouse.Stall.NotNil then srcHouse.Stall.SellItem(Params[0], Params[1]);
       gicHouseMerchantSendTo:        If srcHouse.Merchant.NotNil then srcHouse.Merchant.ToggleSendToHand(Params[0]);
 
       gicHouseFarmToggleGrain:       If srcHouse.HouseType = htFarm then

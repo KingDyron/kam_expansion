@@ -45,11 +45,13 @@ type
       fList : array of TKMVirtualWare;
       function GetItem(aIndex : Integer) : TKMVirtualWare; overload;
       function GetItem(aName : String) : TKMVirtualWare; overload;
+      function GetPalaceItem(aIndex : Integer) : TKMVirtualWare;
     public
       PALACE_WARES : array of Integer;
       procedure Add(aName : String; aTextID: Word; aIconID : Word;aHouses : TKMHouseTypeSet = []);
       property Ware[aIndex : Integer] : TKMVirtualWare read GetItem;default;
       property WareS[aName : String] : TKMVirtualWare read GetItem;
+      property PalaceWare[aIndex : Integer] : TKMVirtualWare read GetPalaceItem;
       property Count : Integer read fCount;
   end;
 
@@ -315,6 +317,11 @@ begin
   for I := 0 to High(fList) do
     if fList[I].Name = aName then
       Exit(fList[I]);
+end;
+
+function TKMVirtualWareList.GetPalaceItem(aIndex : Integer) : TKMVirtualWare;
+begin
+  Result := Ware[ PALACE_WARES[aIndex] ];
 end;
 
 constructor TKMWareSpec.Create(aType: TKMWareType);
@@ -944,7 +951,7 @@ begin
 
     fVirtualWares.fList[L].MinProd := nVWare.I['ProductionCountMin'];
     fVirtualWares.fList[L].MaxProd := nVWare.I['ProductionCountMax'];
-    fVirtualWares.fList[L].CoinPrice := nVWare.D['CoinPrice'];
+    fVirtualWares.fList[L].CoinPrice := Max(nVWare.D['CoinPrice'], 1);
     fVirtualWares.fList[L].MaxCountInStall := nVWare.I['MaxCountInStall'];
     fVirtualWares.fList[L].Cycles := nVWare.I['Cycles'];
     fVirtualWares.fList[L].SpriteInStall := nVWare.I['SpriteInStall'];

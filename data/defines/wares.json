@@ -85,7 +85,7 @@
 		"ProduceInHouses" : ["htCoalMine", "htWoodBurner"],
 		"ShowInHouses" : ["htMetallurgists"], 
 		"ProduceAfterWares" : [
-			{"Ware" : "wtCoal", "Min" : 1, "Max" : 1, "Chance" : 1, "Cycles" : 100}
+			{"Ware" : "wtCoal", "Min" : 1, "Max" : 1, "Chance" : 1, "Cycles" : 80}
 		],
 		"CoinPrice" : 75,
 		"MaxCountInStall" : 1,
@@ -101,8 +101,8 @@
 		"ShowInHouses" : ["htPalace"],
 		"ProduceAfterWares" : [
 			{"Ware" : "wtBitin", "Min" : 1, "Max" : 1, "Chance" : 100, "Cycles" : 1},
-			{"Ware" : "wtBitinE", "Min" : 10, "Max" : 2, "Chance" : 80, "Cycles" : 10},
-			{"Ware" : "wtBitinArmor", "Min" : 10, "Max" : 2, "Chance" : 80, "Cycles" : 1}
+			{"Ware" : "wtBitinE", "Min" : 3, "Max" : 2, "Chance" : 80, "Cycles" : 1},
+			{"Ware" : "wtBitinArmor", "Min" : 3, "Max" : 2, "Chance" : 80, "Cycles" : 1}
 		],
 		"CoinPrice" : 10,
 		"MaxCountInStall" : 6,
@@ -119,7 +119,7 @@
 		"ProduceAfterWares" : [
 			{"Ware" : "wtFish", "Min" : 1, "Max" : 1, "Chance" : 10, "Cycles" : 5}
 		],
-		"CoinPrice" : 27,
+		"CoinPrice" : 40,
 		"MaxCountInStall" : 2,
 		"SpriteInStall" : 2498
 	},  
@@ -132,11 +132,11 @@
 		"ProduceInHouses" : ["htTannery", "htTailorsShop"],
 		"ShowInHouses" : ["htPalace"],
 		"ProduceAfterWares" : [
-			{"Ware" : "wtLeatherArmor", "Min" : 7, "Max" : 3, "Chance" : 30, "Cycles" : 10},
-			{"Ware" : "wtLeather", "Min" : 6, "Max" : 1, "Chance" : 60, "Cycles" : 10},
-			{"Ware" : "wtBoots", "Min" : 8, "Max" : 1, "Chance" : 79, "Cycles" : 10}
+			{"Ware" : "wtLeatherArmor", "Min" : 2, "Max" : 3, "Chance" : 30, "Cycles" : 5},
+			{"Ware" : "wtLeather", "Min" : 1, "Max" : 1, "Chance" : 60, "Cycles" : 6},
+			{"Ware" : "wtBoots", "Min" : 2, "Max" : 1, "Chance" : 79, "Cycles" : 4}
 		],
-		"CoinPrice" : 6,
+		"CoinPrice" : 8,
 		"MaxCountInStall" : 13,
 		"SpriteInStall" : 2499
 	},  
@@ -146,7 +146,6 @@
 		"IconID" : 776, 
 		"ProductionCountMin" : 1, 
 		"ProductionCountMax" : 1, 
-		"ProduceInHouses" : ["htBakery", "htMetallurgists"],
 		"ShowInHouses" : ["htPalace"],
 		"CoinPrice" : 0,
 		"MaxCountInStall" : 0,
@@ -161,15 +160,16 @@
 		"ProduceInHouses" : ["htIronFoundry", "htIronSmithy", "htArmorSmithy", "htWeaponSmithy"],
 		"ShowInHouses" : ["htPalace"],
 		"ProduceAfterWares" : [
-			{"Ware" : "wtSteelE", "Min" : 8, "Max" : 3, "Chance" : 80, "Cycles" : 5},
-			{"Ware" : "wtIron", "Min" : 1, "Max" : 1, "Chance" : 20, "Cycles" : 5},
-			{"Ware" : "wtSword", "Min" : 4, "Max" : 1, "Chance" : 75, "Cycles" : 5},
-			{"Ware" : "wtCrossBow", "Min" : 4, "Max" : 1, "Chance" : 75, "Cycles" : 5},
-			{"Ware" : "wtPike", "Min" : 4, "Max" : 1, "Chance" : 75, "Cycles" : 5},
-			{"Ware" : "wtIronShield", "Min" : 4, "Max" : 1, "Chance" : 75, "Cycles" : 5},
-			{"Ware" : "wtIronArmor", "Min" : 9, "Max" : 1, "Chance" : 90, "Cycles" : 10}
+			{"Ware" : "wtSteelE", "Min" : 1, "Max" : 3, "Chance" : 80, "Cycles" : 2},
+			{"Ware" : "wtIron", "Min" : 1, "Max" : 1, "Chance" : 20, "Cycles" : 3},
+			{"Ware" : "wtSword", "Min" : 1, "Max" : 1, "Chance" : 75, "Cycles" : 3},
+			{"Ware" : "wtCrossBow", "Min" : 1, "Max" : 1, "Chance" : 75, "Cycles" : 3},
+			{"Ware" : "wtPike", "Min" : 1, "Max" : 1, "Chance" : 75, "Cycles" : 3},
+			{"Ware" : "wtFlail", "Min" : 1, "Max" : 1, "Chance" : 75, "Cycles" : 2},
+			{"Ware" : "wtIronShield", "Min" : 1, "Max" : 1, "Chance" : 75, "Cycles" : 3},
+			{"Ware" : "wtIronArmor", "Min" : 1, "Max" : 1, "Chance" : 90, "Cycles" : 3}
 		],
-		"CoinPrice" : 12,
+		"CoinPrice" : 8,
 		"MaxCountInStall" : 23,
 		"SpriteInStall" : 2501
 	},  
@@ -182,11 +182,11 @@
 		"ProduceInHouses" : ["htWoodCutters", "htSawmill", "htStoneWorkshop"],
 		"ShowInHouses" : ["htPalace"],
 		"ProduceAfterWares" : [
-			{"Ware" : "wtTrunk", "Min" : 2, "Max" : 3, "Chance" : 50, "Cycles" : 2},
-			{"Ware" : "wtTimber", "Min" : 3, "Max" : 6, "Chance" : 20, "Cycles" : 5},
-			{"Ware" : "wtLog", "Min" : 2, "Max" : 1, "Chance" : 35, "Cycles" : 5}
+			{"Ware" : "wtTrunk", "Min" : 1, "Max" : 3, "Chance" : 50, "Cycles" : 4},
+			{"Ware" : "wtTimber", "Min" : 2, "Max" : 6, "Chance" : 20, "Cycles" : 2},
+			{"Ware" : "wtLog", "Min" : 1, "Max" : 1, "Chance" : 35, "Cycles" : 4}
 		],
-		"CoinPrice" : 0.3,
+		"CoinPrice" : 1.5,
 		"MaxCountInStall" : 153,
 		"SpriteInStall" : 2502
 	},  
@@ -199,10 +199,10 @@
 		"ProduceInHouses" : ["htQuarry", "htStoneWorkshop"],
 		"ShowInHouses" : ["htPalace"],
 		"ProduceAfterWares" : [
-			{"Ware" : "wtStone", "Min" : 2, "Max" : 2, "Chance" : 40, "Cycles" : 5},
-			{"Ware" : "wtStoneBolt", "Min" : 6, "Max" : 10, "Chance" : 20, "Cycles" : 4}
+			{"Ware" : "wtStone", "Min" : 1, "Max" : 2, "Chance" : 40, "Cycles" : 3},
+			{"Ware" : "wtStoneBolt", "Min" : 6, "Max" : 10, "Chance" : 20, "Cycles" : 3}
 		],
-		"CoinPrice" : 4,
+		"CoinPrice" : 12,
 		"MaxCountInStall" : 51,
 		"SpriteInStall" : 2503
 	},  
@@ -215,13 +215,13 @@
 		"ProduceInHouses" : ["htWoodcutters", "htFarm", "htAppleTree", "htVineyard"],
 		"ShowInHouses" : ["htPalace"],
 		"ProduceAfterWares" : [
-			{"Ware" : "wtTrunk", "Min" : 2, "Max" : 2, "Chance" : 10, "Cycles" : 10},
-			{"Ware" : "wtSeed", "Min" : 1, "Max" : 2, "Chance" : 5, "Cycles" : 20},
-			{"Ware" : "wtCorn", "Min" : 1, "Max" : 2, "Chance" : 5, "Cycles" : 20},
-			{"Ware" : "wtWine", "Min" : 2, "Max" : 2, "Chance" : 10, "Cycles" : 10},
-			{"Ware" : "wtApple", "Min" : 2, "Max" : 2, "Chance" : 10, "Cycles" : 10}
+			{"Ware" : "wtTrunk", "Min" : 1, "Max" : 2, "Chance" : 10, "Cycles" : 9},
+			{"Ware" : "wtSeed", "Min" : 1, "Max" : 2, "Chance" : 5, "Cycles" : 8},
+			{"Ware" : "wtCorn", "Min" : 1, "Max" : 2, "Chance" : 5, "Cycles" : 8},
+			{"Ware" : "wtWine", "Min" : 1, "Max" : 2, "Chance" : 10, "Cycles" : 8},
+			{"Ware" : "wtApple", "Min" : 1, "Max" : 2, "Chance" : 10, "Cycles" : 6}
 		],
-		"CoinPrice" : 7,
+		"CoinPrice" : 8,
 		"MaxCountInStall" : 12,
 		"SpriteInStall" : 2491
 	},  
@@ -249,15 +249,16 @@
 		"ProduceInHouses" : ["htIronFoundry", "htIronSmithy", "htArmorSmithy", "htWeaponSmithy"],
 		"ShowInHouses" : ["htPalace"],
 		"ProduceAfterWares" : [
-			{"Ware" : "wtSteelE", "Min" : 3, "Max" : 6, "Chance" : 30, "Cycles" : 5},
-			{"Ware" : "wtIron", "Min" : 2, "Max" : 2, "Chance" : 30, "Cycles" : 5},
-			{"Ware" : "wtSword", "Min" : 2, "Max" : 4, "Chance" : 45, "Cycles" : 2},
-			{"Ware" : "wtCrossBow", "Min" : 2, "Max" : 3, "Chance" : 45, "Cycles" : 2},
-			{"Ware" : "wtPike", "Min" : 2, "Max" : 2, "Chance" : 45, "Cycles" : 2},
-			{"Ware" : "wtIronShield", "Min" : 2, "Max" : 2, "Chance" :50, "Cycles" :2},
-			{"Ware" : "wtIronArmor", "Min" : 3, "Max" : 4, "Chance" : 50, "Cycles" : 2}
+			{"Ware" : "wtSteelE", "Min" : 1, "Max" : 3, "Chance" : 80, "Cycles" : 3},
+			{"Ware" : "wtIron", "Min" : 1, "Max" : 1, "Chance" : 20, "Cycles" : 4},
+			{"Ware" : "wtSword", "Min" : 1, "Max" : 1, "Chance" : 75, "Cycles" : 4},
+			{"Ware" : "wtCrossBow", "Min" : 1, "Max" : 1, "Chance" : 75, "Cycles" : 4},
+			{"Ware" : "wtPike", "Min" : 1, "Max" : 1, "Chance" : 75, "Cycles" : 4},
+			{"Ware" : "wtFlail", "Min" : 2, "Max" : 1, "Chance" : 75, "Cycles" : 3},
+			{"Ware" : "wtIronShield", "Min" : 1, "Max" : 1, "Chance" : 75, "Cycles" : 4},
+			{"Ware" : "wtIronArmor", "Min" : 1, "Max" : 1, "Chance" : 90, "Cycles" : 4}
 		],
-		"CoinPrice" : 4,
+		"CoinPrice" : 18,
 		"MaxCountInStall" : 14,
 		"SpriteInStall" : 2493
 	},  
@@ -271,14 +272,15 @@
 		"ShowInHouses" : ["htPalace"],
 		"ProduceAfterWares" : [
 			{"Ware" : "wtTimber", "Min" : 1, "Max" : 2, "Chance" : 50, "Cycles" : 2},
-			{"Ware" : "wtLance", "Min" : 2, "Max" : 4, "Chance" : 20, "Cycles" : 5},
-			{"Ware" : "wtAxe", "Min" : 5, "Max" : 3, "Chance" : 40, "Cycles" : 5},
-			{"Ware" : "wtBow", "Min" : 5, "Max" : 3, "Chance" : 40, "Cycles" : 5},
-			{"Ware" : "wtWheel", "Min" : 5, "Max" : 3, "Chance" : 40, "Cycles" : 5},
-			{"Ware" : "wtLog", "Min" : 1, "Max" : 2, "Chance" : 10, "Cycles" : 10},
-			{"Ware" : "wtWoodenShield", "Min" : 3, "Max" : 3, "Chance" : 15, "Cycles" : 10}
+			{"Ware" : "wtLance", "Min" : 2, "Max" : 4, "Chance" : 20, "Cycles" : 4},
+			{"Ware" : "wtAxe", "Min" : 2, "Max" : 3, "Chance" : 40, "Cycles" : 3},
+			{"Ware" : "wtBow", "Min" : 2, "Max" : 3, "Chance" : 40, "Cycles" : 4},
+			{"Ware" : "wtMace", "Min" : 3, "Max" : 3, "Chance" : 40, "Cycles" : 2},
+			{"Ware" : "wtWheel", "Min" : 2, "Max" : 3, "Chance" : 40, "Cycles" : 2},
+			{"Ware" : "wtLog", "Min" : 1, "Max" : 2, "Chance" : 10, "Cycles" : 5},
+			{"Ware" : "wtWoodenShield", "Min" : 3, "Max" : 3, "Chance" : 15, "Cycles" : 3}
 		],
-		"CoinPrice" : 3,
+		"CoinPrice" : 5,
 		"MaxCountInStall" : 31,
 		"SpriteInStall" : 2494
 	},  
@@ -291,17 +293,17 @@
 		"ProduceInHouses" : ["htSwine", "htVineyard", "htFarm", "htHovel", "htStables", "htPasture"],
 		"ShowInHouses" : ["htPalace"],
 		"ProduceAfterWares" : [
-			{"Ware" : "wtWine", "Min" : 2, "Max" : 1, "Chance" : 40, "Cycles" : 3},
-			{"Ware" : "wtSeed", "Min" : 3, "Max" : 2, "Chance" : 20, "Cycles" : 6},
-			{"Ware" : "wtCorn", "Min" : 3, "Max" : 2, "Chance" : 20, "Cycles" : 6},
-			{"Ware" : "wtApple", "Min" : 2, "Max" : 2, "Chance" : 40, "Cycles" : 3},
-			{"Ware" : "wtSausage", "Min" : 2, "Max" : 2, "Chance" : 10, "Cycles" : 8},
-			{"Ware" : "wtVegetables", "Min" : 3, "Max" : 2, "Chance" : 20, "Cycles" : 5},
-			{"Ware" : "wtHorse", "Min" : 3, "Max" : 2, "Chance" : 20, "Cycles" : 5},
-			{"Ware" : "wtSkin", "Min" : 3, "Max" : 2, "Chance" : 20, "Cycles" : 5},
-			{"Ware" : "wtPig", "Min" : 3, "Max" : 2, "Chance" : 20, "Cycles" : 5}
+			{"Ware" : "wtWine", "Min" : 1, "Max" : 1, "Chance" : 40, "Cycles" : 5},
+			{"Ware" : "wtSeed", "Min" : 2, "Max" : 2, "Chance" : 20, "Cycles" : 7},
+			{"Ware" : "wtCorn", "Min" : 2, "Max" : 2, "Chance" : 20, "Cycles" : 7},
+			{"Ware" : "wtApple", "Min" : 1, "Max" : 2, "Chance" : 40, "Cycles" : 5},
+			{"Ware" : "wtSausage", "Min" : 1, "Max" : 2, "Chance" : 10, "Cycles" : 10},
+			{"Ware" : "wtVegetables", "Min" : 2, "Max" : 2, "Chance" : 20, "Cycles" : 6},
+			{"Ware" : "wtHorse", "Min" : 2, "Max" : 2, "Chance" : 20, "Cycles" : 6},
+			{"Ware" : "wtSkin", "Min" : 2, "Max" : 2, "Chance" : 20, "Cycles" : 6},
+			{"Ware" : "wtPig", "Min" : 2, "Max" : 2, "Chance" : 20, "Cycles" : 6}
 		],
-		"CoinPrice" : 0.3,
+		"CoinPrice" : 2,
 		"MaxCountInStall" : 112
 	},  
 	{
@@ -367,8 +369,7 @@
 	}
   ],
   "VirtualWaresPalaceOrder" : [
-								"vtPearl", "vtCertificate", "vtCoin", 
-								"vtResin", "vtHoney", "vtHerbs",
+								"vtPearl", "vtResin", "vtHoney", "vtHerbs",
 								"vtGemStone", "vtLeatherSheet","vtWoodenPlate",
 								"vtNeedle","vtIronFerrule", "vtBitinFrag"
 							],

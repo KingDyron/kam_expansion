@@ -129,6 +129,8 @@ type
     procedure CollectorsClicked(Sender: TObject; Shift : TShiftState);
     procedure SetHouseStyleClicked(Sender: TObject; Shift : TShiftState);
     procedure VirtualWareClicked(Sender: TObject; Shift : TShiftState);
+
+    procedure StallRefresh;
   protected
     Panel_House: TKMScrollPanel;
       Label_House: TKMLabel;
@@ -212,7 +214,7 @@ type
     Panel_House_Palace: TKMPanel;
       Button_PalaceLeft, Button_PalaceRight, Button_PalaceTrain : TKMButton;
 
-      WaresRow_CostOnce, WaresRow_CostPhase  : TKMWaresFlatRow;
+      WaresRow_Certificates, WaresRow_Money  : TKMWaresRow;
       Button_Palace_PreviousUnit,
       Button_Palace_NextUnit,
       Button_Palace_UnitPlan: TKMButtonFlat;
@@ -276,12 +278,10 @@ type
       Wood_Bar : array[1..5] of TKMPercentBar;
       Coal_Image : array[1..5] of TKMCostsRow;
 
-    Panel_House_Stall: TKMExpandPanelCollection;
-        Button_VWares:array[0..5] of TKMButtonFlat;
+    Panel_House_Stall: TKMPanel;
+        Button_VWares:array of TKMButtonFlat;
         Label_VWaresRArrow: TKMLabel;
-        Button_NotAcceptWares,
-        Button_Wares :array[1..WARES_IN_OUT_COUNT] of TKMButtonFlat;//default wares
-        Button_Coin, Button_CoinV, Button_ResToV: TKMButtonFlat;
+        Button_Coin : TKMButtonFlat;
 
     Button_ToggleFruitType,
     Button_ToggleGrainType, Button_ToggleGrassType,
@@ -1371,35 +1371,24 @@ end;
 
 Procedure TKMGUIGameHouse.Create_HousePalace;
 const MAX_ROW_COUNT = 2;
-var I, K, J : Integer;
 begin
-
   Panel_House_Palace :=  TKMPanel.Create(Panel_House, 0, 76 + 135, TB_WIDTH, 500);
 
+  WaresRow_Certificates := TKMWaresRow.Create(Panel_House_Palace, 0, 0, TB_WIDTH);
+  WaresRow_Certificates.RX := rxGui;
+  WaresRow_Certificates.TexID := gRes.Wares.VirtualWares.WareS['vtCertificate'].GuiIcon;
+  WaresRow_Certificates.Caption := gResTexts[gRes.Wares.VirtualWares.WareS['vtCertificate'].TextID];
+  WaresRow_Certificates.Hint := gResTexts[gRes.Wares.VirtualWares.WareS['vtCertificate'].TextID];
+  WaresRow_Certificates.WareCntAsNumber := true;
 
-  WaresRow_CostOnce := TKMWaresFlatRow.Create(Panel_House_Palace, 0, 0, TB_WIDTH, 80, 3);
-  WaresRow_CostOnce.ItemHeight :=30;
-  WaresRow_CostOnce.Clear;
-  WaresRow_CostOnce.Caption := gResTexts[2349];
-  J := 2;
-  for I := 0 to J do
-  begin
-    K := gRes.Wares.VirtualWares.PALACE_WARES[I];
-    WaresRow_CostOnce.Add(gRes.Wares.VirtualWares[K].GUIIcon, '153', '151', 'jo³ ho³', I = J);
-  end;
+  WaresRow_Money := TKMWaresRow.Create(Panel_House_Palace, 0, 21, TB_WIDTH);
+  WaresRow_Money.RX := rxGui;
+  WaresRow_Money.TexID := gRes.Wares.VirtualWares.WareS['vtCoin'].GuiIcon;
+  WaresRow_Money.Caption := gResTexts[gRes.Wares.VirtualWares.WareS['vtCoin'].TextID];
+  WaresRow_Money.Hint := gResTexts[gRes.Wares.VirtualWares.WareS['vtCoin'].TextID];
+  WaresRow_Money.WareCntAsNumber := true;
 
-  WaresRow_CostPhase := TKMWaresFlatRow.Create(Panel_House_Palace, 0, WaresRow_CostOnce.Bottom + 20, TB_WIDTH, 80, 3);
-  WaresRow_CostPhase.ItemHeight :=30;
-  WaresRow_CostPhase.Clear;
-  WaresRow_CostPhase.Caption := gResTexts[2350];
-  J := high(gRes.Wares.VirtualWares.PALACE_WARES);
-  for I := 3 to J do
-  begin
-    K := gRes.Wares.VirtualWares.PALACE_WARES[I];
-    WaresRow_CostPhase.Add(gRes.Wares.VirtualWares[K].GUIIcon, '153', '151', 'jo³ ho³', I = J);
-  end;
-
-  Button_Palace_UnitPlan := TKMButtonFlat.Create(Panel_House_Palace, TB_WIDTH div 2 - 35, WaresRow_CostPhase.Bottom + 20 + 17, 70, 120, 0);
+  Button_Palace_UnitPlan := TKMButtonFlat.Create(Panel_House_Palace, TB_WIDTH div 2 - 35, WaresRow_Money.Bottom + 20 + 17, 70, 120, 0);
   Button_Palace_UnitPlan.Caption := '';
   Button_Palace_UnitPlan.CapOffsetY := 40;
   Button_Palace_UnitPlan.BackAlpha := 0.50;
@@ -1452,44 +1441,29 @@ end;
 
 procedure TKMGUIGameHouse.Create_HouseStall;
 var I : Integer;
-  panel : TKMPanel;
+  VW : TKMVirtualWare;
 begin
-  Panel_House_Stall := TKMExpandPanelCollection.Create(Panel_House, 0, 76, Panel_House.Width, 370);
+  Panel_House_Stall := TKMPanel.Create(Panel_House, 0, 76, Panel_House.Width, 370);
 
-  panel := Panel_House_Stall[Panel_House_Stall.AddPanel(80, gResTexts[1958], false)];
-
-  for I := low(Button_Wares) to High(Button_Wares) do
-  begin
-    Button_Wares[I] := TKMButtonFlat.Create(panel, (I - 1) mod 4 * 32, (I - 1) div 4 * 36, 31, 34, 0, rxGui);
-    Button_Wares[I].OnClickShift := House_StallClick;
-    Button_NotAcceptWares[I] := TKMButtonFlat.Create(panel, (I - 1) mod 4 * 32, (I - 1) div 4 * 36, 15, 15, 0, rxGuiMain);
-    Button_NotAcceptWares[I].OnClickShift := House_StallClick;
-  end;
-
-  Button_Coin :=  TKMButtonFlat.Create(panel, Panel_House.Width - 31, 0, 28, 34, 0, rxGui);
+  Button_Coin :=  TKMButtonFlat.Create(Panel_House_Stall, Panel_House.Width - 47, 42 *2, 40, 40, 0, rxGui);
   Button_Coin.TexID := gRes.Wares.VirtualWares.WareS['vtCoin'].GUIIcon;
   Button_Coin.OnClickShift := House_StallClick;
 
-  panel.Height := Button_Wares[high(Button_Wares)].Bottom + 3;
 
-  panel := Panel_House_Stall[Panel_House_Stall.AddPanel(300, gResTexts[1959], false)];
-
-
+  SetLength(Button_VWares, length(gRes.Wares.VirtualWares.PALACE_WARES));
   for I := low(Button_VWares) to High(Button_VWares) do
   begin
-    Button_VWares[I] := TKMButtonFlat.Create(panel, I * 31 + 3,0, 28, 34, 0, rxGui);
+    VW := gRes.Wares.VirtualWares[gRes.Wares.VirtualWares.PALACE_WARES[I]];
+    Button_VWares[I] := TKMButtonFlat.Create(Panel_House_Stall, (I mod 2) * 42, (I div 2) * 42, 40, 40, 0, rxGui);
+    Button_VWares[I].Tag := I;
+    Button_VWares[I].TexID := VW.GUIIcon;
+    Button_VWares[I].Down := true;
+    Button_VWares[I].LineWidth := 2;
+
     Button_VWares[I].OnClickShift := House_StallClick;
-    end;
+  end;
 
-
-  Button_CoinV :=  TKMButtonFlat.Create(panel, 43, 40, 28, 34, 0, rxGui);
-  Button_CoinV.TexID := gRes.Wares.VirtualWares.WareS['vtCoin'].GUIIcon;
-  Button_CoinV.Clickable := false;
-
-  Button_ResToV :=  TKMButtonFlat.Create(panel, panel.Width - 70, 40, 28, 34, 0, rxGui);
-  Button_ResToV.TexID := gRes.Wares.VirtualWares.WareS['vtCoin'].GUIIcon;
-  Button_ResToV.Clickable := false;
-  Label_VWaresRArrow := TKMLabel.Create(panel, 0, 50, panel.Width, 20, '->', fntMetal, taCenter);
+  Label_VWaresRArrow := TKMLabel.Create(Panel_House_Stall, 84, Button_Coin.Top + 10, 50, 20, '->', fntMetal, taCenter);
 
 end;
 
@@ -2172,67 +2146,7 @@ begin
     htStall:          begin
                         for I := 0 to Panel_House_Common.ChildCount - 1 do
                           Panel_House_Common.Childs[I].Hide;
-                        for I := Low(Button_Wares) to High(Button_Wares) do
-                        begin
-                          Button_Wares[I].Visible := gRes.Wares[aHouse.WareInput[I]].IsValid;
-                          Button_Wares[I].Enabled := aHouse.HasWorkerInside;
-
-                          Button_Wares[I].TexID := gRes.Wares[aHouse.WareInput[I]].GUIIcon;
-                          Button_Wares[I].Caption := IntToStr(aHouse.ResIn[I]);
-                          Button_NotAcceptWares[I].Visible := gRes.Wares[aHouse.WareInput[I]].IsValid;
-                          Button_NotAcceptWares[I].TexID := IfThen(aHouse.GetAcceptWareIn(aHouse.WareInput[I]) > 0, 32, 33);
-
-                          Button_Wares[I].Hint := Format(gResTexts[1987], [gRes.Wares[aHouse.WareInput[I]].Title, 1,
-                                                                            gResTexts[gRes.Wares.VirtualWares.WareS['vtCoin'].TextID],
-                                                                            TKMHouseStall(aHouse).GetWarePrice(I)
-                                                                            ]);
-                        end;
-                        Button_Coin.Caption := IntToStr(gHands[aHouse.Owner].VirtualWare['vtCoin']);
-
-                        Button_Coin.Hint := Format(gResTexts[1986], [TKMHouseStall(aHouse).GetAllWaresPrice,
-                                                                     TKMHouseStall(aHouse).GetAllWaresMaxPrice]);
-                        Button_Coin.Enabled := aHouse.HasWorkerInside;
-                        Button_CoinV.Caption := Button_Coin.Caption;
-
-
-
-                          Button_CoinV.Hide;
-                          Button_ResToV.Hide;
-                          Label_VWaresRArrow.Hide;
-                        //Label_VWaresRatios.Caption := '';
-                        for I := Low(Button_VWares) to High(Button_VWares) do
-                        begin
-                          vWare := gRes.Wares.VirtualWares.WareS[TKMHouseStall(aHouse).VWare[I]];
-                          //Button_VWares[I].TexID := vWare.GUIIcon;
-                          Button_VWares[I].TexID := IfThen(TKMHouseStall(aHouse).VWareCount[I] > 0, vWare.GUIIcon, 0);
-                          Button_VWares[I].Hint := gResTexts[vWare.TextID];
-                          Button_VWares[I].Caption := IfThen(TKMHouseStall(aHouse).VWareCount[I] > 0, IntToStr(TKMHouseStall(aHouse).VWareCount[I]), '-');
-                          Button_VWares[I].Enabled := TKMHouseStall(aHouse).VWareCount[I] > 0;
-                          Button_VWares[I].Down := Button_VWares[I].Enabled;
-                          if not TKMHouseStall(aHouse).CanBuyItem(I) then
-                            Button_VWares[I].DownColor := $FF0000FF
-                          else
-                            Button_VWares[I].DownColor := $FFFFFFFF;
-                          Button_VWares[I].Hint := Format(gResTexts[1988], [gResTexts[gRes.Wares.VirtualWares.WareS['vtCoin'].TextID],
-                                                                                                    TKMHouseStall(aHouse).RatioFrom(I),
-                                                                                                    gResTexts[vWare.TextID],
-                                                                                                    TKMHouseStall(aHouse).RatioTo(I)
-                                                                                                  ]);
-                          if Button_VWares[I].Parent.MasterControl.CtrlOver = Button_VWares[I] then
-                          begin
-                            Button_CoinV.Show;
-                            Button_ResToV.Show;
-                            Label_VWaresRArrow.Show;
-                            Button_CoinV.Caption := 'x' + IntToStr(TKMHouseStall(aHouse).RatioFrom(I));
-                            Button_ResToV.Caption := 'x' + IntToStr(TKMHouseStall(aHouse).RatioTo(I));
-                            Button_ResToV.TexID := Button_VWares[I].TexID;
-                          end;
-
-                          //Label_VWaresRatios[I].Caption := Format('x%d', [TKMHouseStall(aHouse).RatioTo(I)]);
-                        end;
-
-                        //Button_VWares:array[0..6] of TKMButtonFlat;
-                        Panel_House_Stall.Show;
+                        StallRefresh;
                       end;
 
     htPearl : Panel_Pearl.Show(fHouse, base + line * 25 + 20 + 50);
@@ -2485,6 +2399,11 @@ begin
             WaresRow_Common[RowRes].Width := TB_WIDTH;
             WaresRow_Max[RowRes].Hide;
           end;
+          WaresRow_Common[RowRes].BackBevelColor := $00000000;
+
+          If (aHouse.HouseType = htPalace) and (WT = wtCard) then
+            If WaresRow_Common[RowRes].WareCount = 0 then
+              WaresRow_Common[RowRes].BackBevelColor := $440000FF;
 
           WaresRow_Common[RowRes].Show;
 
@@ -3248,7 +3167,7 @@ begin
     Button_TH_Right.Enable;
   end;
   CostsRow_TH_Cost.Count := townHall.UnitCost(fLastTHUnit.GetUnit);
-  CostsRow_TH_Cost.Caption := CostsRow_TH_Cost.Count.ToString;
+  CostsRow_TH_Cost.Caption := IntToStr(CostsRow_TH_Cost.Count);
 
   Panel_HouseTownHall.Show;
 end;
@@ -4168,85 +4087,48 @@ procedure TKMGUIGameHouse.House_PalaceRefresh(aHouse : TKMHouse);
     WaresProdCt_Common[aIndex].Show;
   end;
 
-var I, K, J, L, orders, count, count2, lastID, phase : Integer;
-  Palace : TKMHousePalace;
+var Palace : TKMHousePalace;
   UT : TKMUnitType;
   trainingUnit : Byte;
   WP : TKMWarePlan;
-  vC : Integer;
+  vC, orders, LastID, C1, C2 : Integer;
   multi : Single;
 begin
   Palace := TKMHousePalace(aHouse);
   Button_PalaceTrain.Enabled := Palace.CanStartTraining;
-  WaresRow_CostOnce.RefreshItems;
-  WaresRow_CostPhase.RefreshItems;
 
   //set important wares
-  J := 2;
-  WaresRow_CostOnce.Enabled := not Palace.TrainingInProgress;
+  WaresRow_Certificates.Enabled := not Palace.TrainingInProgress;
   UT := fLastPalaceUnit.GetUnit;
   orders := Palace.Orders[UT];
   multi := gHands[Palace.Owner].GetPalaceCostMultiplier;
-  for I := 0 to J do
+
+  WaresRow_Certificates.WareCount := gHands[Palace.Owner].VirtualWare['vtCertificate'];
+  WaresRow_Money.WareCount := gHands[Palace.Owner].VirtualWare['vtCoin'];
+
+  if not Palace.TrainingInProgress then
   begin
-    K := gRes.Wares.VirtualWares.PALACE_WARES[I];
-    count := gHands[Palace.Owner].VirtualWare[K];//current count
-    count2 := 0;
-
-    If not Palace.TrainingInProgress then
-    begin
-      for L := 0 to High(gRes.Units[UT].PalaceCost.MainWares) do
-      If gRes.Units[UT].PalaceCost.MainWares[L].W = gRes.Wares.VirtualWares[K].Name then
-      begin
-        count2 := gRes.Units[UT].PalaceCost.MainWares[L].C;
-        count2 := Trunc(count2 * multi);
-        IF (gRes.Units[UT].PalaceCost.MainWares[L].W = 'vtCoin') and gHands[Palace.Owner].ArmyDevUnlocked(36) then
-          count2 := Max(1, count2 * 4 div 5);
-
-        Break;
-      end;
-      If count2 > 0 then
-        count2 := count2 * Max(orders, 1);
-
-    end;
-    WaresRow_CostOnce.SetItem(I, IntToKStr(count, 1000), count2.ToString, '');
-
-    If WaresRow_CostOnce.Enabled and (count2 > 0) then
-      If count2 > count then
-        WaresRow_CostOnce.SetItemColor(I, $FF0000FF)
-      else
-      If count >= count2 then
-        WaresRow_CostOnce.SetItemColor(I, $FF00FF00);
-
+    C1 := Palace.GetCertificateCost(UT, Max(orders, 1));
+    C2 := Palace.GetCoinCost(UT, Max(orders, 1));
+  end else
+  begin
+    C1 := Palace.GetCertificateCost(UT, orders);
+    C2 := Palace.GetCoinCost(UT, orders);
   end;
 
-  J := high(gRes.Wares.VirtualWares.PALACE_WARES) - 3;
-  for I := 0 to J do
-  begin
-    K := gRes.Wares.VirtualWares.PALACE_WARES[I + 3];
-    count := gHands[Palace.Owner].VirtualWare[K];
-    count2 := 0;
 
-    for L := 0 to High(gRes.Units[UT].PalaceCost.PhaseWares) do
-    If gRes.Units[UT].PalaceCost.PhaseWares[L].W = gRes.Wares.VirtualWares[K].Name then
-    begin
-      count2 := gRes.Units[UT].PalaceCost.PhaseWares[L].C;
-      count2 := Trunc(count2 * multi);
-      IF gHands[Palace.Owner].ArmyDevUnlocked(38) then
-        count2 := Max(1, count2 * 4 div 5);
-      Break;
-    end;
-    If count2 > 0 then
-      count2 := count2 * Max(orders, 1);
-    WaresRow_CostPhase.SetItem(I, IntToKStr(count, 1000), count2.ToString, '');
-    If count2 > 0 then
-      If count2 > count then
-        WaresRow_CostPhase.SetItemColor(I, $FF0000FF)
-      else
-      If count >= count2 then
-        WaresRow_CostPhase.SetItemColor(I, $FF00FF00);
-  end;
+  WaresRow_Certificates.Caption := gResTexts[gRes.Wares.VirtualWares.WareS['vtCertificate'].TextID] + ' x' + IntToStr(C1);
+  WaresRow_Money.Caption := gResTexts[gRes.Wares.VirtualWares.WareS['vtCoin'].TextID] + ' x' + IntToStr(C2);
 
+  If WaresRow_Certificates.WareCount < C1 then
+    WaresRow_Certificates.BackBevelColor := $440000FF
+  else
+    WaresRow_Certificates.BackBevelColor := $00000000;
+
+  If WaresRow_Money.WareCount < C2 then
+    WaresRow_Money.BackBevelColor := $440000FF
+  else
+    WaresRow_Money.BackBevelColor := $00000000;
 
   if Palace.TrainingInProgress then
     fLastPalaceUnit.SetToUnit(Palace.TrainedUnitType);
@@ -4285,7 +4167,7 @@ begin
   Button_Palace_UnitPlan.TexID := gRes.Units[UT].GUIScroll;
   Button_Palace_UnitPlan.FlagColor := gHands[aHouse.Owner].FlagColor;
 
-  If UT in [utPaladin, utChampion, utDefender, utGuardian, utAmmoCart, utPyro] then
+  If UT in [utPaladin, utChampion, utDefender, utGuardian, utAmmoCart, utWarfareCart, utCrusher] then
     Button_Palace_UnitPlan.BackBevelColor := icGoldenYellow and $40FFFFFF
   else
     Button_Palace_UnitPlan.BackBevelColor := icLightCyan and $40FFFFFF;
@@ -4354,45 +4236,15 @@ begin
 end;
 
 procedure TKMGUIGameHouse.House_StallClick(Sender: TObject; Shift: TShiftState);
-var I : integer;
-  H : TKMHouseStall;
+var I, C : integer;
 begin
-  H := TKMHouseStall(gMySpectator.Selected);
+  C := GetMultiplicator(Shift, 5, true);
   for I := Low(Button_VWares) to High(Button_VWares) do
     if Sender = Button_VWares[I] then
-    begin
-      if (ssRight in Shift) or (ssShift in Shift) then
-        gGame.GameInputProcess.CmdHouse(gicHouseStallBuyItem, fHouse, I, 10)
-        //TKMHouseStall(gMySpectator.Selected).BuyItem(I, 10)
-      else
-        gGame.GameInputProcess.CmdHouse(gicHouseStallBuyItem, fHouse, I, 1)
-        //TKMHouseStall(gMySpectator.Selected).BuyItem(I, 1);
-    end;
-
-  for I := Low(Button_Wares) to High(Button_Wares) do
-    if Sender = Button_Wares[I] then
-    begin
-      if (ssRight in Shift) or (ssShift in Shift) then
-        gGame.GameInputProcess.CmdHouse(gicHouseStallBuyCoin, fHouse, I, 100)
-      else
-        gGame.GameInputProcess.CmdHouse(gicHouseStallBuyCoin, fHouse, I, 1)
-    end else
-    if Sender = Button_NotAcceptWares[I] then
-    begin
-      if H.GetAcceptWareIn(H.WareInput[I]) > 0 then
-        gGame.GameInputProcess.CmdHouse(gicHouseDeliveryToggle, H, H.WareInput[I], -1000)
-      else
-        gGame.GameInputProcess.CmdHouse(gicHouseDeliveryToggle, H, H.WareInput[I], 1000);
-    end;
+        gGame.GameInputProcess.CmdHouse(gicHouseStallBuyItem, fHouse, I, C);
 
   if Sender = Button_Coin then
-  begin
-    for I := 1 to 6 do
-      if (ssRight in Shift) or (ssShift in Shift) then
-        gGame.GameInputProcess.CmdHouse(gicHouseStallBuyCoin, fHouse, I, 100)
-      else
-        gGame.GameInputProcess.CmdHouse(gicHouseStallBuyCoin, fHouse, I, 1);
-  end;
+      gGame.GameInputProcess.CmdHouse(gicHouseStallBuyCoin, fHouse, 0, C);
 
 end;
 
@@ -4459,6 +4311,52 @@ begin
                                   TKMControl(Sender).Tag,
                                   IfThen((ssShift in Shift) or (ssRight in Shift), 10, 1)
                                   );
+end;
+
+procedure TKMGUIGameHouse.StallRefresh;
+var stall : TKMHouseStall;
+  I : Integer;
+  VW, VC : TKMVirtualWare;
+  curPrice, factor : Single;
+begin
+  stall := TKMHouseStall(fHouse);
+  VC := gRes.Wares.VirtualWares.WareS['vtCoin'];
+  for I := 0 to high(Button_VWares) do
+  begin
+    VW := gRes.Wares.VirtualWares.PalaceWare[Button_VWares[I].Tag];
+    Button_VWares[I].Caption := IntToKStr(gHands[stall.Owner].VirtualWare[VW.Index], 1000);
+
+    Button_VWares[I].Hint := Format(gResTexts[1987], [gResTexts[VW.TextID], 1, gResTexts[VC.TextID], stall.GetVWarePrice(I)]);
+
+    //lowest value is 0.75, highest 4.0
+    //0.75 = red border
+    //1.25 = white border
+    //2 = cyan border
+    //4 = green border
+
+    curPrice := EnsureRange(stall.GetVWarePriceFactor(I), 0.75, 4);
+    If curPrice >= 2 then
+    begin
+      factor := (curPrice - 2) / 2;
+      Button_VWares[I].DownColor := MixColor(icCyan, icGreen, factor);
+    end else
+    If curPrice >= 1.25 then
+    begin
+      factor := (curPrice - 1.25) / 0.75;
+      Button_VWares[I].DownColor := MixColor(icWhite, icCyan, factor);
+    end else
+    begin
+      factor := (curPrice - 0.75) / 0.5;
+      Button_VWares[I].DownColor := MixColor(icRed, icWhite, factor);
+    end;
+    Button_VWares[I].Enabled := Stall.CanSellItem;
+  end;
+
+  Button_Coin.Caption := IntToKStr(gHands[stall.Owner].VirtualWare[VC.Index], 1000);
+  Button_Coin.Hint := Format(gResTexts[1988], [gResTexts[VC.TextID], stall.GetTotalVWaresPrice]);
+  Button_Coin.Enabled := Stall.CanSellItem;
+  Panel_House_Stall.Show;
+
 end;
 
 procedure TKMGUIGameHouse.Save(SaveStream: TKMemoryStream);

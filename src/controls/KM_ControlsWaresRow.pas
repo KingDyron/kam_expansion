@@ -79,9 +79,9 @@ type
     RX: TRXType;
     TexArr : TIntegerArray;
     TexID1, TexID2, TexID3: Word;
-    Count: Byte;
+    Count: Word;
     Caption: UnicodeString;
-    MaxCount: Byte;
+    MaxCount: Word;
     AddBevel : Boolean;
     AsNumber : Boolean;
     constructor Create(aParent: TKMPanel; aLeft, aTop, aWidth, aHeight: Integer; aMaxCount: Byte = 6);

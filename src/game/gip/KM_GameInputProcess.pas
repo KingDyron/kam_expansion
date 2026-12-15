@@ -1363,8 +1363,8 @@ begin
       gicHouseCancelUpgrade        : srcHouse.CancelUpgrading;
       gicHouseTransferWare         : srcHouse.TransferWare[IntParams[1]] := not srcHouse.TransferWare[IntParams[1]];
       gicHouseDontAcceptWorker     : srcHouse.DoNotAcceptWorker(IntParams[1]);
-      gicHouseStallBuyCoin         : TKMHouseStall(srcHouse).BuyCoin(IntParams[1], IntParams[2]);
-      gicHouseStallBuyItem         : TKMHouseStall(srcHouse).BuyItem(IntParams[1], IntParams[2]);
+      gicHouseStallBuyCoin         : TKMHouseStall(srcHouse).BuyCoin(IntParams[2]);
+      gicHouseStallBuyItem         : TKMHouseStall(srcHouse).SellItem(IntParams[1], IntParams[2]);
       gicHousePalaceOrder          : TKMHousePalace(srcHouse).IncOrder(TKMUnitType(IntParams[1]), IntParams[2]);
       gicHousePalaceStart           : TKMHOusePalace(srcHouse).TryStartTraining;
       gicHousePalaceCancelOrder    : TKMHousePalace(srcHouse).CancelOrder;
