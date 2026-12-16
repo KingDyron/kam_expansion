@@ -119,7 +119,7 @@ begin
   Button_AddPatternObj.Anchors := [anLeft, anTop, anRight];
   Button_AddPatternObj.OnClick := SelectionClick;
 
-  Button_AddPatternHeight := TKMButton.Create(Panel_Selection, 9, 420, Panel_Selection.Width - 9, 20, 'Add heights pattern', bsGame);
+  Button_AddPatternHeight := TKMButton.Create(Panel_Selection, 9, 420, Panel_Selection.Width - 9, 20, gResTexts[1825], bsGame);
   Button_AddPatternHeight.Anchors := [anLeft, anTop, anRight];
   Button_AddPatternHeight.OnClick := SelectionClick;
 
