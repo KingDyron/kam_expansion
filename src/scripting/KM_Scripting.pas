@@ -526,7 +526,7 @@ begin
       'utFighter,      utSpikedTrap,   utWoodenWall,    utTorchMan,' +
       'utMedic,        utBattleShip,   utBoat,          utPyro,' +
       'utLekter,       utMobileTower,  utSkirmisher,    utBerserker,' +
-      'utChampion,     utWarfareCart,  utAlchemist, utGuardian, utDefender, utCrusher' +
+      'utChampion,     utWarfareCart,  utAlchemist, utGuardian, utDefender, utCrusher,' +
       'utWolf,         utFish,         utWatersnake,    utSeastar, ' +
       'utCrab,         utWaterflower,  utWaterleaf,     utDuck,' +
       'utDeerMale,     utDeerFemale,   utFox,           utBoar,' +
