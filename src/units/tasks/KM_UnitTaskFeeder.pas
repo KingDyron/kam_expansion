@@ -82,7 +82,8 @@ end;
 
 function TKMTaskFeeder.WalkShouldAbandon: Boolean;
 begin
-  Result := not fToHouse.IsValid
+  Result := (fUnit.UnitType <> utFeeder)
+            or not fToHouse.IsValid
             or (fGroup = nil)
             or fGroup.IsDead;
 end;
