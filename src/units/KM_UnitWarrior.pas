@@ -262,6 +262,7 @@ type
       function UpdateState : Boolean; override;
       procedure Save(SaveStream: TKMemoryStream); override;
       procedure SetOnFire;
+      property OnFire : Boolean read fOnFire;
   end;
 
   TKMUnitWarriorAmmoCart = class(TKMUnitWarriorMachine)
@@ -1653,7 +1654,10 @@ begin
   //This function should not be run too often, as it will take some time to execute (e.g. with lots of warriors in the range area to check)
   Result := gTerrain.UnitsHitTestWithinRad(Position, aMinRange, range, Owner, atEnemy, testDir, not RANDOM_TARGETS);
 
-  //if fType in [utSpy, utAmmoCart, utRam] then
+  If Result <> nil then
+  if fType in [utPyro] then
+    If not (Result is TKMUnitWarriorMachine) or (TKMUnitWarriorMachine(Result).fOnFire) then
+      Result := nil;
 
   //Only stop attacking a house if it's a warrior
   if (fTask <> nil) and (fTask is TKMTaskAttackHouse) and (Action is TKMUnitActionStay) and not (Result is TKMUnitWarrior) then
