@@ -297,6 +297,10 @@ var
   EXPORT_INFLUENCE        :Boolean = False;
   LOG_FONTS_RAM_USAGE     :Boolean = False;
   CONNECT_ROAD_TO_WALLS     :Boolean = true;
+
+  IN_SUPER_CINEMATIC            :Boolean = false;//super cinematic disables additional controls, like overlays or messages
+  SUPER_CINEMATIC_CAMERA_SPEED  :Word = 10;//super cinematic disables additional controls, like overlays or messages
+
 const
   MAX_WARES_IN_HOUSE     = 5;    //Maximum resource items allowed to be in house
   MAX_WARES_OUT_WORKSHOP = 5;    //Maximum sum resource items allowed to output in workshops. Value: 5 - 20;
@@ -515,7 +519,8 @@ type
     cmCustom,
     cmWaresOnGround,
     cmChangeResCount,
-    cmPearlRepair);  //Tile overlays
+    cmPearlRepair,
+    cmCinematicPoints);  //Tile overlays
 
 type
   // How cursor field placing will act (depends on which tile LMB was pressed)

@@ -162,6 +162,7 @@ type
 
     procedure RenderWireHousePlan(const P: TKMPoint; aHouseType: TKMHouseType; aIgnoreObjects: Boolean = false);
     procedure RenderWireWallPlanning;
+    procedure RenderCinematicPoints;
     procedure RenderTileOwnerLayer(const aRect: TKMRect);
     procedure RenderTilesGrid(const aRect: TKMRect);
 
@@ -3547,6 +3548,23 @@ begin
     RenderSpriteOnTile(fMarksList[I], fMarksList.Tag[I]); // Icon
 end;
 
+procedure TKMRenderPool.RenderCinematicPoints;
+var sP, eP : TKMPoint;
+begin
+  eP := gCursor.Cell;
+  sP := gCursor.SuperCinematicStart;
+
+  If sP <> KMPOINT_INVALID_TILE then
+  begin
+    RenderWireTile(sP, icCyan); // Cyan rect
+
+    gRenderAux.LineOnTerrain(sP.X - 0.5, sP.Y - 0.5, eP.X - 0.5, eP.Y - 0.5, icCyan);
+  end;
+  RenderWireTile(eP, icCyan) // Cyan rect
+
+
+end;
+
 procedure TKMRenderPool.RenderWireWallPlanning;
 const
       WIRE_WIDTH = 3;
@@ -3927,6 +3945,7 @@ begin
     cmHouses:     RenderWireHousePlan(KMPointAdd(P, gCursor.DragOffset), TKMHouseType(gCursor.Tag1), false); // Cyan quads and red Xs
 
     cmPlanWalls : RenderWireWallPlanning;
+    cmCinematicPoints : RenderCinematicPoints;
     cmBrush:      RenderForegroundUI_Brush;
     cmTiles:      RenderForegroundUI_Tiles;{if gCursor.MapEdDir in [0..3] then
                     RenderTile(gCursor.Tag1, P.X, P.Y, gCursor.MapEdDir)

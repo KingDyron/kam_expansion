@@ -9,7 +9,8 @@ uses
   KM_Defaults, KM_ResExporter,
   {$IFDEF FPC} LResources, Spin, {$ENDIF}
   {$IFNDEF FPC} Vcl.Samples.Spin, {$ENDIF}  // For some unnown reason Delphi auto add Vcl.Samples.Spin when use {$IFDEF WDC}
-  {$IFDEF MSWindows} KM_VclMenuHint, ShellAPI, Windows, Messages; {$ENDIF}
+  {$IFDEF MSWindows} KM_VclMenuHint, ShellAPI, Windows, Messages,
+  Vcl.NumberBox; {$ENDIF}
   {$IFDEF Unix} LCLIntf, LCLType; {$ENDIF}
 
 
@@ -265,6 +266,11 @@ type
     btStartRecording: TButton;
     btSaveRecording: TButton;
     HousePics1: TMenuItem;
+    btnSuperCinematic: TButton;
+    NumberBox1: TNumberBox;
+    lblCameraSpeed: TLabel;
+    btnSetupCameraPoints: TButton;
+    chbEaseInOut: TCheckBox;
 
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
@@ -356,6 +362,10 @@ type
     procedure btStartRecordingClick(Sender: TObject);
     procedure btSaveRecordingClick(Sender: TObject);
     procedure HousePics1Click(Sender: TObject);
+    procedure btnSuperCinematicClick(Sender: TObject);
+    procedure NumberBox1ChangeValue(Sender: TObject);
+    procedure btnSetupCameraPointsClick(Sender: TObject);
+    procedure chbEaseInOutClick(Sender: TObject);
   private
     {$IFDEF MSWindows}
     fMenuItemHint: TKMVclMenuItemHint; // Custom hint over menu item
@@ -448,7 +458,8 @@ uses
   KM_GameInputProcess,
   KM_ResTypes,
   KM_GameAppSettings, KM_ResSprites,
-  KM_InterfaceTypes;
+  KM_InterfaceTypes,
+  KM_Cursor;
 
 //{$IFDEF WDC}
   {$R *.dfm}
@@ -805,6 +816,11 @@ begin
 end;
 
 
+procedure TFormMain.NumberBox1ChangeValue(Sender: TObject);
+begin
+  SUPER_CINEMATIC_CAMERA_SPEED := NumberBox1.ValueInt;
+end;
+
 procedure TFormMain.SaveEditableMission1Click(Sender: TObject);
 begin
   if gGameApp.Game = nil then Exit;
@@ -1089,6 +1105,11 @@ begin
 end;
 
 
+procedure TFormMain.chbEaseInOutClick(Sender: TObject);
+begin
+  gRenderPool.ViewPort.SetEaseInOut(chbEaseInOut.Checked);
+end;
+
 procedure TFormMain.chkSuperSpeedClick(Sender: TObject);
 begin
   if (gGameApp.Game = nil)
@@ -1162,6 +1183,17 @@ begin
   ActiveControl := nil; //Do not allow to focus on anything on debug panel
 end;
 
+
+procedure TFormMain.btnSetupCameraPointsClick(Sender: TObject);
+begin
+  gCursor.Mode := cmCinematicPoints;
+end;
+
+procedure TFormMain.btnSuperCinematicClick(Sender: TObject);
+begin
+  IN_SUPER_CINEMATIC := not IN_SUPER_CINEMATIC;
+  gGame.GamePlayInterface.CinematicUpdate;
+end;
 
 procedure TFormMain.btSaveRecordingClick(Sender: TObject);
 begin
@@ -1257,7 +1289,8 @@ procedure TFormMain.ResetControl(aCtrl: TControl);
               or (aCtrl = chkLoadUnsupSaves)
               or (aCtrl = chkDebugScripting)
               or (aCtrl = tbWaterLight)
-              or (aCtrl = seMaxImageSize);
+              or (aCtrl = seMaxImageSize)
+              or (aCtrl = chbEaseInOut);
               {$ENDIF}
               {$IFDEF FPC} False; {$ENDIF}
   end;

@@ -1774,6 +1774,7 @@ begin
     Sidebar_Middle.Disable;
     for I := Low(Sidebar_Bottom) to High(Sidebar_Bottom) do
       Sidebar_Bottom[I].Disable;
+
   end
   else
   begin
@@ -3196,7 +3197,7 @@ begin
     Button_ScriptedOverlay.Anchors := [anTop, anLeft];
     Label_OverlayShow.Anchors := [anTop, anLeft];
   end;
-  Label_ScriptedOverlay.Visible := Label_ScriptedOverlay.Caption <> '';
+  Label_ScriptedOverlay.Visible := (Label_ScriptedOverlay.Caption <> '') and not IN_SUPER_CINEMATIC;
   Label_ScriptedOverlay.Left := overlayLeft + 5;
   Button_ScriptedOverlay.Left := overlayLeft;
   Label_OverlayShow.Left := overlayLeft + 3;
@@ -4209,6 +4210,15 @@ begin
   if Key = gResKeys[kfShowTeams] then
     fShowTeamNames := False;
 
+  if DEBUG_CHEATS and (MULTIPLAYER_CHEATS or (fUIMode = umSP)) then
+    if Key = ord('O') then
+    begin
+
+      If ssShift in Shift then
+        gRenderPool.ViewPort.DoEaseInOut := not gRenderPool.ViewPort.DoEaseInOut
+      else
+        gCursor.Mode := cmCinematicPoints;
+    end;
   HandleDebugKeys(Key);
 end;
 
@@ -4719,6 +4729,21 @@ begin
                               gCursor.Mode := cmNone;
                             end;
                           end;
+            cmCinematicPoints :
+                          begin
+                            If gCursor.SuperCinematicStart = KMPOINT_INVALID_TILE then
+                              gCursor.SuperCinematicStart := P
+                            else
+                            begin
+                              P2 := gCursor.SuperCinematicStart;
+                              gRenderPool.ViewPort.Position := P2.ToFloat;
+                              gMySpectator.Hand.InCinematic := true;
+                              CinematicUpdate;
+                              gRenderPool.ViewPort.PanTo(P.ToFloat, Round(SUPER_CINEMATIC_CAMERA_SPEED * KMLength(P2, P)));
+                              gCursor.Mode := cmNone;
+                              gMySpectator.Hand.FogOfWar.RevealEverything;
+                            end;
+                          end;
             cmHouses:
               if gMySpectator.Hand.CanAddHousePlan(P, TKMHouseType(gCursor.Tag1)) then
               begin
@@ -4857,7 +4882,7 @@ begin
       end;
     mbRight:
       begin
-        if gCursor.Mode in [cmPearlRepair] then
+        if gCursor.Mode in [cmPearlRepair, cmCinematicPoints] then
         begin
           gCursor.Mode := cmNone;
           Exit;

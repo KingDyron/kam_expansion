@@ -3,7 +3,7 @@ object FormMain: TFormMain
   Top = 419
   HelpType = htKeyword
   BorderStyle = bsNone
-  ClientHeight = 785
+  ClientHeight = 804
   ClientWidth = 521
   Color = clBtnFace
   Font.Charset = DEFAULT_CHARSET
@@ -27,7 +27,7 @@ object FormMain: TFormMain
   TextHeight = 13
   object StatusBar1: TStatusBar
     Left = 0
-    Top = 765
+    Top = 784
     Width = 521
     Height = 20
     Panels = <
@@ -63,12 +63,14 @@ object FormMain: TFormMain
         Text = 'Control ID: 9999'
         Width = 80
       end>
+    ExplicitTop = 765
   end
   object mainGroup: TCategoryPanelGroup
     Left = 261
     Top = 0
     Width = 260
-    Height = 765
+    Height = 784
+    VertScrollBar.Position = 101
     VertScrollBar.Tracking = True
     Align = alRight
     DoubleBuffered = False
@@ -81,15 +83,27 @@ object FormMain: TFormMain
     HeaderStyle = hsThemed
     ParentDoubleBuffered = False
     TabOrder = 1
+    ExplicitHeight = 765
     object cpMisc: TCategoryPanel
-      Top = 581
-      Height = 24
+      Top = 480
+      Height = 300
       Caption = 'Misc'
-      Collapsed = True
       TabOrder = 0
       OnCollapse = cpCollapseChanged
       OnExpand = cpCollapseChanged
-      ExpandedHeight = 144
+      object lblCameraSpeed: TLabel
+        Left = 8
+        Top = 130
+        Width = 124
+        Height = 16
+        Caption = 'Camera ticks per tile:'
+        Font.Charset = DEFAULT_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'MS Sans Serif'
+        Font.Style = []
+        ParentFont = False
+      end
       object chkBevel: TCheckBox
         Left = 168
         Top = 100
@@ -124,9 +138,47 @@ object FormMain: TFormMain
         OnClick = ControlsUpdate
         OnExit = radioGroupExit
       end
+      object btnSuperCinematic: TButton
+        Left = 8
+        Top = 99
+        Width = 121
+        Height = 25
+        Caption = 'Start Super Cinematic'
+        TabOrder = 2
+        OnClick = btnSuperCinematicClick
+      end
+      object NumberBox1: TNumberBox
+        Left = 134
+        Top = 128
+        Width = 35
+        Height = 23
+        MinValue = 1.000000000000000000
+        MaxValue = 100.000000000000000000
+        TabOrder = 3
+        Value = 10.000000000000000000
+        OnChangeValue = NumberBox1ChangeValue
+      end
+      object btnSetupCameraPoints: TButton
+        Left = 8
+        Top = 157
+        Width = 225
+        Height = 20
+        Caption = 'Setup Camera Points'
+        TabOrder = 4
+        OnClick = btnSetupCameraPointsClick
+      end
+      object chbEaseInOut: TCheckBox
+        Left = 8
+        Top = 183
+        Width = 225
+        Height = 17
+        Caption = 'Do ease in/out camera movement'
+        TabOrder = 5
+        OnClick = chbEaseInOutClick
+      end
     end
     object cpLogs: TCategoryPanel
-      Top = 557
+      Top = 456
       Height = 24
       Caption = 'Logs'
       Collapsed = True
@@ -237,7 +289,7 @@ object FormMain: TFormMain
       end
     end
     object cpGraphicTweaks: TCategoryPanel
-      Top = 533
+      Top = 432
       Height = 24
       Caption = 'Graphic tweaks'
       Collapsed = True
@@ -381,7 +433,7 @@ object FormMain: TFormMain
       end
     end
     object cpUserInreface: TCategoryPanel
-      Top = 509
+      Top = 408
       Height = 24
       Caption = 'User Interface'
       Collapsed = True
@@ -454,7 +506,7 @@ object FormMain: TFormMain
       end
     end
     object cpPerfLogs: TCategoryPanel
-      Top = 485
+      Top = 384
       Height = 24
       Caption = 'Perf Logs'
       Collapsed = True
@@ -464,7 +516,7 @@ object FormMain: TFormMain
       ExpandedHeight = 660
     end
     object cpAI: TCategoryPanel
-      Top = 265
+      Top = 164
       Height = 220
       Caption = 'AI'
       TabOrder = 5
@@ -711,7 +763,7 @@ object FormMain: TFormMain
       end
     end
     object cpScripting: TCategoryPanel
-      Top = 241
+      Top = 140
       Height = 24
       Caption = 'Scripting'
       Collapsed = True
@@ -735,7 +787,7 @@ object FormMain: TFormMain
       end
     end
     object cpDebugInput: TCategoryPanel
-      Top = 217
+      Top = 116
       Height = 24
       Caption = 'Debug Input'
       Collapsed = True
@@ -870,7 +922,7 @@ object FormMain: TFormMain
       end
     end
     object cpGameAdv: TCategoryPanel
-      Top = 193
+      Top = 92
       Height = 24
       Caption = 'Game additional'
       Collapsed = True
@@ -997,7 +1049,7 @@ object FormMain: TFormMain
       end
     end
     object cpDebugOutput: TCategoryPanel
-      Top = 169
+      Top = 68
       Height = 24
       Caption = 'Debug Output'
       Collapsed = True
@@ -1079,7 +1131,7 @@ object FormMain: TFormMain
       end
     end
     object CategoryPanel1: TCategoryPanel
-      Top = 145
+      Top = 44
       Height = 24
       Caption = 'Debug Terrain'
       Collapsed = True
@@ -1312,7 +1364,7 @@ object FormMain: TFormMain
       end
     end
     object cpDebugRender: TCategoryPanel
-      Top = 121
+      Top = 20
       Height = 24
       Caption = 'Debug Render'
       Collapsed = True
@@ -1504,7 +1556,7 @@ object FormMain: TFormMain
       end
     end
     object cpGameControls: TCategoryPanel
-      Top = 0
+      Top = -101
       Height = 121
       Caption = 'Game'
       TabOrder = 12

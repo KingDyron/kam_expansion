@@ -40,7 +40,7 @@ type
 
 implementation
 uses
-  KM_ScriptingEvents,
+  KM_ScriptingEvents, KM_Defaults,
   KM_GameInputProcess, KM_GameSettings, KM_RenderUI, KM_HandsCollection, KM_Game,
   KM_ResFonts, SysUtils;
 
@@ -296,7 +296,7 @@ end;
 
 procedure TKMGUIGameCustomPanel.UpdateState;
 begin
-  Button_Show.Visible := (gMySpectator.Hand.CustomPanelData.ControlsCount > 0) and not gMySpectator.Hand.InCinematic;
+  Button_Show.Visible := (gMySpectator.Hand.CustomPanelData.ControlsCount > 0) and not gMySpectator.Hand.InCinematic and not IN_SUPER_CINEMATIC;
   if not Button_Show.Visible then
     Hide;
   with gMySpectator.Hand.CustomPanelData do

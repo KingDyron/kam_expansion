@@ -34,6 +34,7 @@ type
       Path, Name, ShortName : String;
       MissionID : Byte;
     end;
+    SuperCinematicStart : TKMPoint;
     PlanWallsStart : TKMPoint;
 
     // MapEd brushes page
@@ -104,6 +105,8 @@ type
     MapEd_WaresMinCount : Byte;
     MapEd_WaresMaxCount : Byte;
     MapEd_WaresRandomCount : Boolean;
+
+
 
 
     constructor Create;
@@ -182,6 +185,7 @@ begin
   MapEdUseMagicBrush := False;
   SState := [];
   PlanWallsStart := KMPOINT_INVALID_TILE;
+  SuperCinematicStart := KMPOINT_INVALID_TILE;
 
   if fMode = cmNone then  //Reset Tag1 also, when reset mode
   begin

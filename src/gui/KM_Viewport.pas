@@ -58,6 +58,7 @@ type
     procedure PanTo(const aLoc: TKMPointF; aTicksCnt: Cardinal);
     procedure SetEaseInOut(aSet: Boolean);
     procedure CinematicReset;
+    property DoEaseInOut : Boolean read fPanIsEase write SetEaseInOut;
 
     procedure TopHillChanged(aValue: Single);
 
@@ -77,6 +78,7 @@ uses
   KromUtils, KM_InterfaceTypes,
   KM_Resource, KM_ResTypes,
   KM_RenderAux,
+  KM_Game, KM_HandsCollection,
   KM_Main, KM_System, KM_GameApp, KM_GameSettings,
   KM_Defaults, KM_CommonUtils;
 
@@ -390,12 +392,20 @@ begin
         SetPosition(fPanTo); //Pan ended
         fPanImmidiately := True; //Not panning
         fPanDuration := 0;
+        If IN_SUPER_CINEMATIC then
+        begin
+          IN_SUPER_CINEMATIC := false;
+          gMySpectator.Hand.InCinematic := false;
+          gGame.GamePlayInterface.CinematicUpdate;
+        end;
       end
       else
+      begin
         if fPanIsEase then
           SetPosition(KMEaseInOutLerp(fPanFrom, fPanTo, fPanProgress / fPanDuration))
         else
           SetPosition(KMLerp(fPanFrom, fPanTo, fPanProgress / fPanDuration));
+      end;
     end;
     Exit;
   end;
