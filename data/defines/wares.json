@@ -186,7 +186,7 @@
 			{"Ware" : "wtTimber", "Min" : 2, "Max" : 6, "Chance" : 20, "Cycles" : 2},
 			{"Ware" : "wtLog", "Min" : 1, "Max" : 1, "Chance" : 35, "Cycles" : 4}
 		],
-		"CoinPrice" : 1.5,
+		"CoinPrice" : 0.8,
 		"MaxCountInStall" : 153,
 		"SpriteInStall" : 2502
 	},  
@@ -303,7 +303,7 @@
 			{"Ware" : "wtSkin", "Min" : 2, "Max" : 2, "Chance" : 20, "Cycles" : 6},
 			{"Ware" : "wtPig", "Min" : 2, "Max" : 2, "Chance" : 20, "Cycles" : 6}
 		],
-		"CoinPrice" : 2,
+		"CoinPrice" : 1.2,
 		"MaxCountInStall" : 112
 	},  
 	{
@@ -372,6 +372,14 @@
 								"vtPearl", "vtResin", "vtHoney", "vtHerbs",
 								"vtGemStone", "vtLeatherSheet","vtWoodenPlate",
 								"vtNeedle","vtIronFerrule", "vtBitinFrag"
+							],
+  "VirtualWaresGUIOrder" : [	
+								"vtDishes", "vtAppleJuice", "vtDinner", "vtVial", "vtFurniture",
+								"vtSapling", "vtManure", "vtCertificate", "vtCoin",
+								"vtNone",
+								"vtCopper", "vtAmber", "vtSilver", "vtDiamond",
+								"vtNone",
+								"vtPearl", "vtResin", "vtHoney", "vtHerbs", "vtGemStone", "vtLeatherSheet","vtWoodenPlate", "vtNeedle","vtIronFerrule", "vtBitinFrag"
 							],
   
   "Wares DATA": [    
