@@ -7741,7 +7741,6 @@ begin
                     fWait]);
 end;
 constructor TKMHouseStall.Create(aUID: Integer; aHouseType: TKMHouseType; PosX: Integer; PosY: Integer; aOwner: ShortInt; aBuildState: TKMHouseBuildState);
-var I : Integer;
 begin
   Inherited;
 
@@ -7823,7 +7822,16 @@ var I : integer;
 begin
   SetOldCost;
   for I := 0 to High(fCostMultiplier) do
-    fCostMultiplier[I] := 0.75 + KaMRandom('TKMHouseStall.SetRandomCost') * 1.25;
+  begin
+    If not gHands[Owner].HasPearl(ptArium) then
+      fCostMultiplier[I] := 0.75 + KaMRandom('TKMHouseStall.SetRandomCost') * 1.25 / gHands[Owner].Stats.GetHouseQty(htStall)
+    else
+      fCostMultiplier[I] := 0.75 + KaMRandom('TKMHouseStall.SetRandomCost') * 1.25;
+
+    If gHands[Owner].EconomyDevUnlocked(15) then
+      fCostMultiplier[I]:= fCostMultiplier[I] + 0.25;
+
+  end;
 
   fPrevPricingTime := fTicker;
   fNextPricingTime := fTicker + 1355;
