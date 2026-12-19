@@ -1402,6 +1402,7 @@ begin
     // Normalize descriptions
     NormalizeDesc;
   end;
+  CanContinue := true;
 end;
 
 procedure TKMMapTxtInfo.SaveToJson(const aFilePath: String);
