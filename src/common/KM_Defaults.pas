@@ -22,8 +22,8 @@ const
   FPS_INTERVAL          = 1000;         //Time in ms between FPS measurements, bigger value = more accurate result
   MENU_DESIGN_X         = 1024;         //Thats the size menu was designed for. All elements are placed in this size
   MENU_DESIGN_Y         = 768;          //Thats the size menu was designed for. All elements are placed in this size
-  MIN_RESOLUTION_WIDTH  = 1920;         //Lowest supported resolution X
-  MIN_RESOLUTION_HEIGHT = 1080;          //Lowest supported resolution Y
+  MIN_RESOLUTION_WIDTH  = 1024;         //Lowest supported resolution X
+  MIN_RESOLUTION_HEIGHT = 800;          //Lowest supported resolution Y
   MIN_NIGHT_DARKNESS    = 0.2;
   NIGHT_SPEED           = 360;
   MAX_NIGHT_SPEED       = 21;       //21 * 360
@@ -43,7 +43,7 @@ var
   TERRAIN_DARK: Single;
 const
   GAME_VERSION_CUSTOM_POSTFIX = ''; // Custom postfix for the test builds
-  GAME_VERSION_PREFIX   = 'KaM Expansion: Explore the Cultures'; //Game version string displayed in menu corner
+  GAME_VERSION_PREFIX   = 'KaM Expansion: KamStar United'; //Game version string displayed in menu corner
   VERSION_NAME = '';
 var
   //Game revision is set in initialisation block
