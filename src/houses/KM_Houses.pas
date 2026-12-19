@@ -7900,6 +7900,7 @@ var I : Integer;
 begin
   Result := 0;
   for I := 0 to high(fCostMultiplier) do
+    If gHands[Owner].VirtualWare[GetVWareFromOrder(I).Index] > 0 then
       Inc(Result, GetVWarePrice(I));
 end;
 
