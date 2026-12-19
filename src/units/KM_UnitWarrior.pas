@@ -4416,6 +4416,8 @@ begin
         begin
           U.SetHitTime;
           U.HitPointsDecrease(5, self);
+          If U.UnitType in [utGolem, utGiant] then
+            U.HitPointsDecrease(10, self);
           gScriptEvents.ProcUnitHit(U, self);
         end;
       end;
