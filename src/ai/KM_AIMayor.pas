@@ -61,6 +61,7 @@ type
     procedure CheckSilos;
     procedure CheckMerchants;
     procedure CheckPearl;
+    procedure CheckStalls;
     function NeedsWare(aWare : TKMWareType) : Boolean;
     function WareToMaxCount(aWare : TKMWareType) : Integer;
     function WareFromMinCount(aWare : TKMWareType) : Integer;
@@ -2008,6 +2009,28 @@ begin
   end;
 end;
 
+procedure TKMayor.CheckStalls;
+var H : TKMHouseStall;
+  I, J : Integer;
+  Stalls : TList<TKMHouse>;
+begin
+  Stalls := TList<TKMHouse>.Create;
+
+  if gHands[fOwner].Houses.GetHousesByType([htStall], Stalls) then
+  begin
+    for I := 0 to Stalls.Count - 1 do
+      If Stalls[I].IsValid(htStall, false, true) then
+      begin
+        H := TKMHouseStall(Stalls[I]);
+        for J := 0 to High(gRes.Wares.VirtualWares.PALACE_WARES) do
+          If H.GetVWarePriceFactor(J) > 1.25 then
+            H.SellItem(J, 5);
+      end;
+
+  end;
+
+end;
+
 function TKMayor.BalanceText: UnicodeString;
 begin
   Result := fBalance.BalanceText;
@@ -2051,6 +2074,7 @@ begin
       CheckSilos;
       CheckMerchants;
       CheckPearl;
+      CheckStalls;
     end;
   finally
     {$IFDEF PERFLOG}

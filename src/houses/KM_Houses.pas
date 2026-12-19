@@ -7833,7 +7833,7 @@ end;
 procedure TKMHouseStall.SetGreatDemand;
 var I, C : integer;
 begin
-  fGreatDemantTime := fTicker + 600;
+  fGreatDemantTime := gGameParams.Tick + 600;
   C := 0;
   while C <= 2 do
     for I := 0 to High(fGreatDemand) do
@@ -7852,6 +7852,7 @@ end;
 procedure TKMHouseStall.ClearGreatDemand;
 var I : integer;
 begin
+  fGreatDemantTime := 0;
   for I := 0 to High(fGreatDemand) do
       fGreatDemand[I] := false;
 end;
@@ -7859,10 +7860,14 @@ end;
 procedure TKMHouseStall.UpdateState(aTick: Cardinal);
 begin
   Inherited;
+
+  If fGreatDemantTime <> 0 then
+    if gGameParams.Tick >= fGreatDemantTime then
+      ClearGreatDemand;
+
   if not HasWorkerInside then
     Exit;
-  if gGameParams.Tick = fGreatDemantTime then
-    ClearGreatDemand;
+
   If not HasWorkerInside then
     Exit;
   Inc(fTicker);

@@ -19,7 +19,7 @@ type
 
   TKMCoreBalance = record
     StoreBalance, CottageBalance, SchoolBalance, InnBalance, BarracksBalance, TowerBalance, MarketBalance,
-    TownhallBalance, PalaceBalance, PearlBalance: Single;
+    TownhallBalance, PalaceBalance, PearlBalance, StallBalance: Single;
     Balance: Single; //Resulting balance
   end;
   TKMMaterialsBalance = record
@@ -300,7 +300,7 @@ end;
 procedure TKMayorBalance.AppendCore;
 begin
   with fCore do
-  case PickMin([0, StoreBalance, CottageBalance, SchoolBalance, InnBalance, BarracksBalance, TowerBalance, MarketBalance, TownhallBalance, PalaceBalance, PearlBalance]) of
+  case PickMin([0, StoreBalance, CottageBalance, SchoolBalance, InnBalance, BarracksBalance, TowerBalance, MarketBalance, TownhallBalance, PalaceBalance, PearlBalance, StallBalance]) of
     0: ;
     1: Append(htStore);
     2:  if gHands[fOwner].Locks.HouseCanBuild(htHouse) then
@@ -315,6 +315,7 @@ begin
     8: Append(htTownhall);
     9: Append(htPalace);
     10: Append(htpearl);
+    11: Append(htStall);
   end;
 end;
 
@@ -967,7 +968,12 @@ begin
     else
       PearlBalance := HouseCount(htPearl) * 10000 - HouseCount(htAny) / 100 + 1;
 
-    Balance := Min([StoreBalance, SchoolBalance, InnBalance, BarracksBalance, TowerBalance, CottageBalance, MarketBalance, TownhallBalance, PalaceBalance, PearlBalance]);
+    If not AIFeatures then
+      StallBalance := 999999
+    else
+      StallBalance := HouseCount(htStall) * 10 - HouseCount([htPasture, htForest, htPalace, htPearl]) - (HouseCount(htAny) / 50);
+
+    Balance := Min([StoreBalance, SchoolBalance, InnBalance, BarracksBalance, TowerBalance, CottageBalance, MarketBalance, TownhallBalance, PalaceBalance, PearlBalance, StallBalance]);
     fCoreText := Format
       ('%.2f Core: (Store %.2f, Cottage/House %.2f, School %.2f, Inn %.2f, Barracks %.2f, Tower %.2f)',
       [Balance, StoreBalance, CottageBalance, SchoolBalance, InnBalance, BarracksBalance, TowerBalance]);

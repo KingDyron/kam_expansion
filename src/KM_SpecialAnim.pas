@@ -14,7 +14,7 @@ type
       fItems: array of record //1..n
         Pos, GPos : TKMPointF;
         Anim : TKMAnimation;
-        AnimStep : Byte;
+        AnimStep : ShortInt;
         LoopTimes : Integer;
         Visible : Boolean;
         AlphaStep : Single;
@@ -139,7 +139,7 @@ begin
       begin
         Inc(AnimStep);
 
-        if AnimStep = Anim.Count then
+        if AnimStep >= Anim.Count then
         begin
           if LoopTimes <= 0 then
           begin

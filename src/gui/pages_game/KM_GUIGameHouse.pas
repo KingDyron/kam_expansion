@@ -2471,6 +2471,7 @@ begin
           WaresRow_Common[RowRes].Hitable := true;
           WaresRow_Common[RowRes].HideHighlight := false;
           WaresRow_Common[RowRes].Clickable := true;
+          WaresRow_Common[RowRes].BackBevelColor := $00000000;
           WaresRow_Common[RowRes].Show;
 
           if aHouse.WareOutput[I] = aHouse.WareInput[I] then
