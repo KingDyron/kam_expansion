@@ -122,7 +122,7 @@ begin
       Show;
       Wares.Hide;
       WaresV.Show;
-      Bevel_BackGround.Height :=  WaresV.Ware[high(gMySpectator.Hand.VWaresCount)].Bottom + 30;
+      Bevel_BackGround.Height :=  WaresV.Ware[WaresV.ButtonsCount - 1].Bottom + 30;
     end;
   end else
     Hide;

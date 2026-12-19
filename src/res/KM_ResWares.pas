@@ -47,7 +47,7 @@ type
       function GetItem(aName : String) : TKMVirtualWare; overload;
       function GetPalaceItem(aIndex : Integer) : TKMVirtualWare;
     public
-      PALACE_WARES : array of Integer;
+      PALACE_WARES, GUI_ORDER : array of Integer;
       procedure Add(aName : String; aTextID: Word; aIconID : Word;aHouses : TKMHouseTypeSet = []);
       property Ware[aIndex : Integer] : TKMVirtualWare read GetItem;default;
       property WareS[aName : String] : TKMVirtualWare read GetItem;
@@ -964,11 +964,7 @@ begin
         raise Exception.Create('Wrong HouseType');
 
       if HT <> htNone then
-        if HT = htPalace then
-        begin
-          SetLength(fVirtualWares.PALACE_WARES, length(fVirtualWares.PALACE_WARES) + 1);
-          fVirtualWares.PALACE_WARES[high(fVirtualWares.PALACE_WARES)] := L;
-        end else
+        if HT <> htPalace then
           setHouses := setHouses + [HT];
 
     end;
@@ -1006,6 +1002,20 @@ begin
       Setlength(fVirtualWares.PALACE_WARES, length(fVirtualWares.PALACE_WARES) + 1);
       fVirtualWares.PALACE_WARES[high(fVirtualWares.PALACE_WARES)] := K;
     end;
+
+  end;
+
+  nArr1 := aJSONFile.A['VirtualWaresGUIOrder'];
+  if nArr1.Count > 0 then
+    Setlength(fVirtualWares.GUI_ORDER, nArr1.Count);
+
+  for I := 0 to nArr1.Count - 1 do
+  begin
+    K := fVirtualWares.WareS[nArr1.S[I]].Index;
+    If K = high(word) then
+      fVirtualWares.GUI_ORDER[I] := -1
+    else
+      fVirtualWares.GUI_ORDER[I] := K;
 
   end;
       

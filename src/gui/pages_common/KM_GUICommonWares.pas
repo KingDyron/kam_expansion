@@ -21,6 +21,7 @@ type
 
     property Ware[aIndex : Integer] : TKMButtonFlat read GetButton; default;
     Property Panel : TKMExpandPanelCollection read PanelWares;
+    function ButtonsCount : Byte;
 
     constructor Create(aParent: TKMPanel; Left, Top, Width, Height : Integer; aOnClick : TNotifyEvent;  IsClickable : Boolean = true; IsVirtualWares : Boolean = false);
     function Visible: Boolean;
@@ -40,8 +41,9 @@ uses
 constructor TKMGUICommonWares.Create(aParent: TKMPanel; Left, Top, Width, Height : Integer; aOnClick : TNotifyEvent;
                                       IsClickable : Boolean = true; IsVirtualWares : Boolean = false);
 var MaxColumnCount : Integer;
-  I, K, J, C, topB: Integer;
+  I, K, J, C, V, topB: Integer;
   W : TKMWareType;
+
 begin
   inherited Create;
   PanelWares := TKMExpandPanelCollection.Create(aParent,  Left, Top, Width, Height);
@@ -50,23 +52,40 @@ begin
   fIsVirtual := IsVirtualWares;
 
   if fIsVirtual then
-    SetLength(Button_Ware, gRes.Wares.VirtualWares.Count);
-
-  if fIsVirtual then
-    for I := 0 to High(Button_Ware) do
-    begin
-      Button_Ware[I] := TKMButtonFlat.Create(PanelWares, (I mod MaxColumnCount) * 37, (I div MaxColumnCount) * 38, 32, 36, 0);
-      Button_Ware[I].Tag := I;
-      Button_Ware[I].Clickable := IsClickable;
-      Button_Ware[I].OnClick := aOnClick;
-      Button_Ware[I].TexID := gRes.Wares.VirtualWares.Ware[I].GUIIcon;
-      Button_Ware[I].Hint := gResTexts[gRes.Wares.VirtualWares.Ware[I].TextID];
-    end;
+    SetLength(Button_Ware, length(gRes.Wares.VirtualWares.GUI_ORDER));
 
   C := 0;
   J := 0;
   K := 0;
   topB := 0;
+
+  if fIsVirtual then
+  begin
+    for I := 0 to High(Button_Ware) do
+    begin
+      V := gRes.Wares.VirtualWares.GUI_ORDER[I];
+      If (V = -1) then
+      begin
+        Inc(topB, 38 + 38 * (C div MaxColumnCount) + 10);
+        C := 0;
+        Continue;
+      end;
+      If J >= length(Button_Ware) then
+        SetLength(Button_Ware, J + 10);
+
+      Button_Ware[J] := TKMButtonFlat.Create(PanelWares, (C mod MaxColumnCount) * 37, topB + (C div MaxColumnCount) * 38, 32, 36, 0);
+      Button_Ware[J].Tag := V;
+      Button_Ware[J].Clickable := IsClickable;
+      Button_Ware[J].OnClick := aOnClick;
+      Button_Ware[J].TexID := gRes.Wares.VirtualWares.Ware[V].GUIIcon;
+      Button_Ware[J].Hint := gResTexts[gRes.Wares.VirtualWares.Ware[V].TextID];
+
+      Inc(C);
+      Inc(J);
+    end;
+    SetLength(Button_Ware, J);
+  end;
+
   if not fIsVirtual then
     for I := 1 to STORE_RES_COUNT do
     begin
@@ -122,6 +141,12 @@ begin
     Result := Button_Ware[aIndex];
 
 end;
+
+function TKMGUICommonWares.ButtonsCount: Byte;
+begin
+  Result := length(Button_Ware);
+end;
+
 procedure TKMGUICommonWares.SetWareCount(aWare : TKMWareType; aCount : integer);
 var I : Integer;
 begin
@@ -136,8 +161,14 @@ begin
 end;
 
 procedure TKMGUICommonWares.SetWareCount(aWareID : Integer; aCount : integer);
+var I : Integer;
 begin
-  Button_Ware[aWareID].Caption := IntToKStr(aCount);
+  for I := 0 to High(Button_Ware) do
+    If Button_Ware[I].Tag = aWareID then
+    begin
+      Button_Ware[I].Caption := IntToKStr(aCount);
+      Exit;
+    end;
 end;
 
 end.
