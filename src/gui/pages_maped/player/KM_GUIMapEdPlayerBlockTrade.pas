@@ -139,6 +139,7 @@ procedure TKMMapEdPlayerBlockTrade.Player_BlockTradeRefresh;
 var
   I: Integer;
   WT: TKMWareType;
+  cap : UnicodeString;
 begin
   for I := 0 to high(Button_BlockTrade) do
   begin
@@ -146,6 +147,17 @@ begin
     if not( WT in WARES_VALID) then
       Continue;
     Button_BlockTrade[I].Block := gMySpectator.Hand.Locks.WareTradeLock[WT];
+    cap := '';
+    If gMySpectator.Hand.Locks.WareTradeLock[WT] in [wlBothWays, wlFromOnly] then
+      cap := cap + gResTexts[2393] + '|';
+    If gMySpectator.Hand.Locks.WareTradeLock[WT] in [wlBothWays, wlToOnly] then
+      cap := cap + gResTexts[2394] + '|';
+    If gMySpectator.Hand.Locks.WareTradeLock[WT] in [wlBlocked] then
+      cap := gResTexts[2395];
+    If gMySpectator.Hand.Locks.WareTradeLock[WT] in [wlNotVisible] then
+      cap := gResTexts[2396];
+
+    Button_BlockTrade[I].Hint := cap;
   end;
 end;
 

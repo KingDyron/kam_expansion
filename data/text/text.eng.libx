@@ -2101,9 +2101,9 @@
 2155:Max. amount of animals
 2156:Spawner pace
 2157:Building progress
-2158:With his club, the Clubman will quickly deal with enemy buildings and will also destroy opponents armor.||Ignores opponent's defence
-2159:Armed with a club and wooden armor, this Mace fighter is perfect for taking down enemy buildings while others fight enemy soldiers.||Ignores opponent's defence
-2160:With a single attack of his flail he can destroy any foundation. Iron armor is no obstacle for him in defeating the enemy.||Ignores opponent's defence||Can attack another enemy that is behind the fighting opponent
+2158:With his club, the Clubman will quickly deal with enemy buildings and will also destroy opponents armor.||Ignores opponent's defence (except for paladin)
+2159:Armed with a club and wooden armor, this Mace fighter is perfect for taking down enemy buildings while others fight enemy soldiers.||Ignores opponent's defence (except for paladin)
+2160:With a single attack of his flail he can destroy any foundation. Iron armor is no obstacle for him in defeating the enemy.||Ignores opponent's defence (except for paladin)||Can attack another enemy that is behind the fighting opponent
 2161:As soon as a Pyro brings his torch near a building, it will burn until only ashes remain.|Can also set siege machines on fire.
 2162:The Lecter will take over any enemy building, which will then belong to you.
 2163:With a medic, you gain the ability to heal units during combat. The more of them you have in your group, the more visible their effect is.
@@ -2335,4 +2335,8 @@
 2389:Defender
 2390:A crossbowman cannot achieve much without proper protection. A Defender, however, equipped with a large wooden shield, can break enemy ranks and safeguard your city.||Requires a supply of quivers.||When part of a ranged unit squad, he increases their firing range and reduces their minimum range.||Once his shield is deployed, he gains a defensive bonus, especially against projectiles.||Special ability: Piercing Shot – can strike two units with a single bolt.
 2391:Crusher
-2392:The Crusher can destroy even the most durable armor with his heavy hammer. Buildings, too, pose no challenge for him.||Ignores opponent's defence.||When part of a wreckers group, he grants them a bonus to damage against buildings.||Wreckers in the unit gain the "Disarm" ability. Any opponent equipped with weaponry loses it, and their attack is reduced.
+2392:The Crusher can destroy even the most durable armor with his heavy hammer. Buildings, too, pose no challenge for him.||Ignores opponent's defence.||When part of a wreckers group, he grants them a bonus to damage against buildings.||Wreckers in the group gain the "Disarm" ability. Any opponent equipped with bitin armor loses it, and their attack is reduced.
+2393:Can sell
+2394:Can buy
+2395:Blocked
+2396:Not visible
