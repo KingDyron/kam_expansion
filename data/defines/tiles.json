@@ -1300,7 +1300,8 @@
 	{"ID": 1235, "Gold" : 1, "Walkable": false, "Roadable": false, "CornersTerKinds": ["tkGold", "tkGold", "tkBarrenLand", "tkGold"]},
 	{"ID": 1236, "Gold" : 1, "Walkable": true, "Roadable": false, "CornersTerKinds": ["tkGold", "tkGold", "tkBarrenLand", "tkBarrenLand"]},
 	{"ID": 1237, "Gold" : 1, "Walkable": true, "Roadable": true, "CornersTerKinds": ["tkBarrenLand", "tkGold", "tkBarrenLand", "tkBarrenLand"]},
-	{"ID": 1238, "Walkable": true, "Roadable": true, "CornersTerKinds": ["tkBarrenLand", "tkGold", "tkBarrenLand", "tkBarrenLand"]}
+	{"ID": 1238, "Walkable": true, "Roadable": true, "CornersTerKinds": ["tkBarrenLand", "tkGold", "tkBarrenLand", "tkBarrenLand"]},
+    {"ID": 1239, "Walkable": true, "Roadable": false, "CornersTerKinds": ["tkCustom", "tkCustom", "tkCustom", "tkCustom"]}
 
   ],
   "Overlays" : [
