@@ -968,7 +968,7 @@ begin
     else
       PearlBalance := HouseCount(htPearl) * 10000 - HouseCount(htAny) / 100 + 1;
 
-    If not AIFeatures then
+    If not AIFeatures or gHands[fOwner].Locks.HouseBlocked[htStall] then
       StallBalance := 999999
     else
       StallBalance := HouseCount(htStall) * 10 - HouseCount([htPasture, htForest, htPalace, htPearl]) - (HouseCount(htAny) / 50);
