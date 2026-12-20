@@ -3676,7 +3676,7 @@ begin
   //remove road
   If Land^[aLoc.Y, aLoc.X].TileOverlay = OVERLAY_ROAD then
     Land^[aLoc.Y, aLoc.X].TileOverlay := OVERLAY_NONE;
-  If Land^[aLoc.Y + 1, aLoc.X].TileOverlay2.IsRoadWalkable then
+  If Land^[aLoc.Y + 1, aLoc.X].TileOverlay2.IsRoadWalkable and (Land^[aLoc.Y + 1, aLoc.X].TileOverlay <> OVERLAY_ROAD)  then
     Exit;
   SetRoad(aLoc, aOwner, GetRoadType(aLoc.X, aLoc.Y + 1));
 end;
