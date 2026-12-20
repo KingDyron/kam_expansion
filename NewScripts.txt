@@ -29,6 +29,8 @@
     procedure MapTileFieldSet(X: Integer; Y: Integer; aOwner: Integer; aType: TKMLockFieldType);
     procedure MapTileFieldSetStaged(X: Integer; Y: Integer; aOwner: Integer; aType: TKMLockFieldType; aStage : Integer);
     procedure MapLayerLoad(aLayerName : String);
+	procedure MapSetMinNightDarkness(aMin : Single);//sets dark limit at night
+	procedure MapSetNightTime(aMin : Single);//sets current day time
 
     procedure OverlayTextSetAlignToCenter(aHand: Shortint; aSet: Boolean);
     procedure OverlayTextSetAddBevel(aHand: Shortint; aSet: Boolean);
