@@ -232,6 +232,7 @@ end;
 
 procedure TKMParticlesCollection.Paint(aTickLag : Single; aClipRect : TKMRect);
 var I : Integer;
+  force : Single;
 begin
   KMRectGrow(aClipRect, -2);
   for I := 0 to fCount - 1 do
@@ -240,8 +241,15 @@ begin
       if KMInRect(Pos, aClipRect) then
       begin
         gRenderPool.AddAnimation(Pos, Animation^, Age, 0, RX, false, false, 0, InFront);
-      end;
+        If InRange(Animation.Step[0],  1026, 1030) or InRange(Animation.Step[0],  1032, 1037) then
+        begin
+          force := (Age + aTickLag) / LifeTime;
+          If force >= 0.5 then
+            force := 0.5 - (force - 0.5);
 
+          gRenderPool.AddLight(Pos.X, Pos.Y, 20, force * 0.5);
+        end;
+      end;
 end;
 
 procedure TKMParticlesCollection.Save(SaveStream: TKMemoryStream);

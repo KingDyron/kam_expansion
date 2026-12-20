@@ -113,6 +113,7 @@ type
     fLightsList : array of record
       Loc : TKMPointF;
       Radius : Single;
+      Force : Single;
     end;
 
     fLightFBOInited : Boolean;
@@ -281,7 +282,7 @@ type
 
     procedure RenderSpriteCloud(aId: Integer; aX, aY, aRotation: Single; aAlpha : Single);
 
-    procedure AddLight(aX, aY: Single; aRadius : Single);
+    procedure AddLight(aX, aY: Single; aRadius : Single; aForce : Single = 1);
 
 
 
@@ -536,7 +537,6 @@ begin
     PaintFlagPoints(True);
     gHands.Paint(clipRect, aTickLag); // Units and houses
     gProjectiles.Paint(aTickLag);
-    UpdateLights;
 
     if not gGameParams.IsMapEditor then
     begin
@@ -544,6 +544,8 @@ begin
       gParticles.Paint(aTickLag, clipRect);
       //gGame.Weather.Paint(aTickLag, clipRect);
     end;
+
+    UpdateLights;
 
 
     if gGame.GamePlayInterface <> nil then
@@ -601,10 +603,10 @@ begin
       with gGFXData[rxTrees, 1682] do
       begin
         TKMRender.BindTexture(Tex.TexID);
-        glColor4f(1, 1, 1, 1);
         //render lights from units
         for L := 0 to fLightsCount - 1 do
         begin
+          glColor4f(1, 1, 1, fLightsList[L].Force);
           P := fLightsList[L].Loc;
           P.Y := P.Y - gTerrain.RenderHeightAt(P.X, P.Y);
           rad := fLightsList[L].Radius;
@@ -2643,12 +2645,13 @@ begin
   glPopMatrix;
 end;
 
-procedure TKMRenderPool.AddLight(aX: Single; aY: Single; aRadius: Single);
+procedure TKMRenderPool.AddLight(aX: Single; aY: Single; aRadius: Single; aForce : Single = 1);
 begin
   If fLightsCount >= length(fLightsList) then
     SetLength(fLightsList, fLightsCount + 16);//book some space
   fLightsList[fLightsCount].Loc := KMPointF(aX, aY);
   fLightsList[fLightsCount].Radius := aRadius;
+  fLightsList[fLightsCount].Force := aForce;
   Inc(fLightsCount);
 end;
 
