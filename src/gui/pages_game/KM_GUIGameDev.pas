@@ -163,6 +163,7 @@ var dtt : TKMDevelopmentTreeType;
     If (aState = dlUnlockedSingle) or ((currState = dlUnlockedSingle)) then
     begin
       SetButtonColor(aToButton.Button_Tree, UNLOCKED_COLOR_DOWN, 3, UNLOCKED_COLOR_DOWN and $77FFFFFF, 1);
+
       B.Enabled := true;
       B.Visible := true;
       TKMButtonFlatDevGame(B).Cost := aToButton.Dev.ID;
@@ -197,7 +198,7 @@ var dtt : TKMDevelopmentTreeType;
         IF (nextState = dlNone) and aVisibleUnlocked then
           SetButtonColor(aToButton.Next[I].Button_Tree, DEFAULT_COLOR, 3, DEFAULT_COLOR and $44FFFFFF, 1)
         else
-        if (aState in [dlUnlocked, dlUnlockedSingle]) and (nextState = dlNone)then
+        if (aState in [dlUnlocked, dlUnlockedSingle]) and (nextState = dlNone) then
           SetButtonColor(aToButton.Next[I].Button_Tree, DEFAULT_COLOR, 3, DEFAULT_COLOR and $44FFFFFF, 1)
         else
         If (aState = dlNone) and (nextState = dlNone) then
@@ -209,7 +210,10 @@ var dtt : TKMDevelopmentTreeType;
 
     end;
     IF aToButton.Dev.IsSpecial then
-      B.BackBevelColor := GOLD_COLOR;
+      If aState in [dlUnlockedSingle, dlUnlocked] then
+        B.BackBevelColor := GOLD_COLOR_UNLOCKED
+      else
+        B.BackBevelColor := GOLD_COLOR;
   end;
 
   procedure CheckToUnlock(aType : TKMDevelopmentTreeType; var aToButton : TKMDevButton);
