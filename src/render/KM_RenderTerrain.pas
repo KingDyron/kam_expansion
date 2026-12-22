@@ -646,6 +646,10 @@ begin
             glEnd;
 
           end;
+          If InRange(Land^[tY,tX].BaseLayer.Terrain, 952, 962) then
+            If (tX mod 2 = 0) and ((tY + 1) mod 2 = 0) then
+              gRenderPool.AddLight(tX, tY, 4);
+
         end;
   end;
   {$IFDEF PERFLOG}
