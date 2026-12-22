@@ -1373,15 +1373,17 @@ Procedure TKMGUIGameHouse.Create_HousePalace;
 const MAX_ROW_COUNT = 2;
 begin
   Panel_House_Palace :=  TKMPanel.Create(Panel_House, 0, 76 + 135, TB_WIDTH, 500);
-
-  WaresRow_Certificates := TKMWaresRow.Create(Panel_House_Palace, 0, 0, TB_WIDTH);
+  TKMLabel.Create(Panel_House_Palace, 0, 0, TB_WIDTH, 17, gResTexts[2398], fntGrey, taLeft);
+  WaresRow_Certificates := TKMWaresRow.Create(Panel_House_Palace, 0, 17, TB_WIDTH);
   WaresRow_Certificates.RX := rxGui;
   WaresRow_Certificates.TexID := gRes.Wares.VirtualWares.WareS['vtCertificate'].GuiIcon;
   WaresRow_Certificates.Caption := gResTexts[gRes.Wares.VirtualWares.WareS['vtCertificate'].TextID];
   WaresRow_Certificates.Hint := gResTexts[gRes.Wares.VirtualWares.WareS['vtCertificate'].TextID];
   WaresRow_Certificates.WareCntAsNumber := true;
 
-  WaresRow_Money := TKMWaresRow.Create(Panel_House_Palace, 0, 21, TB_WIDTH);
+  TKMLabel.Create(Panel_House_Palace, 0, 40, TB_WIDTH, 17, gResTexts[2399], fntGrey, taLeft);
+
+  WaresRow_Money := TKMWaresRow.Create(Panel_House_Palace, 0, 57, TB_WIDTH);
   WaresRow_Money.RX := rxGui;
   WaresRow_Money.TexID := gRes.Wares.VirtualWares.WareS['vtCoin'].GuiIcon;
   WaresRow_Money.Caption := gResTexts[gRes.Wares.VirtualWares.WareS['vtCoin'].TextID];
@@ -4119,7 +4121,7 @@ begin
 
 
   WaresRow_Certificates.Caption := gResTexts[gRes.Wares.VirtualWares.WareS['vtCertificate'].TextID] + ' x' + IntToStr(C1);
-  WaresRow_Money.Caption := gResTexts[gRes.Wares.VirtualWares.WareS['vtCoin'].TextID] + ' x' + IntToStr(C2);
+  WaresRow_Money.Caption := gResTexts[gRes.Wares.VirtualWares.WareS['vtCoin'].TextID] + ' x' + IntToStr(C2) + ' (x' +  Palace.UnitTrainPhases[UT].ToString + ')';
 
   If WaresRow_Certificates.WareCount < C1 then
     WaresRow_Certificates.BackBevelColor := $440000FF
@@ -4166,6 +4168,7 @@ begin
   Bar_Palace_ProgressRight.LinesCount := 0;
 
   Button_Palace_UnitPlan.TexID := gRes.Units[UT].GUIScroll;
+  Button_Palace_UnitPlan.Hint := Format(gResTexts[2397], [gRes.Units[UT].GUIName]);
   Button_Palace_UnitPlan.FlagColor := gHands[aHouse.Owner].FlagColor;
 
   If UT in [utPaladin, utChampion, utDefender, utGuardian, utAmmoCart, utWarfareCart, utCrusher] then
