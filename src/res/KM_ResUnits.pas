@@ -1263,7 +1263,7 @@ begin
   ShipSketch[dirSW].Create(0, 0, 12913, 14);
   ShipSketch[dirW].Create(0, 0, 12927, 14);
   ShipSketch[dirNW].Create(0, 0, 12941, 14);
-  FireAnim.Create(76, 21, [1636,1637,1638,1633,1634,1635]);
+  FireAnim.Create(13, -35, [1621,1622,1623, 1624,1625,1626]);
 
   for dir := dirN to dirNW do
   begin
