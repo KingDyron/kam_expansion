@@ -295,13 +295,14 @@ begin
   isBrushSett  := (Sender = BrushSquare) or (Sender = BrushCircle) or (Sender = BrushSize);
 
   gCursor.MapEdSize := BrushSize.Position;
-  If BrushSquare.Down then
+  If Sender = BrushSquare then
     gCursor.MapEdShape := hsSquare
   else
+  If Sender = BrushCircle then
     gCursor.MapEdShape := hsCircle;
+
   BrushCircle.Down := gCursor.MapEdShape = hsCircle;
   BrushSquare.Down := gCursor.MapEdShape = hsSquare;
-
   // Do not hide palette on random check
   if not isRandom and not isTileNum then
     Panel_TilesPalettePopup.Hide;
