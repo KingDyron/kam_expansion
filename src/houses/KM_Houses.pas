@@ -7269,7 +7269,7 @@ end;
 function TKMHousePalace.UnitProgress(aType: TKMUnitType): Word;
 begin
   Result := Max(gRes.Units[aType].PalaceCost.PhaseDuration, 50);
-  Result := Result + (Result * fOrderCount) div 2;
+  Result := Result + (Result * fOrderCount) div 3;
   If gHands[Owner].HasPearl(ptValtaria) then
     Result := Round(Result * 0.9);
 
@@ -7356,7 +7356,7 @@ begin
     maxOrder := MAX_ORDER_COUNT_PALACE;
 
   If PALACE_UNITS_ORDER[fTrainingID] = utFighter then
-    maxOrder := maxOrder * 2;
+    maxOrder := maxOrder * 4;
 
   fOrderCount := EnsureRange(aValue, 0, maxOrder);
 
