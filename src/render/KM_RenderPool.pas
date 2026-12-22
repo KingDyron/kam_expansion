@@ -2324,7 +2324,7 @@ begin
     else                              ground := aTilePos.Y - 1; // Nothing?
   end;
 
-  fRenderList.AddSpriteG(rxUnits, id, 0, aRenderPos.X + cornerX, aRenderPos.Y + cornerY, aTilePos.X - 1, ground, aRenderPos.RX, aRenderPos.RY);
+  fRenderList.AddSpriteG(rxUnits, id, 0, aRenderPos.X + cornerX, aRenderPos.Y + cornerY, aTilePos.X - 1, ground);
 end;
 
 
