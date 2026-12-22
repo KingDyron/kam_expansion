@@ -5352,8 +5352,13 @@ begin
                     if CurrentAction <> nil then
                       if PaintHouseWork then
                       gRenderPool.AddHouseWork(fType, fPosition, CurrentAction.SubAction, WorkAnimStep, WorkAnimStepPrev, GetFlagColor);
-
-                    gRenderPool.AddLight(Entrance.X, Entrance.Y, 5 + Round((fDamage / MaxHealth) * 3));//update lights, fire gives extra light
+                    If fType in WALL_HOUSES then
+                      If fDamage > 0 then
+                        gRenderPool.AddLight(Entrance.X, Entrance.Y, 5, fDamage / MaxHealth)
+                      else
+                    else
+                    for I := 0 to High(Entrances) do
+                      gRenderPool.AddLight(Entrances[I].X, Entrances[I].Y, 5 + (fDamage / MaxHealth * 3));//update lights, fire gives extra light
 
                     If (gMySpectator.Selected = self) then
                     begin
