@@ -493,6 +493,7 @@ type
     protected
       function GetDefence : SmallInt;override;
       function GetAttack : SmallInt; override;
+      function GetSpeed : byte; override;
     public
       function CheckforEnemyWhileStorming: Boolean; override;
       function GetProjectileDefence(isBolt : Boolean) : Single; override;
@@ -507,7 +508,7 @@ type
         fFoldAnimStep : Byte;
     protected
       function GetDefence : SmallInt;override;
-    procedure PaintUnit(aTickLag: Single); override;
+      procedure PaintUnit(aTickLag: Single); override;
     public
     constructor Load(LoadStream: TKMemoryStream); override;
     procedure Save(SaveStream: TKMemoryStream); override;
@@ -531,6 +532,17 @@ type
 
   end;
 
+  TKMUnitWarriorCrusher = class(TKMunitWarrior)
+    private
+      function GetDamageHouse : Word;override;
+  end;
+
+  TKMUnitWarriorGuardian = class(TKMunitWarrior)
+  private
+    procedure MakeAuraEffect;
+  public
+    function UpdateState : Boolean; override;
+  end;
 
 implementation
 uses
@@ -1957,8 +1969,6 @@ begin
   Result := inherited;
 
   If (UnitType in UNITS_SHIPS) and gHands[Owner].ArmyDevUnlocked(2) then
-    Result := Result + 4;
-  If (UnitType = utVagabond) and gHands[Owner].ArmyDevUnlocked(28) then
     Result := Result + 4;
   iF fGroup <> nil then
     If not (UnitType in SPECIAL_UNITS) then
@@ -3769,6 +3779,8 @@ begin
     gRenderPool.AddUnitThought(fType, act, V.Dir, V.AnimStep, thArmor, unitPos.X, unitPos.Y);
 
 
+  If fOnFire then
+    gRenderPool.AddAnimation(unitPos, gRes.Units.FireAnim, gTerrain.AnimStep, 0, rxHouses);
 
   if SHOW_ATTACK_RADIUS or (mlUnitsAttackRadius in gGameParams.VisibleLayers) then
     if IsRanged then
@@ -4493,11 +4505,22 @@ begin
     Result := Result * 2;
 end;
 
+function TKMUnitWarriorChampion.GetSpeed : byte;
+begin
+  If gHands[Owner].ArmyDevUnlocked(44) then
+    Result := 45
+  else
+    Result := inherited;
+end;
+
 
 function TKMUnitWarriorDefender.GetDefence: SmallInt;
 begin
   Result := Inherited;
   If  fDefState =  wdsUnfolded then
+    Inc(Result, 2);
+
+  If gHands[Owner].ArmyDevUnlocked(43) then
     Inc(Result, 2);
 end;
 
@@ -4601,6 +4624,8 @@ begin
     wdsNone: ;
     wdsUnfolds: begin
                   Inc(fFoldAnimStep);
+                  If gHands[Owner].ArmyDevUnlocked(43) then
+                    Inc(fFoldAnimStep);
                   If fFoldAnimStep >= 16 then
                   begin
                     fFoldAnimStep := 0;
@@ -4612,6 +4637,11 @@ begin
     wdsFolds: begin
                 If fFoldAnimStep > 0 then
                   Dec(fFoldAnimStep);
+
+                If fFoldAnimStep > 0 then
+                  If gHands[Owner].ArmyDevUnlocked(43) then
+                    Dec(fFoldAnimStep);
+
                 If fFoldAnimStep <= 0 then
                 begin
                   fFoldAnimStep := 0;
@@ -4621,6 +4651,11 @@ begin
 
     wdsFoldsToUnfold: begin
                         Dec(fFoldAnimStep);
+
+                        If fFoldAnimStep > 0 then
+                          If gHands[Owner].ArmyDevUnlocked(43) then
+                            Dec(fFoldAnimStep);
+
                         If fFoldAnimStep = 0 then
                         begin
                           fFoldAnimStep := 0;
@@ -4713,5 +4748,38 @@ begin
   //If not IsDeadOrDying and (Group <> nil) then
     //gRenderAux.Quad(PositionF.X, PositionF.Y, IfThen(TKMUnitGroup(Group).HasMember(self), $FF00FF00, $FF0000FF));
 end;
+
+
+function TKMUnitWarriorCrusher.GetDamageHouse: Word;
+begin
+  Result := Inherited;
+  If gHands[Owner].ArmyDevUnlocked(42) then
+    Result := Result * 5;
+end;
+
+procedure TKMUnitWarriorGuardian.MakeAuraEffect;
+var I : Integer;
+  units : TPointerArray;
+begin
+  SetLength(units, 0);
+  gTerrain.UnitsHitAllTestF(fPositionF, 7, units);
+  for I := 0 to high(units) do
+    If units[I] <> nil then
+    If not TKMUnit(units[I]).IsAnimal and not TKMUnit(units[I]).IsDeadOrDying
+    and (gHands[Owner].Alliances[TKMUnit(units[I]).Owner] = atAlly) then
+      begin
+        TKMUnit(units[I]).AddEffect(uetDefence, 150);
+      end;
+end;
+
+function TKMUnitWarriorGuardian.UpdateState: Boolean;
+begin
+  Result := Inherited;
+  If not Result then
+    Exit;
+  If gHands[Owner].ArmyDevUnlocked(41) and (fTicker mod 100 = 0) then
+    MakeAuraEffect;
+end;
+
 
 end.

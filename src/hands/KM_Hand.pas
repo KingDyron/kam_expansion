@@ -698,6 +698,7 @@ begin
     fDevsToUnlock[dtt].ID := DEV_ID_NONE;
   fSiegeTowerDinner := 0;
 
+  fLevel := 50;
 end;
 
 
@@ -3645,6 +3646,14 @@ begin
       FeedAllSiegeUnits;
 
     gGame.RefreshDevelopmentTree;
+    If (aType = dttArmy) and (aID in [35, 41, 42, 43, 44]) then
+    begin
+      If not (Locks.DevelopmentLock[dttArmy, 35] in [dlUnlocked, dlNotVisible, dlUnlockedSingle, dlSkipped]) then Locks.DevelopmentLock[dttArmy, 35] := dlNotVisible;
+      If not (Locks.DevelopmentLock[dttArmy, 41] in [dlUnlocked, dlNotVisible, dlUnlockedSingle, dlSkipped]) then Locks.DevelopmentLock[dttArmy, 41] := dlNotVisible;
+      If not (Locks.DevelopmentLock[dttArmy, 42] in [dlUnlocked, dlNotVisible, dlUnlockedSingle, dlSkipped]) then Locks.DevelopmentLock[dttArmy, 42] := dlNotVisible;
+      If not (Locks.DevelopmentLock[dttArmy, 43] in [dlUnlocked, dlNotVisible, dlUnlockedSingle, dlSkipped]) then Locks.DevelopmentLock[dttArmy, 43] := dlNotVisible;
+      If not (Locks.DevelopmentLock[dttArmy, 44] in [dlUnlocked, dlNotVisible, dlUnlockedSingle, dlSkipped]) then Locks.DevelopmentLock[dttArmy, 44] := dlNotVisible;
+    end;
 
     gScriptEvents.ProcDevUnlocked(ID, byte(aType), aID);
   end;

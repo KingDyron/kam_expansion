@@ -3984,7 +3984,7 @@ begin
                     BoolToStr(fVisible, True), aSeparator,
                     AnimStep, aSeparator,
                     BoolToStr(BlockWalking, True), aSeparator,
-                    fSpeed, aSeparator]);
+                    GetSpeed, aSeparator]);
 end;
 
 
@@ -4185,8 +4185,8 @@ begin
     begin
       If Visible then
         gParticles.AddUnitEffectParticle(fPositionF, fSpecialEffect.EffectType);
-      Dec(fSpecialEffect.Duration, 10);
-      If fSpecialEffect.Duration = 0 then
+      fSpecialEffect.Duration := EnsureRange(fSpecialEffect.Duration - 10, 0, high(word));
+      If fSpecialEffect.Duration <= 0 then
         SetEffect(uetNone);
     end;
 

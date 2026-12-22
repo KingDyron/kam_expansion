@@ -2557,10 +2557,10 @@
 			"ProducesWares" : ["wtAll"],
 			"PalaceCost" : 
 			{
-				"PhaseCount" : 6,
-				"PhaseDuration" : 900,
+				"PhaseCount" : 1,
+				"PhaseDuration" : 6000,
 				"Certificates" : 50,
-				"MoneyPerPhase" : 600
+				"MoneyPerPhase" : 6000
 			},
 			"FullUnitAnimations" : 
 			[	
@@ -2621,10 +2621,10 @@
 			"ProducesWares" : ["wtAll"],
 			"PalaceCost" : 
 			{
-				"PhaseCount" : 9,
+				"PhaseCount" : 5,
 				"PhaseDuration" : 550,
 				"Certificates" : 20,
-				"MoneyPerPhase" : 150
+				"MoneyPerPhase" : 270
 			},
 			"Animations" : 
 			[
@@ -2698,7 +2698,7 @@
 			{
 				"PhaseCount" : 7,
 				"PhaseDuration" : 500,
-				"Certificates" : 45,
+				"Certificates" : 20,
 				"MoneyPerPhase" : 300
 			},
 			"Animations" : 
@@ -2753,7 +2753,7 @@
 			"Attack" : 89,
 			"AttackHorse" : 30,
 			"Defence" : 2,
-			"Speed" : 44,
+			"Speed" : 54,
 			"Sight" : 6,
 			"HouseDamage" : 3,
 			"UnitDamage" : 1,
@@ -2772,7 +2772,7 @@
 			{
 				"PhaseCount" : 1,
 				"PhaseDuration" : 1000,
-				"Certificates" : 0,
+				"Certificates" : 3,
 				"MoneyPerPhase" : 250
 			},
 			"TownhallCost" : 4,
@@ -2838,10 +2838,10 @@
 			"ProducesWares" : ["wtAll"],
 			"PalaceCost" : 
 			{
-				"PhaseCount" : 6,
+				"PhaseCount" : 12,
 				"PhaseDuration" : 420,
-				"Certificates" : 10,
-				"MoneyPerPhase" : 500
+				"Certificates" : 40,
+				"MoneyPerPhase" : 350
 			},
 			"Animations" : 
 			[
@@ -2913,10 +2913,10 @@
 			"ProducesWares" : ["wtAll"],
 			"PalaceCost" : 
 			{
-				"PhaseCount" : 12,
-				"PhaseDuration" : 100,
-				"Certificates" : 60,
-				"MoneyPerPhase" : 200
+				"PhaseCount" : 8,
+				"PhaseDuration" : 600,
+				"Certificates" : 30,
+				"MoneyPerPhase" : 300
 			},
 			"Animations" : 
 			[
@@ -3470,7 +3470,7 @@
 			{
 				"PhaseCount" : 5,
 				"PhaseDuration" : 200,
-				"Certificates" : 2,
+				"Certificates" : 3,
 				"MoneyPerPhase" : 50
 			},
 			"Animations" : 
@@ -3711,10 +3711,10 @@
 			"ProducesWares" : ["wtAll"],
 			"PalaceCost" : 
 			{
-				"PhaseCount" : 1,
-				"PhaseDuration" : 1200,
+				"PhaseCount" : 3,
+				"PhaseDuration" : 800,
 				"Certificates" : 5,
-				"MoneyPerPhase" : 600
+				"MoneyPerPhase" : 200
 			},
 			"Animations" : 
 			[
@@ -3990,10 +3990,10 @@
 			"ProducesWares" : ["wtAll"],
 			"PalaceCost" : 
 			{
-				"PhaseCount" : 3,
-				"PhaseDuration" : 600,
-				"Certificates" : 15,
-				"MoneyPerPhase" : 400
+				"PhaseCount" : 6,
+				"PhaseDuration" : 610,
+				"Certificates" : 25,
+				"MoneyPerPhase" : 300
 			},
 			"Animations" : 
 			[
@@ -4052,7 +4052,7 @@
 			"GameID" : 62,
 			"DescriptionID" : 2162,
 			"SchoolTime" : 20,
-			"HitPoints" : 5,
+			"HitPoints" : 4,
 			"Attack" : 1,
 			"AttackHorse" : 0,
 			"Defence" : 1,
@@ -4073,10 +4073,10 @@
 			"ProducesWares" : ["wtAll"],
 			"PalaceCost" : 
 			{
-				"PhaseCount" : 2,
-				"PhaseDuration" : 3000,
+				"PhaseCount" : 5,
+				"PhaseDuration" : 600,
 				"Certificates" : 10,
-				"MoneyPerPhase" : 850
+				"MoneyPerPhase" : 250
 			},
 			"Animations" : 
 			[
@@ -4804,10 +4804,10 @@
 			"StrikeSteps" : [4],
 			"PalaceCost" : 
 			{
-				"PhaseCount" : 8,
+				"PhaseCount" : 1,
 				"PhaseDuration" : 350,
-				"Certificates" : 40,
-				"MoneyPerPhase" : 250
+				"Certificates" : 47,
+				"MoneyPerPhase" : 5650
 			},
 			"FullUnitAnimations" : 
 			[	
@@ -4860,10 +4860,10 @@
 			"ProducesWares" : ["wtAll"],
 			"PalaceCost" : 
 			{
-				"PhaseCount" : 7,
-				"PhaseDuration" : 300,
-				"Certificates" : 10,
-				"MoneyPerPhase" : 200
+				"PhaseCount" : 10,
+				"PhaseDuration" : 450,
+				"Certificates" : 30,
+				"MoneyPerPhase" : 350
 			},
 			"FullUnitAnimations" : 
 			[	
@@ -4909,13 +4909,13 @@
 			"FightType" : "ftRanged",
 			"AmmoType" : "uatVial",
 			"MinRange" : 2.00000,
-			"MaxRange" : 7.999,
+			"MaxRange" : 8.999,
 			"StrikeSteps" : [5],
 			"ProducesWares" : ["wtAll"],
 			"PalaceCost" : 
 			{
 				"PhaseCount" : 4,
-				"PhaseDuration" : 420,
+				"PhaseDuration" : 350,
 				"Certificates" : 15,
 				"MoneyPerPhase" : 50
 			},
@@ -4972,10 +4972,10 @@
 			"ProducesWares" : ["wtAll"],
 			"PalaceCost" : 
 			{
-				"PhaseCount" : 5,
-				"PhaseDuration" : 900,
-				"Certificates" : 30,
-				"MoneyPerPhase" : 300
+				"PhaseCount" : 1,
+				"PhaseDuration" : 4800,
+				"Certificates" : 40,
+				"MoneyPerPhase" : 4800
 			},
 			"FullUnitAnimations" : 
 			[	
@@ -5029,10 +5029,10 @@
 			"ProducesWares" : ["wtAll"],
 			"PalaceCost" : 
 			{
-				"PhaseCount" : 6,
-				"PhaseDuration" : 600,
+				"PhaseCount" : 1,
+				"PhaseDuration" : 5400,
 				"Certificates" : 45,
-				"MoneyPerPhase" : 230
+				"MoneyPerPhase" : 5400
 			},
 			"FullUnitAnimations" : 
 			[	
@@ -5109,10 +5109,10 @@
 			"ProducesWares" : ["wtAll"],
 			"PalaceCost" : 
 			{
-				"PhaseCount" : 4,
-				"PhaseDuration" : 600,
-				"Certificates" : 55,
-				"MoneyPerPhase" : 270
+				"PhaseCount" : 1,
+				"PhaseDuration" : 5200,
+				"Certificates" : 48,
+				"MoneyPerPhase" : 5200
 			},
 			"FullUnitAnimations" : 
 			[	

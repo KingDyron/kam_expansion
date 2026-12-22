@@ -406,6 +406,12 @@ begin
     HitUnit(fOpponent, doStop);
     If not doStop then
     begin
+      If (fUnit.UnitType = utCrusher) and gHands[fUnit.Owner].ArmyDevUnlocked(42) then
+      begin
+        gHands.HitAllInRadius(fUnit, fOpponent, fOpponent.PositionF, 1.25, fUnit.Attack, 2, 50);
+        gParticles.AddDustParticle(fOpponent.PositionF);
+        gParticles.AddDustParticle(fOpponent.PositionF);
+      end else
       If fUnit.UnitType = utGiant then
       begin
         gHands.HitAllInRadius(fUnit, fOpponent, fOpponent.PositionF, 1, 300, 4, 30);

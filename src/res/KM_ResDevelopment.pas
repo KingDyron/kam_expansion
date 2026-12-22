@@ -278,6 +278,7 @@ var nRoot : TKMJsonSaver;
     nRoot.Write('X', aDev.X);
     nRoot.Write('Y', aDev.Y);
     nRoot.Write('Cost', aDev.Cost);
+    nRoot.Write('Level', aDev.Level);
     nRoot.Write('IsSpecial', aDev.IsSpecial);
 
     If length(aDev.Next) > 0 then

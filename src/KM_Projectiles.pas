@@ -386,133 +386,144 @@ begin
             HitAllInRadius(fOwner, U, fTarget, 1.3, 200, 2)
           else
           If fOwner is TKMUnitWarriorDefender then
-            HitInStraightLine(fOwner, U, fTarget, 1);
+            If gHands[fOwner.Owner].ArmyDevUnlocked(43) then
+              HitInStraightLine(fOwner, U, fTarget, 3)
+            else
+              HitInStraightLine(fOwner, U, fTarget, 1);
+
           //Projectile can miss depending on the distance to the unit
           if (U = nil) or ((1 - Math.Min(KMLength(U.PositionF, fTarget), 1)) > KaMRandom('TKMProjectiles.UpdateState')) then
           begin
-            case fType of
-              ptRedVial: HitAlchemist(fOwner, fTarget, 3);
-              ptArrow,
-              ptSlingRock,
-              ptBallistaBolt,
-              ptCatapultRock,
-              ptTowerBolt,
-              ptBolt,
-              ptLance:      if (U <> nil) and not U.IsDeadOrDying and U.Visible and not (U is TKMUnitAnimal)
-                            //Can't hit units past max range because that's unintuitive/confusing to player
-                            and (KMLengthSqr(fShotFrom, U.PositionF) <= Sqr(fMaxLength)) then
-                            begin
-                              U.SetHitTime;
-                              if fOwner.InstantKill then
-                              begin
-                                if (FRIENDLY_FIRE or (gHands.CheckAlliance(fOwner.Owner, U.Owner)= atEnemy)) then
-                                  U.HitPointsDecrease(U.HitPointsMax, fOwner) //Instant death
-                              end else
-                              if (fOwner.Attack >= 500) then
-                              begin
-                                if (FRIENDLY_FIRE or (gHands.CheckAlliance(fOwner.Owner, U.Owner)= atEnemy)) then
-                                  U.HitPointsDecrease(Max(15 - Round(U.GetProjectileDefence(false) / 8), 0), fOwner);
-                              end else
-                              if (fOwner.Attack >= 200) and (fOwner is TKMUnitWarrior) then
-                              begin
-                                UDamage := Max(TKMUnitWarrior(fOwner).DamageUnits, 1);
+            If (U<>nil) and (U.UnitType = utVagabond) and gHands[U.Owner].ArmyDevUnlocked(28) and ( 25 >= KaMRandom(100, 'TKMProjectiles.UpdateState: Dodge')) then
+            begin
 
-                                UDamage := EnsureRange(UDamage - Round(U.ProjectilesDefence / 4), 1, high(Byte));
-
-
-                                if (FRIENDLY_FIRE or (gHands.CheckAlliance(fOwner.Owner, U.Owner)= atEnemy)) then
-                                  U.HitPointsDecrease(UDamage, fOwner)
-                              end else
-                              begin
-                                if fOwner is TKMUnitWarrior then
-                                  UDamage := Max(TKMUnitWarrior(fOwner).DamageUnits, 1)
-                                else
-                                begin
-                                  UDamage := 1;
-                                  if KamRandom(100, 'TKMProjectiles.UpdateState: RecruitDamage') < 50 then
-                                    UDamage := 1 + KamRandom(4, 'TKMProjectiles.UpdateState: RecruitHits');
-
-                                end;
-                                Damage := fOwner.Attack;
-                                If U.UnitType in UNITS_WARRIORS then
-                                  If UNIT_TO_GROUP_TYPE[U.UnitType] = gtMounted then
-                                    Damage := Damage + fOwner.AttackHorse;
-
-                                if fType = ptTowerBolt then Damage := 90;
-
-                                UDamage := EnsureRange(UDamage - Round(U.ProjectilesDefence / 4), 1, high(Byte));
-
-                                if not (fType in [ptBallistaBolt, ptCatapultRock]) then
-                                  Damage := Round(Damage / Math.max(U.GetProjectileDefence(fType in [ptBolt, ptBallistaBolt, ptCatapultRock]), 1)); //Max is not needed, but animals have 0 defence
-
-                                If (U.UnitType = utGuardian)
-                                and not (fType in [ptBallistaBolt, ptCatapultRock, ptRedVial])
-                                and ( 50 >= KaMRandom(100, 'TKMProjectiles.UpdateState: return to sender')) then
-                                begin
-                                  If not ((fOwner is TKMUnitWarrior) and (TKMUnitWarrior(fOwner).IsInSiegeTower)) then
-                                    AddItem(fTarget, fShotFrom, fShotFrom, fSpeed, fArc, fMaxLength, fType, U, fOwner);
-                                end else
-                                if (FRIENDLY_FIRE or (gHands.CheckAlliance(fOwner.Owner, U.Owner)= atEnemy))
-                                and ( (Damage >= KaMRandom(101, 'TKMProjectiles.UpdateState:Damage')) or (U.Defence = 0)) then
-                                  U.HitPointsDecrease(UDamage, fOwner);
-                              end;
-                            end
-                            else
-                            begin
-                              H := gHands.HousesHitTest(Round(fTarget.X), Round(fTarget.Y));
-
-                              if fOwner is TKMUnitWarrior then
-                                HDamage := Max(TKMUnitWarrior(fOwner).DamageHouse, 0)
-                              else
-                                HDamage := 0;
-
-                              if H <> nil then
-                                If H.HouseType in WALL_HOUSES then
-                                begin
-                                  HDamage := HDamage div 2;
-                                  If gHands[fOwner.Owner].ArmyDevUnlocked(14) then
-                                    HDamage := Max(Round(HDamage * 0.7), 0);
-                                end;
-                                {
-                                if fType = ptCatapultRock then
-                                  begin
-                                    HDamage:= HDamage div 2;
-                                  end;}
-
-                              if (H <> nil)
-                              and (FRIENDLY_FIRE or (gHands.CheckAlliance(fOwner.Owner, H.Owner)= atEnemy))
-                              then
-                                H.AddDamage(HDamage, fOwner);
-
-                            end;
-              ptWallBolt: if (U <> nil) and not U.IsDeadOrDying and U.Visible and not (U is TKMUnitAnimal) then
-                          //Can't hit units past max range because that's unintuitive/confusing to player
-                          if (KMLengthSqr(fShotFrom, U.PositionF) <= Sqr(fMaxLength)) then
-                          begin
-                            Damage := 100;
-                            UDamage := 3;
-                            Damage := Round(Damage / Math.max(U.GetProjectileDefence(false), 1)); //Max is not needed, but animals have 0 defence
-
-
-                            if (Damage >= KaMRandom(101, 'TKMProjectiles.UpdateState:Damage')) or (U.Defence = 0) then
-                              U.HitPointsDecrease(UDamage, fOwner);
-                          end;
-              ptTowerRock:  begin
-
-                              If gHands[fOwner.Owner].ArmyDevUnlocked(22) then
-                                HitAllInRadius(fOwner, U, fTarget, 2, 300, KamRandom(3, 'TKMProjectiles.UpdateState: TowerHit') + 2)
-                              else
-                                HitAllInRadius(fOwner, U, fTarget, 1.5, 200, KamRandom(2, 'TKMProjectiles.UpdateState: TowerHit') + 1);
-                              if (U <> nil) and not U.IsDeadOrDying and U.Visible
-                              and not (U is TKMUnitAnimal)
-                              and (FRIENDLY_FIRE or (gHands.CheckAlliance(fOwner.Owner, U.Owner)= atEnemy)) then
+            end
+            else
+              case fType of
+                ptRedVial: HitAlchemist(fOwner, fTarget, 3);
+                ptArrow,
+                ptSlingRock,
+                ptBallistaBolt,
+                ptCatapultRock,
+                ptTowerBolt,
+                ptBolt,
+                ptLance:      if (U <> nil) and not U.IsDeadOrDying and U.Visible and not (U is TKMUnitAnimal)
+                              //Can't hit units past max range because that's unintuitive/confusing to player
+                              and (KMLengthSqr(fShotFrom, U.PositionF) <= Sqr(fMaxLength)) then
                               begin
                                 U.SetHitTime;
-                                //always hit
-                                U.HitPointsDecrease(Max(10 - Round(U.GetProjectileDefence(false) / 3), 0), fOwner); //Instant death
+                                if fOwner.InstantKill then
+                                begin
+                                  if (FRIENDLY_FIRE or (gHands.CheckAlliance(fOwner.Owner, U.Owner)= atEnemy)) then
+                                    U.HitPointsDecrease(U.HitPointsMax, fOwner) //Instant death
+                                end else
+                                if (fOwner.Attack >= 500) then
+                                begin
+                                  if (FRIENDLY_FIRE or (gHands.CheckAlliance(fOwner.Owner, U.Owner)= atEnemy)) then
+                                    U.HitPointsDecrease(Max(15 - Round(U.GetProjectileDefence(false) / 8), 0), fOwner);
+                                end else
+                                if (fOwner.Attack >= 200) and (fOwner is TKMUnitWarrior) then
+                                begin
+                                  UDamage := Max(TKMUnitWarrior(fOwner).DamageUnits, 1);
+
+                                  UDamage := EnsureRange(UDamage - Round(U.ProjectilesDefence / 4), 1, high(Byte));
+
+
+                                  if (FRIENDLY_FIRE or (gHands.CheckAlliance(fOwner.Owner, U.Owner)= atEnemy)) then
+                                    U.HitPointsDecrease(UDamage, fOwner)
+                                end else
+                                begin
+                                  if fOwner is TKMUnitWarrior then
+                                    UDamage := Max(TKMUnitWarrior(fOwner).DamageUnits, 1)
+                                  else
+                                  begin
+                                    UDamage := 1;
+                                    if KamRandom(100, 'TKMProjectiles.UpdateState: RecruitDamage') < 50 then
+                                      UDamage := 1 + KamRandom(4, 'TKMProjectiles.UpdateState: RecruitHits');
+
+                                  end;
+                                  Damage := fOwner.Attack;
+                                  If U.UnitType in UNITS_WARRIORS then
+                                    If UNIT_TO_GROUP_TYPE[U.UnitType] = gtMounted then
+                                      Damage := Damage + fOwner.AttackHorse;
+
+                                  if fType = ptTowerBolt then Damage := 90;
+
+                                  UDamage := EnsureRange(UDamage - Round(U.ProjectilesDefence / 4), 1, high(Byte));
+
+                                  if not (fType in [ptBallistaBolt, ptCatapultRock]) then
+                                    Damage := Round(Damage / Math.max(U.GetProjectileDefence(fType in [ptBolt, ptBallistaBolt, ptCatapultRock]), 1)); //Max is not needed, but animals have 0 defence
+
+                                  If (U.UnitType = utGuardian)
+                                  and not (fType in [ptBallistaBolt, ptCatapultRock, ptRedVial])
+                                  and ( 50 >= KaMRandom(100, 'TKMProjectiles.UpdateState: return to sender')) then
+                                  begin
+                                    If not ((fOwner is TKMUnitWarrior) and (TKMUnitWarrior(fOwner).IsInSiegeTower)) then
+                                      AddItem(fTarget, fShotFrom, fShotFrom, fSpeed, fArc, fMaxLength, fType, U, fOwner);
+                                  end else
+                                  if (FRIENDLY_FIRE or (gHands.CheckAlliance(fOwner.Owner, U.Owner)= atEnemy))
+                                  and ( (Damage >= KaMRandom(101, 'TKMProjectiles.UpdateState:Damage')) or (U.Defence = 0)) then
+                                    U.HitPointsDecrease(UDamage, fOwner);
+                                end;
                               end
+                              else
+                              begin
+                                H := gHands.HousesHitTest(Round(fTarget.X), Round(fTarget.Y));
+
+                                if fOwner is TKMUnitWarrior then
+                                  HDamage := Max(TKMUnitWarrior(fOwner).DamageHouse, 0)
+                                else
+                                  HDamage := 0;
+
+                                if H <> nil then
+                                  If H.HouseType in WALL_HOUSES then
+                                  begin
+                                    HDamage := HDamage div 2;
+                                    If gHands[fOwner.Owner].ArmyDevUnlocked(14) then
+                                      HDamage := Max(Round(HDamage * 0.7), 0);
+                                  end;
+                                  {
+                                  if fType = ptCatapultRock then
+                                    begin
+                                      HDamage:= HDamage div 2;
+                                    end;}
+
+                                if (H <> nil)
+                                and (FRIENDLY_FIRE or (gHands.CheckAlliance(fOwner.Owner, H.Owner)= atEnemy))
+                                then
+                                  H.AddDamage(HDamage, fOwner);
+
+                              end;
+                ptWallBolt: if (U <> nil) and not U.IsDeadOrDying and U.Visible and not (U is TKMUnitAnimal) then
+                            //Can't hit units past max range because that's unintuitive/confusing to player
+                            if (KMLengthSqr(fShotFrom, U.PositionF) <= Sqr(fMaxLength)) then
+                            begin
+                              Damage := 100;
+                              UDamage := 3;
+                              Damage := Round(Damage / Math.max(U.GetProjectileDefence(false), 1)); //Max is not needed, but animals have 0 defence
+
+
+
+                              if (Damage >= KaMRandom(101, 'TKMProjectiles.UpdateState:Damage')) or (U.Defence = 0) then
+                                U.HitPointsDecrease(UDamage, fOwner);
                             end;
-            end;
+                ptTowerRock:  begin
+
+                                If gHands[fOwner.Owner].ArmyDevUnlocked(22) then
+                                  HitAllInRadius(fOwner, U, fTarget, 2, 300, KamRandom(3, 'TKMProjectiles.UpdateState: TowerHit') + 2)
+                                else
+                                  HitAllInRadius(fOwner, U, fTarget, 1.5, 200, KamRandom(2, 'TKMProjectiles.UpdateState: TowerHit') + 1);
+
+                                if (U <> nil) and not U.IsDeadOrDying and U.Visible
+                                and not (U is TKMUnitAnimal)
+                                and (FRIENDLY_FIRE or (gHands.CheckAlliance(fOwner.Owner, U.Owner)= atEnemy)) then
+                                begin
+                                  U.SetHitTime;
+                                  //always hit
+                                  U.HitPointsDecrease(Max(10 - Round(U.GetProjectileDefence(false) / 3), 0), fOwner); //Instant death
+                                end
+                              end;
+              end;
           end;
           RemItem(I);
         end;

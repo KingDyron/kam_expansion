@@ -173,6 +173,8 @@ begin
                                     utTorchMan,
                                     utPyro        : Result := TKMUnitWarriorPyro.Create(uid, aUnitType, pointDir, aOwner, aInHouse);
                                     utDefender    : Result := TKMUnitWarriorDefender.Create(uid, aUnitType, pointDir, aOwner, aInHouse);
+                                    utGuardian    : Result := TKMUnitWarriorGuardian.Create(uid, aUnitType, pointDir, aOwner, aInHouse);
+                                    utCrusher    : Result := TKMUnitWarriorCrusher.Create(uid, aUnitType, pointDir, aOwner, aInHouse);
                                     else Result := TKMUnitWarrior.Create(uid, aUnitType, pointDir, aOwner, aInHouse);
                                   end;
     // Do not specify aAddInHouse, we want to call TKMUnitAnimal constructor
@@ -430,6 +432,8 @@ begin
                                   utTorchMan,
                                   utPyro          : U := TKMUnitWarriorPyro.Load(LoadStream);
                                   utDefender      : U := TKMUnitWarriorDefender.Load(LoadStream);
+                                  utGuardian      : U := TKMUnitWarriorGuardian.Load(LoadStream);
+                                  utCrusher      : U := TKMUnitWarriorCrusher.Load(LoadStream);
                                   else U := TKMUnitWarrior.Load(LoadStream);
                                 end;
       utWolf,
