@@ -697,8 +697,6 @@ begin
   for dtt := DEVELOPMENT_MIN to DEVELOPMENT_MAX do
     fDevsToUnlock[dtt].ID := DEV_ID_NONE;
   fSiegeTowerDinner := 0;
-
-  fLevel := 50;
 end;
 
 
@@ -3431,7 +3429,7 @@ begin
     Result := Max(Result - 1, 1);
 
   If (aHouseType = htBarracks) and BuildDevUnlocked(17) then
-    Result := Max(Result - 1, 1);
+    Result := Max(Result - 2, 1);
 
 
 end;
@@ -3442,7 +3440,7 @@ begin
   If gGameParams.MBD.IsHardOrRealism then
     Result := Result + Result div 5;
   If (aHouseType = htBarracks) and BuildDevUnlocked(17) then
-    Result := Max(Result - 1, 0);
+    Result := Max(Result - 2, 0);
 end;
 
 function TKMHand.GetHouseTileCost(aHouseType: TKMHouseType) : Byte;
@@ -3455,7 +3453,7 @@ begin
   If (aHouseType = htMill) and BuildDevUnlocked(10) then
     Result := 0;
   If (aHouseType = htBarracks) and BuildDevUnlocked(17) then
-    Result := Max(Result - 1, 0);
+    Result := Max(Result - 2, 0);
 end;
 
 
@@ -4318,7 +4316,6 @@ begin
   LoadStream.ReadData(fLevel);
   LoadStream.ReadData(fEXP);
   LoadStream.ReadData(fSiegeTowerDinner);
-
 end;
 
 
@@ -4966,6 +4963,8 @@ procedure TKMHand.AddExp(aAmount: Word);
 begin
   If (self = nil) or (aAmount = 0) then
     Exit;
+  If fLevel = 30 then
+    Exit;
   fExp := fExp + aAmount;
 
   while fEXP >= GetLVLExp(fLevel + 1) do
@@ -4975,6 +4974,7 @@ begin
     If EconomyDevUnlocked(32) then
       If fLevel mod 3 = 0 then
         AddDevPoint;
+
   end;
 end;
 
