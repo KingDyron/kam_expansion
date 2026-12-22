@@ -5751,7 +5751,7 @@ begin
       lineColor := icCyan;
     end;
     if HouseType = htWallTower then
-      gRenderPool.RenderDebug.RenderTiledArea(Position, RANGE_WATLLTOWER_MIN, RANGE_WALLTOWER_MAX, GetLength, fillColor, lineColor);
+      gRenderPool.RenderDebug.RenderTiledArea(Position, RangeMin, RangeMax, GetLength, fillColor, lineColor);
   end;
 
 end;
@@ -8974,8 +8974,23 @@ begin
 end;
 
 procedure TKMHouseWall.Paint;
+var
+  fillColor, lineColor: Cardinal;
 begin
   Inherited;
+
+  if SHOW_ATTACK_RADIUS or (mlTowersAttackRadius in gGameParams.VisibleLayers) or (self = gMySpectator.Selected) then
+    If CurrentLevel = 2 then
+    begin
+      fillColor := $40FFFFFF;
+      lineColor := icWhite;
+      if gMySpectator.Selected = Self then
+      begin
+        fillColor := icOrange and fillColor;
+        lineColor := icCyan;
+      end;
+      gRenderPool.RenderDebug.RenderTiledArea(Position, 2, 8, GetLength, fillColor, lineColor);
+    end;
 end;
 
 function TKMHouseWallSingle.GetStonePic : Integer;
