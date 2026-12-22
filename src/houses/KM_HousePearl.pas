@@ -566,7 +566,8 @@ begin
       and not gHands[Owner].Units[I].IsDeadOrDying then
       begin
         gHands[Owner].Units[I].AddEffect(effectType, 150);
-        gHands[Owner].Units[I].Heal(2);
+        If effectType = uetHealingPearl then
+          gHands[Owner].Units[I].Heal(2);
       end;
 end;
 
