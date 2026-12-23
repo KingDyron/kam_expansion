@@ -3760,7 +3760,7 @@ begin
     animStep := OPEN_FRAME + fAnimKill - HitDelay;
 
   dir := V.Dir;
-  AlphaStep := AlphaStep * IfThen(gMySpectator.HandID = Owner, 0.4, 0.8) - 1;
+  AlphaStep := (AlphaStep * IfThen(gMySpectator.HandID = Owner, 0.4, 0.85)) - 1;
 
   if fStayTime > 0 then
     if Byte(Direction) mod 2 = 0 then
