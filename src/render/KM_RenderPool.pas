@@ -257,6 +257,7 @@ type
     procedure AddHouseMarketSupply(const aLoc: TKMPoint; aResType: TKMWareType; aResCount: Word; aAnimStep: Integer);
     procedure AddHouseStableBeasts(aHouse: TKMHouseType; const aLoc: TKMPoint; aBeastId,aBeastAge,aAnimStep: Integer; aRX: TRXType = rxHouses);
     procedure AddHousePalaceFlags(aHouse: TKMHouseType; const aLoc: TKMPoint; aFlagID,aAnimStep: Integer; FlagColor : Cardinal);
+    procedure AddHousePalaceProgress(const aLoc: TKMPoint; FlagColor : Cardinal; aProgress : Single);
     procedure AddHousePotteryTiles(const aLoc: TKMPoint; aTileID: Byte);
     procedure AddHouseMerchantChests(const aLoc: TKMPoint; aOffsetX, aOffsetY : Integer);
     procedure AddHouseEater(const Loc: TKMPoint; aUnit: TKMUnitType; aAct: TKMUnitActionType; aDir: TKMDirection; StepId: Integer; OffX,OffY: Single; FlagColor: TColor4);
@@ -2159,6 +2160,29 @@ begin
   fRenderList.AddSprite(rxHouses, id, cornerX, cornerY, FlagColor);
 end;
 
+procedure TKMRenderPool.AddHousePalaceProgress(const aLoc: TKMPoint; FlagColor: Cardinal; aProgress: Single);
+const MAX_CNT = 7;
+var
+  cornerX, cornerY: Single;
+  id: Integer;
+  rxData: TRXData;
+  A: TKMAnimation;
+  K, I : Integer;
+begin
+  rxData := fRXData[rxHouses];
+  id := 3112;
+
+  K := Round(MAX_CNT * aProgress);
+  for I := 0 to K - 1 do
+  begin
+    cornerX := aLoc.X + (-60 + I * 11 + rxData.Pivot[id].X) / CELL_SIZE_PX - 1;
+    cornerY := aLoc.Y + (16 + rxData.Pivot[id].Y + rxData.Size[id].Y) / CELL_SIZE_PX - 1
+                     - gTerrain.LandExt^[aLoc.Y + 1, aLoc.X].RenderHeight / CELL_HEIGHT_DIV;
+
+    fRenderList.AddSprite(rxHouses, id, cornerX, cornerY, FlagColor);
+  end;
+end;
+
 procedure TKMRenderPool.AddHousePotteryTiles(const aLoc: TKMPoint; aTileID: Byte);
 var
   id: Integer;
@@ -3263,7 +3287,7 @@ begin
   begin
     // FOW is rendered over the top so no need to make sprites black anymore
     //glColor4ub(255, 255, 255, 255);
-    glColor4f(1, 1, 1, 1);
+    glColor4f(1, 1, 1, Abs(aAlphaStep));
     TKMRender.BindTexture(Tex.TexID);
     if DoHighlight then
       IF (aID >= 15359) and (aID <= 16849) then

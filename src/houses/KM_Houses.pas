@@ -7726,6 +7726,7 @@ begin
   begin
     for I := 1 to 4 do
         gRenderPool.AddHousePalaceFlags(HouseType, fPosition, I, FlagAnimStep + I * 10, gHands[Owner].FlagColor);
+    gRenderPool.AddHousePalaceProgress(fPosition, gHands[Owner].FlagColor, GetFullProgress);
     //if gMySpectator.Selected = self then
     //  PaintDeposits;
   end;
