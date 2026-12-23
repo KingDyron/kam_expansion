@@ -6749,7 +6749,7 @@
 			"PlaceableInEditor" : true, 
 			"SnowPic" : 255, 
 			"Ware" : "wtCard",
-			"WareCount" : 3,
+			"WareCount" : 3
 		}, 
 		{
 			"ObjectID" : 653, 
