@@ -355,6 +355,9 @@ var
     UT2 : TKMUnitType;
     HasOrders : Boolean;
   begin
+    //AI needs to stop recruiting some low level units.
+    If gHands[fOwner].VirtualWare['vtCoin'] < 6000 then
+      Exit;
 
     for I := 0 to gHands[fOwner].Houses.Palaces.Count - 1 do
     begin
