@@ -6724,7 +6724,7 @@
 			"VWareChance" : 100, 
 			"VirtualWares":
 			[
-				{"Type" : "vtRandomAll", "Min" : 1, "Max" : 5, "Chance" : 100}
+				{"Type" : "vtRandomAll", "Min" : 1, "Max" : 10, "Chance" : 100}
 			]
 		}, 
 		{
@@ -6749,23 +6749,19 @@
 			"PlaceableInEditor" : true, 
 			"SnowPic" : 255, 
 			"Ware" : "wtCard",
-			"WareCount" : 1
+			"WareCount" : 3,
 		}, 
 		{
 			"ObjectID" : 653, 
 			"AnimSteps":[1569], 
 			"PlaceableInEditor" : true, 
-			"SnowPic" : 255, 
-			"Ware" : "wtCard",
-			"WareCount" : 1
+			"SnowPic" : 255
 		}, 
 		{
 			"ObjectID" : 654, 
 			"AnimSteps":[1570], 
 			"PlaceableInEditor" : true, 
-			"SnowPic" : 255, 
-			"Ware" : "wtCard",
-			"WareCount" : 1
+			"SnowPic" : 255
 		}, 
 		{
 			"ObjectID" : 655, 
