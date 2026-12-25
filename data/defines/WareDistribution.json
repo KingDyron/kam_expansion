@@ -160,16 +160,6 @@
 					]
 	},
     {
-		"Ware": "wtLeather",
-		"Houses" : 	[
-						{
-							"HouseName" : "htTailorsShop",
-							"Qty" : 5
-						}
-		
-					]
-	},
-    {
 		"Ware": "wtCoal",
 		"Houses" : 	[
 						{
@@ -213,20 +203,6 @@
 						{
 							"HouseName" : "htArmorSmithy",
 							"Qty" : 5
-						}
-		
-					]
-	},
-    {
-		"Ware": "wtGold",
-		"Houses" : 	[
-						{
-							"HouseName" : "htSchool",
-							"Qty" : 5
-						},
-						{
-							"HouseName" : "htStall",
-							"Qty" : 2
 						}
 		
 					]
