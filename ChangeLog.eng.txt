@@ -1,5 +1,56 @@
 ﻿[$5555FF] WARNING : The English version may not be written well. The original language is Polish
 
+
+[$5555FF]KaM Expansion v1.3.0 KamStar United
+
+[$55FF55]Buildings
+	- a sign does not create a road
+	- buildings do not create a road if there is a decorative tile below them that allows
+		the connection of buildings (it functions as a road)
+	- fixed the fire animation at the shipyard
+	
+[$55FF55]Units
+	- Pyro and Destroyer now emit light
+	- New animation for the Paladin
+	- New unit: Guardian – a specialized unit of anti-horse group type
+	- New unit: Defender – a specialized unit of ranged group type
+	- New unit: Crusher – a specialized unit of wreckers group type
+	
+
+[$55FF55]Interface
+	- changed the display order of by-products
+	- added hints to the trade-blocking panel for wares
+
+[$55FF55]Map Editor
+	- added new terrain tiles for the KamStar campaign
+	- added new objects for the KamStar campaign
+	- added new decorative tiles for the KamStar campaign
+	- added transitions between mountains and various other terrain types
+	- object patterns can now have different sizes
+	- added height templates
+	- fixed an issue where wheat would block building
+	- added a function to place a worker inside a building
+	- the night effect now also functions in the editor when environment settings are adjusted
+	- added a "Can continue" option to mission settings
+	- decorative tile visibility can now be disabled in the decoration tiles panel
+
+[$55FF55]Gameplay
+	- New look for the night mode: smoother and more efficient
+	- Improved Palace functionality: units can now only be purchased using coins and scrolls
+	- Updated Stall functionality: by-products can now be sold for coins
+	- Increased the cost of animals in the pasture
+	- AI now makes use of the Stall
+	- Decorations can only be built using coins
+	- New developments added to the development tree for new, special units
+
+[$55FF55]Other
+	- added snowy appearances for certain objects
+	- fixed an issue where scripted sounds would turn off after some time
+	- added several new actions, events, and states for dynamic scripts
+	- added smoothed cloud movement
+
+
+
 [$5555FF]KaM Expansion patch v1.2.3
 
 [$55FF55]Buildings

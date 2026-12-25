@@ -1,4 +1,56 @@
 ﻿
+
+
+[$5555FF]KaM Expansion v1.3.0 KamStar United
+
+[$55FF55]Budynki
+	- tabliczka nie tworzy drogi 
+	- budynki nie tworzą drogi jeśli pod nim jest płytka dekoracyjna umożliwiająca 
+		połączenie budynków (działa jak droga)
+	-poprawiono animację ognia w stoczni
+	
+[$55FF55]Jednostki
+	- Piroman oraz Niszczyciel generują światło
+	- nowa animacja Paladyna
+	- nowa jednostka : Strażnik - specjalna jednostka dla antyjazdy
+	- nowa jednostka : Obrońca - specjalna jednostka dla strzelców
+	- nowa jednostka : Kruszyciel - specjalna jednostka dla burzycieli
+	
+
+[$55FF55]Interfejs
+	- zmieniona kolejność wyświetlania się produktów ubocznych
+	- dodano podpowiedzi w panelu blokowania handlu towarami
+
+[$55FF55]Edytor map
+	- dodano nowe płytki terenu na potrzeby kampanii KamStar
+	- dodano nowe obiekty na potrzeby kampanii KamStar
+	- dodano nowe płytki dekoracyjne na potrzeby kampanii KamStar
+	- dodano przejścia między górami a różnymi terenami
+	- szablony obiektów mogą mieć teraz różne wielkości
+	- dodano szablony wysokości
+	- poprawiono: pszenica blokowała budowanie
+	- dodano funkcję aby dodać pracownika w środku budynku
+	- efekt nocy działa równierz w edytorze przy zmienionych ustawieniach środowiska
+	- dodano opcję "Może kontynuować" do ustawień misji
+	- można wyłączyć podgląd płytki dekoracyjnej w panelu płytek
+
+[$55FF55]Rozgrywka
+	- nowy wygląd nocy: bardziej wygładzony i bardziej wydajny
+	- ulepszono działanie Pałacu : jednostki są wykupowane tylko za monety i glejty
+	- zmieniono działanie Straganu : sprzedaż produktów ubocznych na monety
+	- zwiększono koszt zwierząt w pastwisku
+	- AI używa straganu
+	- dekoracje buduje się tylko za monety
+	- nowe badania w drzewku rozwoju dla nowych specjalnych jednostek
+
+[$55FF55]Inne
+	- dodano śnieżne wyglądy dla niektórych obiektów
+	- poprawiono: dźwięki skryptowe się wyłączały po jakimś czasie
+	- dodano kilka nowych akcji, zdarzeń i stanów do dynamicznych skryptów
+	- dodano wygładzone przemieszczanie się chmur
+
+
+
 [$5555FF]KaM Expansion patch v1.2.3
 
 [$55FF55]Budynki
