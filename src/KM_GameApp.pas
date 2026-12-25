@@ -259,12 +259,12 @@ begin
   fOnGameStart := GameStarted;
   fOnGameEnd := GameEnded;
 
-  fGithubCRC := 3327029027;
+  fGithubCRC := 2601046439;
   {$IFDEF DEBUG_CRC}
     fGithubCRC := gRes.GetDATCRC;
   {$ENDIF}
-  if not IsFileInUse(ExeDir+'Export\CRC.csv') then
-    ExportCRC(ExeDir+'Export\CRC.csv');
+  //if not IsFileInUse(ExeDir+'Export\CRC.csv') then
+  //  ExportCRC(ExeDir+'Export\CRC.csv');
 end;
 
 
