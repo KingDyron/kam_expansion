@@ -7847,7 +7847,7 @@ end;
 procedure TKMHouseStall.SetGreatDemand;
 var I, C : integer;
 begin
-  fGreatDemantTime := gGameParams.Tick + 600;
+  fGreatDemantTime := gGameParams.Tick + 1200;
   C := 0;
   while C <= 2 do
     for I := 0 to High(fGreatDemand) do
@@ -7889,7 +7889,7 @@ begin
   if fTicker = fNextPricingTime then
     SetRandomCost;
 
-  if fTicker mod 6000 = 0 then
+  if fTicker mod 8000 = 0 then
     SetGreatDemand;
 
 end;
